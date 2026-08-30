@@ -6,95 +6,108 @@ import ChronicleAccordion from '../components/ChronicleAccordion.astro';
 
 <Layout
 	title="Geografía y Entorno | Archivo Digital Rómulo Gallegos"
-	description="Datos geográficos, relieve, hidrografía, clima, comunidades y biodiversidad del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+	description="Datos geográficos, relieve, hidrografía, clima, haciendas productivas, comunidades y biodiversidad del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
 >
 	<div class="space-y-12 sm:space-y-16">
-		<!-- Encabezado de Sección -->
-		<header class="space-y-3 border-b border-neutral-200 pb-6">
-			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
-				Territorio, Recursos y Demografía
-			</span>
-			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
-				Geografía y Entorno Natural
+		<!-- Encabezado Editorial -->
+		<header class="space-y-4 border-b border-neutral-200 pb-8">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
+				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
+				</svg>
+				Territorio, Suelos y Biodiversidad
+			</div>
+			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
+				Geografía, Ecosistemas y Comunidades
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Ficha técnica y caracterización ambiental del territorio veguense: suelos aluviales, cuencas hidrográficas, organización comunitaria y riqueza natural en el corazón del llano cojedeño.
+				Caracterización técnica y ambiental del territorio veguense: sabanas aluviales, colosos fluviales, riqueza ictiológica, haciendas productivas y la distribución de sus 17 barrios y caseríos rurales.
 			</p>
 		</header>
 
-		<!-- Sección 1: Datos Generales -->
+		<!-- Sección 1: Datos Generales y Estadísticas -->
 		<section class="space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Datos Generales
+					Métricas Territoriales y Demográficas
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Métricas territoriales, climáticas y demográficas del municipio.
+					Datos oficiales censales y caracterización física del municipio.
 				</p>
 			</div>
 
 			<div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
 				<DataCard
-					titulo="Superficie"
+					titulo="Superficie Total"
 					valor="92.700 Has"
+					description="927 km² de sabana y llanos altos"
 				/>
 
 				<DataCard
 					titulo="Temperatura Media"
 					valor="26°C - 30°C"
+					description="Clima tropical cálido de sabana"
 				/>
 
 				<DataCard
-					titulo="Población Estimada (2010)"
-					valor="19.280 Hab."
+					titulo="Población Urbana"
+					valor="82%"
+					description="Concentrada en Las Vegas"
 				/>
 
 				<DataCard
 					titulo="Precipitación Anual"
 					valor="1.208 mm"
+					description="Régimen bimodal de lluvias"
 				/>
 			</div>
 		</section>
 
-		<!-- Sección 2: Entorno Natural -->
+		<!-- Sección 2: Entorno Natural y Ecosistemas -->
 		<section class="space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Entorno Natural y Ecosistemas
+					Relieve, Cuencas Fluviales y Fauna
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Relieve orográfico, cuencas de agua y biodiversidad autóctona.
+					Topografía, ríos tutelares y biodiversidad autóctona.
 				</p>
 			</div>
 
 			<div class="space-y-4">
 				<ChronicleAccordion
-					titulo="Relieve y Suelos"
-					autor="Datos Topográficos"
+					titulo="Relieve, Suelos y Recursos del Subsuelo"
+					autor="Datos Topográficos y Geológicos"
 					categoria="Geomorfología"
 				>
 					<p class="mb-4">
-						El 92,4% del territorio es plano, correspondiente a llanos altos y sabanas aluviales. Presenta accidentes orográficos aislados conocidos como "Cerros Testigos" al este (Cerro La Virgen, Cerro La Yaguara). Hacia el sur se encuentran humedales y esteros arcillosos propensos a inundaciones, mientras que los suelos norteños son franco-arenosos, ideales para la producción frutícola y tabacalera.
+						El 92,4% del territorio es plano, correspondiente a llanos altos y sabanas aluviales de gran vocación agrícola. Presenta accidentes orográficos aislados conocidos como <strong>"Cerros Testigos"</strong> al este (Cerro La Virgen, Cerro La Yaguara). Hacia el sur se encuentran humedales y esteros arcillosos propensos a inundaciones estacionales, mientras que los suelos del norte son franco-arenosos, ideales para frutales, maíz y tabaco.
+					</p>
+					<p>
+						En cuanto a recursos minerales y del subsuelo, los estudios geológicos señalan la presencia de importantes <strong>yacimientos de gas natural</strong>, además de arenas y gravas para la construcción.
 					</p>
 				</ChronicleAccordion>
 
 				<ChronicleAccordion
-					titulo="Hidrografía (Los Ríos)"
-					autor="Recursos Hídricos"
+					titulo="Hidrografía y Fauna Ictiológica (Peces de los Ríos)"
+					autor="Recursos Hídricos y Pesca"
 					categoria="Cuencas Fluviales"
 				>
 					<p class="mb-4">
-						El municipio está flanqueado por dos colosos de agua: al Oeste el <strong>Río San Carlos (Tirgua)</strong> y al Este el <strong>Río Tinaco</strong>. Internamente, la red se alimenta de caños históricos como Buen Pan (eje fundacional del pueblo), La Nigua, Rabo de Iguana y La Yaguara. Posee además un rico potencial de aguas subterráneas explotado históricamente mediante aljibes y pozos para riego.
+						El municipio está flanqueado por dos colosos hídricos: al Oeste el <strong>Río San Carlos (Tirgua)</strong> y al Este el <strong>Río Tinaco</strong>. Internamente, la red se alimenta de caños históricos como Buen Pan (eje fundacional), La Nigua, Rabo de Iguana y La Yaguara, además de un rico potencial de aguas subterráneas explotadas mediante aljibes y pozos profundos.
+					</p>
+					<p>
+						En sus aguas prolifera una rica fauna ictiológica tradicional de la llanura: <strong>coporo, guabina, bocachico, pavón, cachama, lunarejo y mije</strong>, sustento alimentario y recreativo de los pobladores.
 					</p>
 				</ChronicleAccordion>
 
 				<ChronicleAccordion
-					titulo="Flora y Fauna Autóctona"
+					titulo="Flora y Fauna Silvestre Autóctona"
 					autor="Biodiversidad Llanera"
 					categoria="Fauna y Vegetación"
 				>
 					<p class="mb-4">
-						El árbol emblemático es el <strong>Samán Negro</strong> (o Samán Gacho), visible en la Plaza Bolívar. A pesar del avance agropecuario, sobreviven especies de maderas finas como la Caoba, el Apamate y el Saquisaqui.
+						El árbol emblemático es el <strong>Samán Negro (o Samán Gacho)</strong>, visible en la Plaza Bolívar. A pesar del avance agropecuario, sobreviven especies de maderas finas como la Caoba, el Apamate, el Saquisaqui y el Totumo silvestre.
 					</p>
 					<p>
 						La fauna silvestre registra históricamente la presencia de pumas (león americano), cunaguaros, chigüires, lapas, venados y una vasta diversidad de aves que incluyen garzas, gabanes y el majestuoso rey zamuro.
@@ -103,7 +116,47 @@ import ChronicleAccordion from '../components/ChronicleAccordion.astro';
 			</div>
 		</section>
 
-		<!-- Sección 3: Comunidades y Asentamientos -->
+		<!-- Sección 3: Unidades de Producción y Economía -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+					Actividades Económicas y Haciendas Emblemáticas
+				</h2>
+				<p class="text-sm text-neutral-500">
+					El "Granero de Cojedes": vocación agropecuaria e historia de la tierra.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Hacienda La Ponderosa: Gigante de la Caña y el Maíz"
+					autor="Unidad de Producción Agroindustrial"
+					categoria="Agroindustria"
+				>
+					<p class="mb-4">
+						Ubicada en la Avenida Principal sector Los Cocos (entre Las Margaritas y Mampostal), cuenta con más de <strong>535 hectáreas</strong>. Su origen se remonta a 1965 con su primer propietario, Don <strong>Paco Herrera</strong>, dedicada a la siembra de maíz y tabaco.
+					</p>
+					<p class="mb-4">
+						Hacia 1978–1980 pasa a manos de la <strong>Familia Montenegro</strong>, diversificando la siembra hacia la caña de azúcar. En 1994, el Dr. Gustavo Vollmer, presidente del Central Azucarero "El Palmar", adquiere la hacienda para abastecer de caña dulce los ingenios azucareros, consolidándola como un motor de empleo regional.
+					</p>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Estructura Productiva y Comercial de Las Vegas"
+					autor="Economía Local"
+					categoria="Empleo y Comercio"
+				>
+					<p class="mb-4">
+						El <strong>80% de la población económicamente activa</strong> del municipio se desempeña en labores agrícolas y ganaderas (cultivo de maíz, mango, sorgo, tabaco y ganadería de leche y ceba).
+					</p>
+					<p>
+						Un 3% de la fuerza laboral dinamiza los más de <strong>87 establecimientos comerciales</strong> locales, mientras que el 17% restante se desempeña en actividades profesionales, educativas y técnicas.
+					</p>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 4: Comunidades y Asentamientos -->
 		<section class="space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
@@ -114,36 +167,40 @@ import ChronicleAccordion from '../components/ChronicleAccordion.astro';
 				</p>
 			</div>
 
-			<div class="space-y-4">
-				<ChronicleAccordion
-					titulo="Casco Urbano y Sectores de Las Vegas"
-					autor="Distribución Urbana"
-					categoria="Poblamiento Urbano"
-				>
-					<p class="mb-4">
-						El 82% de la población municipal se concentra en el área urbana de <strong>Las Vegas</strong>, distribuida a lo largo de 17 barrios y sectores históricos, entre los que destacan: El Espinal, El Cerrito, 23 de Enero, Las Vegas Centro, El Silencio, entre otros.
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-2">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded">
+						Casco Urbano (82% de la Población)
+					</span>
+					<h3 class="text-xl font-bold text-neutral-950">
+						Las Vegas y sus 17 Barrios
+					</h3>
+					<p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+						El Espinal, El Cerrito, Mata Abdón I y II, 23 de Enero, Las Vegas Centro, El Silencio, Barrio El Retoño, Los Cocos, entre otros sectores que componen el núcleo cívico y comercial.
 					</p>
-				</ChronicleAccordion>
+				</div>
 
-				<ChronicleAccordion
-					titulo="Comunidades Rurales y Caseríos"
-					autor="Geografía Rural"
-					categoria="Ámbito Rural"
-				>
-					<p class="mb-4">
-						El resto del territorio está conformado por pujantes comunidades rurales de vocación agrícola y pecuaria: <strong>La Blanca</strong> (el segundo centro poblado más importante del municipio), <strong>Las Margaritas</strong>, <strong>La Vigía</strong>, <strong>El Guásimo</strong>, <strong>Rincón Moreno</strong>, <strong>La Fortuna</strong>, <strong>La Yaguara</strong> y <strong>Felipero</strong>.
+				<div class="bg-white p-6 rounded-2xl border border-neutral-200 shadow-xs space-y-2">
+					<span class="text-xs font-bold uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2.5 py-1 rounded">
+						Sector Rural y Sabanas
+					</span>
+					<h3 class="text-xl font-bold text-neutral-950">
+						Comunidades Campesinas
+					</h3>
+					<p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+						<strong>La Blanca</strong> (el segundo centro poblado más importante del municipio), <strong>Las Margaritas</strong>, <strong>La Vigía</strong>, <strong>El Guásimo</strong>, <strong>Rincón Moreno</strong>, <strong>La Fortuna</strong>, <strong>La Yaguara</strong> y <strong>Felipero</strong>.
 					</p>
-				</ChronicleAccordion>
+				</div>
 			</div>
 		</section>
 
-		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<!-- Ficha Bibliográfica -->
 		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
 			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
 				Referencia Bibliográfica del Archivo:
 			</p>
 			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Geografía, Entorno y Comunidades de Las Vegas, Cojedes. Documentación Oficial del Censo y Archivos Municipales.
+				Archivo Digital Rómulo Gallegos. (2026). Geografía, Hacienda La Ponderosa, Cuencas y Comunidades de Las Vegas, Cojedes. Documentación Oficial del Censo y Archivos Agropecuarios Municipales.
 			</p>
 		</section>
 	</div>

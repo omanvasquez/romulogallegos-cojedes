@@ -10,6 +10,42 @@ export interface PhotoItem {
 
 export const galleryItems: PhotoItem[] = [
 	{
+		id: 'historia-nueva-1',
+		title: 'Francisco Tovar y Caporales de la Lancaster (1960)',
+		category: 'historia',
+		categoryLabel: 'Historia & Orígenes',
+		imageSrc: '/galeria/new_historia_del_municipio_r_mulo_gallegos_pdf_0.webp',
+		description: 'Francisco Tovar, de los legendarios caporales traídos desde Apure por la empresa Lancaster General Investment entre 1960 y 1961.',
+		year: '1960',
+	},
+	{
+		id: 'historia-nueva-2',
+		title: 'Primera Bodega de Las Vegas y el Señor Marín',
+		category: 'historia',
+		categoryLabel: 'Historia & Orígenes',
+		imageSrc: '/galeria/new_historia_del_municipio_r_mulo_gallegos_pdf_1.webp',
+		description: 'El Señor Marín, esposo de la recordada maestra Miriam de Marín, frente a la primera bodega comercial del pueblo.',
+		year: 'Años 50',
+	},
+	{
+		id: 'historia-nueva-3',
+		title: 'Terrenos del Estero antes de la Plaza Bolívar',
+		category: 'historia',
+		categoryLabel: 'Historia & Orígenes',
+		imageSrc: '/galeria/new_historia_del_municipio_r_mulo_gallegos_pdf_2.webp',
+		description: 'Fotografía histórica de los terrenos baldíos y aljibe comunitario antes de la construcción de la Plaza de Las Vegas en 1956.',
+		year: '1956',
+	},
+	{
+		id: 'historia-nueva-4',
+		title: 'Promoción Escolar Estefana González',
+		category: 'historia',
+		categoryLabel: 'Historia & Orígenes',
+		imageSrc: '/galeria/new_historia_del_municipio_r_mulo_gallegos_pdf_3.webp',
+		description: 'Promoción de sexto grado de la Escuela Estefana González, forjadora de generaciones de estudiantes veguenses.',
+		year: '1979-1980',
+	},
+	{
 		id: 'iglesia-1',
 		title: 'Fachada del Templo Parroquial',
 		category: 'iglesia',
