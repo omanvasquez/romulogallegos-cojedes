@@ -1,4 +1,6 @@
 ---
+import SearchModal from '../components/SearchModal.astro';
+
 interface Props {
 	title?: string;
 	description?: string;
@@ -20,6 +22,12 @@ const navLinks = [
 	{ name: 'Geografía', href: '/geografia' },
 	{ name: 'Símbolos', href: '/simbolos' },
 ];
+
+const phone = '+58 412-416-9949';
+const cleanPhone = '584124169949';
+const email = 'omanjrvasquez@gmail.com';
+const whatsappUrl = `https://wa.me/${cleanPhone}?text=Hola%20Oman,%20deseo%20hacer%20un%20aporte%20al%20Archivo%20Digital%20R%C3%B3mulo%20Gallegos`;
+const emailUrl = `mailto:${email}?subject=Aporte%20al%20Archivo%20Digital%20R%C3%B3mulo%20Gallegos`;
 
 const schemaOrgData = {
 	'@context': 'https://schema.org',
@@ -86,27 +94,52 @@ const schemaOrgData = {
 						</div>
 					</a>
 
-					<!-- Enlaces Desktop -->
-					<nav class="hidden lg:flex items-center space-x-1" aria-label="Navegación principal">
-						{navLinks.map((link) => {
-							const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
-							return (
-								<a
-									href={link.href}
-									class={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
-										isActive
-											? 'bg-neutral-900 text-white shadow-xs'
-											: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
-									}`}
-								>
-									{link.name}
-								</a>
-							);
-						})}
-					</nav>
+					<!-- Enlaces Desktop + Buscador -->
+					<div class="hidden lg:flex items-center space-x-2">
+						<nav class="flex items-center space-x-1" aria-label="Navegación principal">
+							{navLinks.map((link) => {
+								const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+								return (
+									<a
+										href={link.href}
+										class={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
+											isActive
+												? 'bg-neutral-900 text-white shadow-xs'
+												: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+										}`}
+									>
+										{link.name}
+									</a>
+								);
+							})}
+						</nav>
 
-					<!-- Botón de Menú Móvil -->
+						<!-- Botón de Búsqueda Global Trigger -->
+						<button
+							type="button"
+							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+							aria-label="Abrir buscador rápido"
+						>
+							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+							</svg>
+							<span>Buscar</span>
+							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500">Ctrl K</kbd>
+						</button>
+					</div>
+
+					<!-- Acciones Móviles: Buscador + Menú -->
 					<div class="flex lg:hidden items-center gap-2">
+						<button
+							type="button"
+							class="open-search-trigger p-2.5 rounded-xl text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 border border-neutral-200/80 focus:outline-none"
+							aria-label="Buscar en el archivo"
+						>
+							<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+							</svg>
+						</button>
+
 						<button
 							type="button"
 							id="mobile-menu-btn"
@@ -151,20 +184,53 @@ const schemaOrgData = {
 			<slot />
 		</main>
 
-		<!-- Footer Maestro -->
-		<footer class="bg-neutral-100 py-8 mt-16 border-t border-neutral-200 text-center text-sm text-neutral-600 print:hidden">
-			<div class="max-w-6xl mx-auto px-4 space-y-2">
-				<p class="font-semibold text-neutral-800">
-					Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.
-				</p>
-				<p class="text-xs text-neutral-500">
-					Preservación histórica, geográfica y cultural comunitaria · Estado Cojedes, Venezuela
-				</p>
-				<p class="pt-2 text-sm">
-					Un proyecto creado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-900 hover:text-blue-600 underline">Oman Vasquez</a>
+		<!-- Footer Maestro con Enlaces de Contacto y Aportes -->
+		<footer class="bg-neutral-100 py-10 mt-16 border-t border-neutral-200 print:hidden">
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-center">
+				<div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-neutral-700">
+					<a href="/historia" class="hover:text-amber-900">Historia</a>
+					<a href="/galeria" class="hover:text-amber-900">Galería Fotográfica</a>
+					<a href="/cultura" class="hover:text-amber-900">Biografías</a>
+					<a href="/lugares" class="hover:text-amber-900">Patrimonio</a>
+					<a href="/geografia" class="hover:text-amber-900">Geografía & Comunidades</a>
+					<a href="/simbolos" class="hover:text-amber-900">Símbolos Patrios</a>
+				</div>
+
+				<div class="space-y-2 border-t border-neutral-200/80 pt-6">
+					<p class="font-bold text-neutral-900 text-sm sm:text-base">
+						Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.
+					</p>
+					<p class="text-xs text-neutral-500 max-w-2xl mx-auto leading-relaxed">
+						Monumento digital y centro de información documental para la preservación de la memoria histórica, geográfica y cultural de Las Vegas, Estado Cojedes, Venezuela.
+					</p>
+				</div>
+
+				<!-- Enlaces de Aporte y Contacto Comunitario -->
+				<div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-neutral-600">
+					<a
+						href={whatsappUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200/60"
+					>
+						<span>💬 WhatsApp:</span> <strong>{phone}</strong>
+					</a>
+					<a
+						href={emailUrl}
+						class="inline-flex items-center gap-1 text-neutral-800 hover:text-blue-700 bg-white px-3 py-1.5 rounded-full border border-neutral-200/80"
+					>
+						<span>✉️ Correo:</span> <strong>{email}</strong>
+					</a>
+				</div>
+
+				<p class="text-xs text-neutral-500 pt-2">
+					Un proyecto creado y coordinado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-900 hover:text-blue-600 underline">Oman Vasquez</a>
 				</p>
 			</div>
 		</footer>
+
+		<!-- Modal del Buscador Global -->
+		<SearchModal />
 
 		<!-- Script Menú Móvil -->
 		<script>

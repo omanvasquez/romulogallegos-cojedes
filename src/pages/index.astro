@@ -1,11 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import InteractiveMap from '../components/InteractiveMap.astro';
+import CommunityContributions from '../components/CommunityContributions.astro';
 
 const stats = [
 	{ label: 'Años de Memoria', value: '+100', desc: 'Desde los labriegos de 1916 en Caño Buen Pan' },
 	{ label: 'Fotos Rescatadas', value: '130+', desc: 'Registros visuales patrimoniales del municipio' },
 	{ label: 'Superficie Fértil', value: '92.700', unit: 'Has', desc: 'Llanos aluviales entre los ríos San Carlos y Tinaco' },
-	{ label: 'Autonomía Cívica', value: '1994', desc: '8vo municipio creado en el Estado Cojedes' },
+	{ label: 'Sectores y Barrios', value: '55+', desc: 'Comunidades urbanas y rurales registradas' },
 ];
 
 const featuredSections = [
@@ -34,9 +36,9 @@ const featuredSections = [
 		badge: 'Monumentos',
 	},
 	{
-		title: 'Cronología y Evolución Histórica',
+		title: 'Cronología y Galería de Alcaldes',
 		category: 'Memoria Documental',
-		description: 'Desde las tribus Coaheri y los colonos de Las Matas (1916), pasando por los hornos de tabaco hasta la autonomía municipal.',
+		description: 'Desde las tribus aborígenes y los fundadores de 1916, hasta la galería fotográfica verificada de todos los Alcaldes del municipio.',
 		href: '/historia',
 		imageSrc: '/galeria/_historia_del_municipio_rómulo_gallegos_img_0.webp',
 		badge: 'Línea de Tiempo',
@@ -50,9 +52,9 @@ const featuredSections = [
 		badge: 'Heráldica',
 	},
 	{
-		title: 'Geografía y Comunidades',
-		category: 'Territorio & Suelos',
-		description: 'Ríos San Carlos y Tinaco, suelos fértiles, biodiversidad autóctona, los 17 barrios urbanos y caseríos rurales.',
+		title: 'Geografía, Fauna y Comunidades',
+		category: 'Territorio & Ciencias',
+		description: 'Ríos San Carlos y Tinaco, catálogo zoológico de Eduardo Röhl, más de 55 sectores clasificados y la red de salud.',
 		href: '/geografia',
 		imageSrc: '/galeria/_municipio_img_1.webp',
 		badge: 'Geografía',
@@ -82,8 +84,18 @@ const featuredSections = [
 				</p>
 			</div>
 
-			<!-- Botones de Acción Inmediata -->
+			<!-- Botones de Acción Inmediata + Buscador Rápido -->
 			<div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+				<button
+					type="button"
+					class="open-search-trigger px-6 py-3.5 rounded-xl bg-amber-800 text-white font-semibold text-sm sm:text-base hover:bg-amber-900 shadow-sm hover:shadow-md transition-all flex items-center gap-2.5 cursor-pointer"
+				>
+					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+					</svg>
+					<span>Buscar en el Archivo</span>
+					<kbd class="px-1.5 py-0.5 text-xs bg-amber-900/80 rounded border border-amber-700/80 font-mono text-amber-200">Ctrl K</kbd>
+				</button>
 				<a
 					href="/galeria"
 					class="px-6 py-3.5 rounded-xl bg-neutral-900 text-white font-semibold text-sm sm:text-base hover:bg-neutral-800 shadow-sm hover:shadow-md transition-all flex items-center gap-2"
@@ -91,16 +103,7 @@ const featuredSections = [
 					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 						<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
 					</svg>
-					Explorar Galería de Fotos
-				</a>
-				<a
-					href="/historia"
-					class="px-6 py-3.5 rounded-xl bg-neutral-100 text-neutral-800 font-semibold text-sm sm:text-base hover:bg-neutral-200 border border-neutral-200/80 transition-all flex items-center gap-2"
-				>
-					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-						<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-					</svg>
-					Línea de Tiempo Histórica
+					Galería de Fotos ({stats[1].value})
 				</a>
 			</div>
 		</section>
@@ -179,6 +182,11 @@ const featuredSections = [
 			</div>
 		</section>
 
+		<!-- Mapa Territorial Interactivo -->
+		<section>
+			<InteractiveMap />
+		</section>
+
 		<!-- Muestra de Fotografías Históricas -->
 		<section class="bg-amber-50/60 border border-amber-200/70 rounded-3xl p-6 sm:p-10 space-y-6">
 			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -227,6 +235,11 @@ const featuredSections = [
 					</div>
 				</a>
 			</div>
+		</section>
+
+		<!-- Buzón de Aportes Ciudadanos y Memoria Viva -->
+		<section>
+			<CommunityContributions />
 		</section>
 	</div>
 </Layout>

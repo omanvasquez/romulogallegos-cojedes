@@ -1,0 +1,289 @@
+---
+const zones = [
+	{
+		id: 'zona-urbana',
+		name: 'Eje Urbano Central (Las Vegas)',
+		badge: 'Capital & Administración',
+		population: '82% de la Población',
+		focus: 'Comercio, Servicios, Educación, Artesanía y Vida Cívica',
+		sectorsCount: 23,
+		sectorsList: [
+			'Centro I', 'Centro II', 'El Retoño', 'Brisas del Retoño', '10 de Septiembre', 'El Laurel',
+			'Herederos de Zamora ("La Ponderosa")', 'Las Rosas', 'Los Cocos BM', 'Los Mangos Stadium',
+			'Mata Abdón I', 'Mata Abdón II', 'Mata Abdón III', 'San José', 'Urb. Gnl. Francisco de Miranda',
+			'Urb. Hugo Chávez', '24 de Junio', 'El Márquez', 'El Silencio', '23 de Enero', 'El Totumo',
+			'Las Babas', 'Belkis Lara'
+		],
+		landmarks: 'Plaza Bolívar, Iglesia San Roberto Bellarmino, Casa de la Cultura Octavio Páez, Biblioteca Pública, CDI Las Vegas, Estadio Ramón Sánchez.',
+		color: 'from-amber-600 to-amber-800',
+	},
+	{
+		id: 'zona-lablanca',
+		name: 'Eje La Blanca · Las Margaritas · Gabinero',
+		badge: 'Polo Agrícola & Cerealero',
+		population: 'Gran expansión demográfica',
+		focus: 'Silos de Almacenamiento, Maíz, Frutales y Parcelas Campesinas',
+		sectorsCount: 19,
+		sectorsList: [
+			'La Blanca', 'La Igualdad', 'La Romana', 'Las Margaritas 1 BM', 'Las Margaritas 2 BM',
+			'Las Margaritas "Los Mangos"', 'Los Pajaritos', 'Mafralet', 'Pica 1', 'Pica 2', 'Pica 3', 'Pica 4',
+			'Rincón Moreno', 'Sueño Bolivariano', 'Virgen de Gabinero', 'Jardines de Gabinero BM',
+			'Yaguara de Gabinero', 'Algarrobo', 'Cañito'
+		],
+		landmarks: 'Planta de Silos La Blanca, Ambulatorio Rural Las Margaritas, Ambulatorio La Blanca, Escuela La Blanca.',
+		color: 'from-emerald-600 to-emerald-800',
+	},
+	{
+		id: 'zona-espinal',
+		name: 'Eje El Espinal · San Miguel · Puerta Negra',
+		badge: 'Corredor Agroindustrial & Citrícola',
+		population: 'Tradición tabacalera y citrícola',
+		focus: 'Caña de Azúcar, Naranja California, Talleres Agrícolas e Invernaderos',
+		sectorsCount: 13,
+		sectorsList: [
+			'El Espinal 1 BM', 'El Espinal 2A', 'El Espinal 2B', 'Las Delicias BM', 'Las Villas BM',
+			'Puertas Negras (Sector 1)', 'Puertas Negras (Sector 2)', 'San Miguel 1 BM', 'San Miguel 2 BM',
+			'Punta Blanca', 'San Marcos', 'La Yunta', 'Flor Amarillo'
+		],
+		landmarks: 'Hacienda La Ponderosa (535 Has), Hacienda Monasterios, Parroquia Santísima Trinidad, Hornos históricos de tabaco de Buen Pan, Ambulatorio El Espinal.',
+		color: 'from-blue-600 to-blue-800',
+	},
+	{
+		id: 'zona-sur',
+		name: 'Eje Sabana Sur · El Charcote · Caseríos',
+		badge: 'Planicie Aluvial & Ganadería',
+		population: 'Caseríos y fundos campesinos',
+		focus: 'Ganadería Bovina (+67.000 Cabezas), Centros de Recría, Pesca y Bosques de Galería',
+		sectorsCount: 15,
+		sectorsList: [
+			'Caño La Iguana', 'Charcote Camoruquito', 'Taguara El Charcote', 'El Amparo', 'El Tirao',
+			'El Guásimo', 'El Jobal', 'Guasimal 2', 'La Fortuna', 'La Vigía', 'Las Pacas', 'Maporal',
+			'Sabana Larga', 'Ojo de Agua', 'Felipero'
+		],
+		landmarks: 'Hatos ganaderos de recría, Humedales de Camoruquito, Confluencia de los ríos Tinaco y San Carlos, Ambulatorio La Vigía, Ambulatorio Sabana Larga.',
+		color: 'from-indigo-600 to-indigo-800',
+	},
+];
+---
+
+<div class="bg-white rounded-3xl border border-neutral-200/90 shadow-sm p-6 sm:p-10 space-y-8" id="interactive-map-root">
+	<!-- Encabezado del Mapa -->
+	<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-neutral-100 pb-5">
+		<div class="space-y-1">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
+				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.284a1.875 1.875 0 00-1.006 0L3.623 5.721A1.125 1.125 0 003 6.728v12.35c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z" />
+				</svg>
+				Cartografía Interactiva
+			</div>
+			<h3 class="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
+				Mapa Territorial del Municipio Rómulo Gallegos
+			</h3>
+			<p class="text-xs sm:text-sm text-neutral-600">
+				Haz clic en los 4 ejes territoriales o en el esquema geográfico para consultar sus comunidades, haciendas e hitos.
+			</p>
+		</div>
+	</div>
+
+	<!-- Selector de Ejes / Píldoras -->
+	<div class="grid grid-cols-2 lg:grid-cols-4 gap-3" role="tablist">
+		{zones.map((z, idx) => (
+			<button
+				type="button"
+				data-zone-btn={z.id}
+				class={`map-zone-btn p-3.5 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-1 ${
+					idx === 0
+						? 'bg-neutral-900 text-white border-neutral-900 shadow-md ring-2 ring-amber-500/50'
+						: 'bg-neutral-50 text-neutral-700 border-neutral-200/80 hover:bg-neutral-100'
+				}`}
+			>
+				<span class="text-[10px] font-bold uppercase tracking-wider opacity-80 block">
+					{z.badge}
+				</span>
+				<span class="text-xs sm:text-sm font-bold block leading-tight">
+					{z.name}
+				</span>
+				<span class="text-[11px] font-medium opacity-70 block pt-1">
+					{z.sectorsCount} sectores
+				</span>
+			</button>
+		))}
+	</div>
+
+	<!-- Grid de Esquema Visual y Panel de Detalles -->
+	<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+		<!-- Esquema Cartográfico Vectorial SVG -->
+		<div class="lg:col-span-6 bg-neutral-900 text-white rounded-3xl p-6 sm:p-8 border border-neutral-800 shadow-inner relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+			<!-- Ríos Fluviales Indicados -->
+			<div class="flex items-center justify-between text-[11px] text-sky-400 font-mono border-b border-neutral-800 pb-2 mb-4">
+				<span class="flex items-center gap-1">
+					<span class="w-2 h-2 rounded-full bg-sky-500"></span>
+					Oeste: Río San Carlos (Tirgua)
+				</span>
+				<span class="flex items-center gap-1">
+					Este: Río Tinaco
+					<span class="w-2 h-2 rounded-full bg-sky-500"></span>
+				</span>
+			</div>
+
+			<!-- Esquema Gráfico de Regiones -->
+			<div class="space-y-3 my-auto">
+				<div
+					data-zone-box="zona-urbana"
+					class="map-svg-region p-4 rounded-2xl bg-amber-950/80 border-2 border-amber-500 text-white cursor-pointer transition-all duration-300 hover:scale-[1.02] shadow-lg flex items-center justify-between"
+				>
+					<div>
+						<span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Norte · Casco Urbano</span>
+						<h4 class="text-base font-bold text-white">Las Vegas (Centro & Urbanismos)</h4>
+						<p class="text-xs text-amber-200/80">Plaza Bolívar · Templo · Casa de la Cultura</p>
+					</div>
+					<span class="px-2.5 py-1 rounded-full bg-amber-500 text-black text-xs font-extrabold">23 Sectores</span>
+				</div>
+
+				<div class="grid grid-cols-2 gap-3">
+					<div
+						data-zone-box="zona-lablanca"
+						class="map-svg-region p-3.5 rounded-2xl bg-neutral-800/80 border border-neutral-700 text-neutral-300 cursor-pointer transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between"
+					>
+						<div>
+							<span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Noreste</span>
+							<h5 class="text-sm font-bold text-white leading-tight">La Blanca · Margaritas</h5>
+						</div>
+						<span class="text-[11px] font-semibold text-emerald-300 mt-2">19 Sectores · Silos</span>
+					</div>
+
+					<div
+						data-zone-box="zona-espinal"
+						class="map-svg-region p-3.5 rounded-2xl bg-neutral-800/80 border border-neutral-700 text-neutral-300 cursor-pointer transition-all duration-300 hover:scale-[1.02] flex flex-col justify-between"
+					>
+						<div>
+							<span class="text-[10px] font-bold uppercase tracking-wider text-blue-400">Noroeste</span>
+							<h5 class="text-sm font-bold text-white leading-tight">El Espinal · Puerta Negra</h5>
+						</div>
+						<span class="text-[11px] font-semibold text-blue-300 mt-2">13 Sectores · La Ponderosa</span>
+					</div>
+				</div>
+
+				<div
+					data-zone-box="zona-sur"
+					class="map-svg-region p-4 rounded-2xl bg-neutral-800/80 border border-neutral-700 text-neutral-300 cursor-pointer transition-all duration-300 hover:scale-[1.02] flex items-center justify-between"
+				>
+					<div>
+						<span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Sur · Planicie Aluvial</span>
+						<h4 class="text-base font-bold text-white">El Charcote · Sabana Sur & Caseríos</h4>
+						<p class="text-xs text-neutral-400">Humedales · Ganadería (+67.000 Cabezas)</p>
+					</div>
+					<span class="px-2.5 py-1 rounded-full bg-neutral-700 text-white text-xs font-bold">15 Sectores</span>
+				</div>
+			</div>
+
+			<div class="text-[11px] text-neutral-400 text-center border-t border-neutral-800 pt-3 mt-4">
+				Eje fluvial articulado por el histórico <strong>Caño Buen Pan</strong> y <strong>Caño La Yaguara</strong>
+			</div>
+		</div>
+
+		<!-- Panel Informativo Dinámico del Eje Seleccionado -->
+		<div class="lg:col-span-6 bg-neutral-50 rounded-3xl p-6 sm:p-8 border border-neutral-200/90 space-y-6" id="zone-details-panel">
+			<!-- Se inyecta dinámicamente con JavaScript -->
+		</div>
+	</div>
+</div>
+
+<script define:vars={{ zoneData: zones }}>
+	function setupInteractiveMap() {
+		const btns = document.querySelectorAll('.map-zone-btn');
+		const boxes = document.querySelectorAll('.map-svg-region');
+		const panel = document.getElementById('zone-details-panel');
+
+		if (!panel) return;
+
+		function selectZone(zoneId) {
+			const zone = zoneData.find((z) => z.id === zoneId) || zoneData[0];
+
+			// Actualizar Botones
+			btns.forEach((btn) => {
+				const isCurrent = btn.getAttribute('data-zone-btn') === zone.id;
+				if (isCurrent) {
+					btn.className = 'map-zone-btn p-3.5 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-1 bg-neutral-900 text-white border-neutral-900 shadow-md ring-2 ring-amber-500/50';
+				} else {
+					btn.className = 'map-zone-btn p-3.5 rounded-2xl text-left border transition-all duration-200 cursor-pointer flex flex-col justify-between space-y-1 bg-neutral-50 text-neutral-700 border-neutral-200/80 hover:bg-neutral-100';
+				}
+			});
+
+			// Actualizar Cajas Gráficas
+			boxes.forEach((box) => {
+				const isCurrent = box.getAttribute('data-zone-box') === zone.id;
+				if (isCurrent) {
+					box.classList.remove('bg-neutral-800/80', 'border-neutral-700', 'text-neutral-300');
+					box.classList.add('bg-amber-950/90', 'border-2', 'border-amber-500', 'text-white', 'shadow-lg');
+				} else {
+					box.classList.remove('bg-amber-950/90', 'border-2', 'border-amber-500', 'shadow-lg');
+					box.classList.add('bg-neutral-800/80', 'border', 'border-neutral-700', 'text-neutral-300');
+				}
+			});
+
+			// Renderizar Panel de Detalles
+			panel.innerHTML = `
+				<div class="space-y-4">
+					<div class="flex items-center justify-between border-b border-neutral-200/80 pb-3">
+						<span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-100/70 px-2.5 py-1 rounded-md">
+							${zone.badge}
+						</span>
+						<span class="text-xs font-bold text-neutral-500">
+							${zone.sectorsCount} Sectores Registrados
+						</span>
+					</div>
+
+					<div class="space-y-1">
+						<h4 class="text-2xl font-extrabold text-neutral-950">
+							${zone.name}
+						</h4>
+						<p class="text-xs sm:text-sm font-semibold text-neutral-600">
+							Vocación: ${zone.focus}
+						</p>
+					</div>
+
+					<div class="p-3.5 bg-white rounded-2xl border border-neutral-200/80 space-y-1 text-xs sm:text-sm">
+						<span class="font-bold text-neutral-900 block">Hitos y Monumentos:</span>
+						<p class="text-neutral-600 leading-relaxed">${zone.landmarks}</p>
+					</div>
+
+					<div class="space-y-2">
+						<span class="text-xs font-bold uppercase tracking-wider text-neutral-700 block">
+							Comunidades y Sectores que lo integran:
+						</span>
+						<div class="max-h-48 overflow-y-auto pr-1">
+							<ul class="grid grid-cols-2 gap-1.5 text-xs font-medium text-neutral-800">
+								${zone.sectorsList.map((sec) => `
+									<li class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-neutral-200/70 shadow-2xs truncate">
+										<span class="w-1.5 h-1.5 rounded-full bg-amber-600 shrink-0"></span>
+										<span class="truncate">${sec}</span>
+									</li>
+								`).join('')}
+							</ul>
+						</div>
+					</div>
+				</div>
+			`;
+		}
+
+		btns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const id = btn.getAttribute('data-zone-btn');
+				if (id) selectZone(id);
+			});
+		});
+
+		boxes.forEach((box) => {
+			box.addEventListener('click', () => {
+				const id = box.getAttribute('data-zone-box');
+				if (id) selectZone(id);
+			});
+		});
+
+		// Inicializar en Zona Urbana
+		selectZone('zona-urbana');
+	}
+
+	setupInteractiveMap();
+</script>

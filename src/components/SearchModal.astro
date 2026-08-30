@@ -1,0 +1,179 @@
+---
+import { searchIndex } from '../data/searchIndex';
+---
+
+<!-- Modal de Búsqueda Global -->
+<div
+	id="search-modal"
+	class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden flex items-start justify-center p-4 sm:p-6 md:p-20 overflow-y-auto"
+	role="dialog"
+	aria-modal="true"
+	aria-label="Buscador del Archivo Digital"
+>
+	<div class="relative w-full max-w-2xl bg-white rounded-2xl shadow-2xl border border-neutral-200 overflow-hidden flex flex-col mt-4 sm:mt-10 animate-in fade-in zoom-in-95 duration-150">
+		<!-- Barra de Entrada de Búsqueda -->
+		<div class="p-4 sm:p-5 border-b border-neutral-200 flex items-center gap-3 bg-neutral-50/70">
+			<svg class="w-5 h-5 text-neutral-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+			</svg>
+			<input
+				type="search"
+				id="search-input"
+				placeholder="Buscar en el archivo (ej. Isora, Ponderosa, Alcaldes, Chigüire, 1916...)"
+				class="w-full bg-transparent border-none text-neutral-900 placeholder:text-neutral-400 focus:outline-none text-sm sm:text-base"
+				autocomplete="off"
+				spellcheck="false"
+			/>
+			<button
+				type="button"
+				id="search-close-btn"
+				class="px-2 py-1 text-xs font-semibold text-neutral-500 bg-neutral-200/80 hover:bg-neutral-300 rounded-md transition-colors"
+			>
+				ESC
+			</button>
+		</div>
+
+		<!-- Lista de Resultados Dinámicos -->
+		<div class="max-h-[60vh] overflow-y-auto p-3 sm:p-4 divide-y divide-neutral-100" id="search-results">
+			<!-- Se inyecta con JavaScript -->
+		</div>
+
+		<!-- Pie del Buscador -->
+		<div class="p-3 bg-neutral-100/70 border-t border-neutral-200 flex items-center justify-between text-[11px] text-neutral-500 font-medium px-4">
+			<span class="flex items-center gap-1.5">
+				<kbd class="px-1.5 py-0.5 bg-white rounded border border-neutral-300 font-mono shadow-2xs">ESC</kbd> para cerrar
+			</span>
+			<span id="search-count-label">
+				{searchIndex.length} temas indexados
+			</span>
+		</div>
+	</div>
+</div>
+
+<script define:vars={{ searchData: searchIndex }}>
+	function setupGlobalSearch() {
+		const modal = document.getElementById('search-modal');
+		const input = document.getElementById('search-input');
+		const resultsContainer = document.getElementById('search-results');
+		const closeBtn = document.getElementById('search-close-btn');
+		const countLabel = document.getElementById('search-count-label');
+		const openBtns = document.querySelectorAll('.open-search-trigger');
+
+		if (!modal || !input || !resultsContainer) return;
+
+		function openSearch() {
+			modal.classList.remove('hidden');
+			document.body.style.overflow = 'hidden';
+			input.value = '';
+			renderResults(searchData.slice(0, 6)); // Muestra los primeros sugeridos
+			setTimeout(() => input.focus(), 50);
+		}
+
+		function closeSearch() {
+			modal.classList.add('hidden');
+			document.body.style.overflow = '';
+		}
+
+		function normalizeText(txt) {
+			return txt
+				.toLowerCase()
+				.normalize('NFD')
+				.replace(/[\u0300-\u036f]/g, '');
+		}
+
+		function renderResults(items, query = '') {
+			resultsContainer.innerHTML = '';
+
+			if (items.length === 0) {
+				resultsContainer.innerHTML = `
+					<div class="p-8 text-center text-neutral-500 space-y-2">
+						<svg class="w-8 h-8 mx-auto text-neutral-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+							<path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+						</svg>
+						<p class="text-sm font-semibold">No se encontraron resultados para "${query}"</p>
+						<p class="text-xs text-neutral-400">Intenta buscar por personas, apellidos, sectores o años.</p>
+					</div>
+				`;
+				if (countLabel) countLabel.textContent = '0 resultados';
+				return;
+			}
+
+			if (countLabel) {
+				countLabel.textContent = `${items.length} ${items.length === 1 ? 'resultado' : 'resultados'}`;
+			}
+
+			items.forEach((item) => {
+				const el = document.createElement('a');
+				el.href = item.url;
+				el.className = 'group block p-3 sm:p-3.5 rounded-xl hover:bg-amber-50/80 transition-colors focus:bg-amber-50/80 focus:outline-none';
+
+				const badgeColors = {
+					Historia: 'bg-blue-50 text-blue-800 border-blue-200/60',
+					Biografías: 'bg-amber-50 text-amber-800 border-amber-200/60',
+					Patrimonio: 'bg-emerald-50 text-emerald-800 border-emerald-200/60',
+					Geografía: 'bg-teal-50 text-teal-800 border-teal-200/60',
+					Símbolos: 'bg-rose-50 text-rose-800 border-rose-200/60',
+					Galería: 'bg-purple-50 text-purple-800 border-purple-200/60',
+				};
+
+				const badgeClass = badgeColors[item.category] || 'bg-neutral-100 text-neutral-800';
+
+				el.innerHTML = `
+					<div class="flex items-center justify-between gap-2 mb-1">
+						<h4 class="text-sm font-bold text-neutral-900 group-hover:text-amber-900 group-focus:text-amber-900">
+							${item.title}
+						</h4>
+						<span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${badgeClass} shrink-0">
+							${item.category}
+						</span>
+					</div>
+					<p class="text-xs text-neutral-600 line-clamp-2 leading-relaxed">
+						${item.description}
+					</p>
+				`;
+
+				resultsContainer.appendChild(el);
+			});
+		}
+
+		input.addEventListener('input', (e) => {
+			const query = normalizeText(e.target.value.trim());
+
+			if (!query) {
+				renderResults(searchData.slice(0, 6));
+				return;
+			}
+
+			const filtered = searchData.filter((item) => {
+				const matchTitle = normalizeText(item.title).includes(query);
+				const matchDesc = normalizeText(item.description).includes(query);
+				const matchKeywords = item.keywords.some((k) => normalizeText(k).includes(query));
+				return matchTitle || matchDesc || matchKeywords;
+			});
+
+			renderResults(filtered, e.target.value.trim());
+		});
+
+		openBtns.forEach((btn) => btn.addEventListener('click', openSearch));
+		closeBtn?.addEventListener('click', closeSearch);
+
+		modal.addEventListener('click', (e) => {
+			if (e.target === modal) closeSearch();
+		});
+
+		// Atajo de Teclado (Ctrl+K o /)
+		window.addEventListener('keydown', (e) => {
+			if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+				e.preventDefault();
+				openSearch();
+			} else if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+				e.preventDefault();
+				openSearch();
+			} else if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+				closeSearch();
+			}
+		});
+	}
+
+	setupGlobalSearch();
+</script>

@@ -2,6 +2,8 @@
 import Layout from '../layouts/Layout.astro';
 import DataCard from '../components/DataCard.astro';
 import ChronicleAccordion from '../components/ChronicleAccordion.astro';
+import InteractiveMap from '../components/InteractiveMap.astro';
+import CommunityContributions from '../components/CommunityContributions.astro';
 
 const sectorAxes = [
 	{
@@ -140,7 +142,7 @@ const healthFacilities = [
 				Geografía, Ecosistemas, Fauna y Vegetación
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Compendio científico y documental exhaustivo: clasificación biológica y taxonómica de la fauna y flora, balance climatológico, geomorfología de suelos, cuencas fluviales, haciendas históricas y el directorio de {totalSectorsCount} comunidades.
+				Compendio científico y documental exhaustivo: clasificación biológica y taxonómica de la fauna y flora, balance climatológico, geomorfología de suelos, cuencas fluviales, mapa territorial interactivo y el directorio oficial de {totalSectorsCount} comunidades.
 			</p>
 		</header>
 
@@ -166,6 +168,11 @@ const healthFacilities = [
 				valor="1.208 mm"
 				description="Régimen bimodal de lluvias (mayo-nov)"
 			/>
+		</section>
+
+		<!-- Sección 0: Mapa Territorial Interactivo -->
+		<section>
+			<InteractiveMap />
 		</section>
 
 		<!-- Sección 1: Clima, Meteorología y Geomorfología -->
@@ -687,6 +694,11 @@ const healthFacilities = [
 					</div>
 				))}
 			</div>
+		</section>
+
+		<!-- Sección 8: Buzón de Aportes Comunitarios -->
+		<section>
+			<CommunityContributions />
 		</section>
 
 		<!-- Ficha Bibliográfica -->
