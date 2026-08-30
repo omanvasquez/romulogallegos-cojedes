@@ -1,87 +1,231 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const sections = [
+const stats = [
+	{ label: 'Años de Memoria', value: '+100', desc: 'Desde los labriegos de 1916 en Caño Buen Pan' },
+	{ label: 'Fotos Rescatadas', value: '130+', desc: 'Registros visuales patrimoniales del municipio' },
+	{ label: 'Superficie Fértil', value: '92.700', unit: 'Has', desc: 'Llanos aluviales entre los ríos San Carlos y Tinaco' },
+	{ label: 'Autonomía Cívica', value: '1994', desc: '8vo municipio creado en el Estado Cojedes' },
+];
+
+const featuredSections = [
 	{
-		title: 'Símbolos Patrios',
-		description: 'Bandera oficial, Escudo de Armas y reseña del Himno Municipal "Estampas Veguenses".',
-		href: '/simbolos',
-		badge: 'Identidad',
+		title: 'Galería Fotográfica Patrimonial',
+		category: 'Acervo Visual',
+		description: 'Más de 130 fotografías históricas restauradas: templos, faenas del campo, cultores, fiestas patronales y eventos deportivos.',
+		href: '/galeria',
+		imageSrc: '/galeria/_iglesia_católica_img_0.webp',
+		badge: '130+ Fotos',
 	},
 	{
-		title: 'Nuestra Historia',
-		description: 'Línea de tiempo cronológica: desde las primeras rancherías en el Caño Buen Pan hasta la autonomía municipal.',
-		href: '/historia',
-		badge: 'Memoria',
-	},
-	{
-		title: 'Geografía y Entorno',
-		description: 'Métricas territoriales, cuencas de los ríos San Carlos y Tinaco, suelos y biodiversidad.',
-		href: '/geografia',
-		badge: 'Territorio',
-	},
-	{
-		title: 'Cultura y Tradiciones',
-		description: 'Mitos como El Mango Pequeñero, Parrandas Navideñas, Locainas y semblanzas de cultores locales.',
+		title: 'Biografías & Cultores Veguenses',
+		category: 'Gente & Legado',
+		description: 'Semblanzas de José "Cheo" Peña, Isora Molina, el cronista Isaac Mujica, poetas y compositores que forjaron la identidad local.',
 		href: '/cultura',
-		badge: 'Patrimonio',
+		imageSrc: '/galeria/_biografía_de_jose_peña_img_0.webp',
+		badge: 'Semblanzas',
+	},
+	{
+		title: 'Patrimonio & Lugares Históricos',
+		category: 'Monumentos & Espacios',
+		description: 'La Iglesia San Roberto Bellarmino (1956), la Casa de la Cultura Octavio Páez, la Plaza Bolívar y la Biblioteca Pública.',
+		href: '/lugares',
+		imageSrc: '/galeria/_casa_de_la_cultura_img_0.webp',
+		badge: 'Monumentos',
+	},
+	{
+		title: 'Cronología y Evolución Histórica',
+		category: 'Memoria Documental',
+		description: 'Desde las tribus Coaheri y los colonos de Las Matas (1916), pasando por los hornos de tabaco hasta la autonomía municipal.',
+		href: '/historia',
+		imageSrc: '/galeria/_historia_del_municipio_rómulo_gallegos_img_0.webp',
+		badge: 'Línea de Tiempo',
+	},
+	{
+		title: 'Símbolos Patrios Municipales',
+		category: 'Identidad Cívica',
+		description: 'Bandera oficial de la U.E. Alejandro Febres (2005), Escudo de Armas y ficha técnica del Himno "Estampas Veguenses".',
+		href: '/simbolos',
+		imageSrc: '/bandera.webp',
+		badge: 'Heráldica',
+	},
+	{
+		title: 'Geografía y Comunidades',
+		category: 'Territorio & Suelos',
+		description: 'Ríos San Carlos y Tinaco, suelos fértiles, biodiversidad autóctona, los 17 barrios urbanos y caseríos rurales.',
+		href: '/geografia',
+		imageSrc: '/galeria/_municipio_img_1.webp',
+		badge: 'Geografía',
 	},
 ];
 ---
 
 <Layout
-	title="Inicio | Archivo Digital Rómulo Gallegos"
-	description="Archivo Digital del Municipio Rómulo Gallegos (Las Vegas, Cojedes). Espacio de consulta histórica, geográfica y cultural."
+	title="Inicio | Archivo Digital Rómulo Gallegos (Las Vegas, Cojedes)"
+	description="Portal de preservación histórica, fotográfica, documental y cultural del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes, Venezuela)."
 >
-	<div class="space-y-12 sm:space-y-16">
-		<!-- Hero Section -->
-		<section class="bg-neutral-50/80 border border-neutral-200/80 rounded-2xl p-8 sm:p-14 text-center space-y-5 shadow-xs">
-			<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-neutral-200/70 text-neutral-800">
-				Las Vegas · Estado Cojedes
-			</span>
-			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950 max-w-3xl mx-auto leading-tight">
-				Archivo Digital del Municipio Rómulo Gallegos
-			</h1>
-			<p class="text-base sm:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed">
-				Un espacio estático dedicado a preservar la memoria histórica, la geografía y la cultura de Las Vegas y sus pobladores.
-			</p>
-		</section>
+	<div class="space-y-16 sm:space-y-24">
+		<!-- Hero Principal Editorial / Museo -->
+		<section class="relative bg-white rounded-3xl border border-neutral-200/90 overflow-hidden shadow-sm p-8 sm:p-14 lg:p-16 text-center space-y-8">
+			<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200/70">
+				<span class="w-2 h-2 rounded-full bg-amber-600"></span>
+				Las Vegas · Estado Cojedes · Archivo Patrimonial
+			</div>
 
-		<!-- Grid de Enlaces a Secciones -->
-		<section class="space-y-6">
-			<div class="border-b border-neutral-200 pb-3">
-				<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
-					Secciones de Consulta
-				</h2>
-				<p class="text-sm text-neutral-500">
-					Acceso directo a los capítulos del compendio enciclopédico.
+			<div class="space-y-4 max-w-4xl mx-auto">
+				<h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-neutral-950 leading-[1.15]">
+					Archivo Digital del Municipio <br class="hidden sm:inline" />
+					<span class="text-amber-800">Rómulo Gallegos</span>
+				</h1>
+				<p class="text-base sm:text-xl text-neutral-600 max-w-3xl mx-auto leading-relaxed font-normal">
+					Un monumento digital dedicado a rescatar y preservar para siempre la memoria oral, la geografía fértil, las fotografías históricas y el espíritu noble de Las Vegas y sus pobladores.
 				</p>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-				{sections.map((section) => (
+			<!-- Botones de Acción Inmediata -->
+			<div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+				<a
+					href="/galeria"
+					class="px-6 py-3.5 rounded-xl bg-neutral-900 text-white font-semibold text-sm sm:text-base hover:bg-neutral-800 shadow-sm hover:shadow-md transition-all flex items-center gap-2"
+				>
+					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+					</svg>
+					Explorar Galería de Fotos
+				</a>
+				<a
+					href="/historia"
+					class="px-6 py-3.5 rounded-xl bg-neutral-100 text-neutral-800 font-semibold text-sm sm:text-base hover:bg-neutral-200 border border-neutral-200/80 transition-all flex items-center gap-2"
+				>
+					<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+					</svg>
+					Línea de Tiempo Histórica
+				</a>
+			</div>
+		</section>
+
+		<!-- Métricas e Impacto Histórico -->
+		<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+			{stats.map((st) => (
+				<article class="bg-white rounded-2xl border border-neutral-200/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between text-center">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
+						{st.label}
+					</span>
+					<p class="text-3xl sm:text-4xl font-extrabold text-neutral-950 tracking-tight">
+						{st.value} <span class="text-sm font-semibold text-neutral-500">{st.unit || ''}</span>
+					</p>
+					<p class="text-xs text-neutral-500 mt-2 leading-relaxed">
+						{st.desc}
+					</p>
+				</article>
+			))}
+		</section>
+
+		<!-- Mosaico de Secciones Principales -->
+		<section class="space-y-8">
+			<div class="border-b border-neutral-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+				<div>
+					<span class="text-xs font-bold uppercase tracking-wider text-neutral-500">
+						Capítulos Documentales
+					</span>
+					<h2 class="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
+						Explora el Archivo Digital
+					</h2>
+				</div>
+				<p class="text-xs sm:text-sm text-neutral-500">
+					Acceso directo a las 6 áreas temáticas del compendio
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				{featuredSections.map((sec) => (
 					<a
-						href={section.href}
-						class="group bg-white rounded-xl border border-neutral-200 p-6 sm:p-7 shadow-xs hover:border-neutral-400 hover:shadow-sm transition-all duration-200 flex flex-col justify-between"
+						href={sec.href}
+						class="group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-400 transition-all duration-300 flex flex-col justify-between"
 					>
-						<div class="space-y-3">
-							<div class="flex items-center justify-between">
-								<span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2.5 py-0.5 rounded-md">
-									{section.badge}
-								</span>
-								<span class="text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all duration-200 text-sm font-semibold flex items-center gap-1">
-									Entrar &rarr;
-								</span>
+						<div class="relative aspect-16/10 w-full overflow-hidden bg-neutral-100">
+							<img
+								src={sec.imageSrc}
+								alt={sec.title}
+								loading="lazy"
+								class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+							/>
+							<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-neutral-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-xs border border-neutral-200/60">
+								{sec.badge}
 							</div>
-							<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 group-hover:text-neutral-800">
-								{section.title}
-							</h3>
-							<p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
-								{section.description}
-							</p>
+						</div>
+
+						<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+							<div class="space-y-2">
+								<span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded inline-block">
+									{sec.category}
+								</span>
+								<h3 class="text-xl font-bold text-neutral-950 group-hover:text-amber-800 transition-colors leading-snug">
+									{sec.title}
+								</h3>
+								<p class="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+									{sec.description}
+								</p>
+							</div>
+
+							<div class="pt-2 border-t border-neutral-100 flex items-center justify-between text-xs font-bold text-neutral-900 group-hover:text-amber-800">
+								<span>Ver capítulo completo</span>
+								<span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+							</div>
 						</div>
 					</a>
 				))}
+			</div>
+		</section>
+
+		<!-- Muestra de Fotografías Históricas -->
+		<section class="bg-amber-50/60 border border-amber-200/70 rounded-3xl p-6 sm:p-10 space-y-6">
+			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+				<div class="space-y-1">
+					<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
+						Memoria Fotográfica
+					</span>
+					<h3 class="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
+						Rostros, Templos y Tradición
+					</h3>
+					<p class="text-sm text-neutral-600">
+						Un vistazo a las fotografías rescatadas de los archivos municipales.
+					</p>
+				</div>
+				<a
+					href="/galeria"
+					class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 text-white text-xs sm:text-sm font-bold hover:bg-amber-800 transition-colors shadow-xs"
+				>
+					Ver todas las fotos &rarr;
+				</a>
+			</div>
+
+			<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
+					<img src="/galeria/_iglesia_católica_img_0.webp" alt="Iglesia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+						<span class="text-white text-[11px] font-semibold leading-tight">La Iglesia (1958)</span>
+					</div>
+				</a>
+				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
+					<img src="/galeria/_biografía_de_jose_peña_img_0.webp" alt="Cheo Peña" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+						<span class="text-white text-[11px] font-semibold leading-tight">Cheo Peña en su Taller</span>
+					</div>
+				</a>
+				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
+					<img src="/galeria/_biografía_de_isora_molina_img_0.webp" alt="Isora Molina" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+						<span class="text-white text-[11px] font-semibold leading-tight">Isora Molina</span>
+					</div>
+				</a>
+				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
+					<img src="/galeria/_casa_de_la_cultura_img_0.webp" alt="Casa de la Cultura" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
+						<span class="text-white text-[11px] font-semibold leading-tight">Casa de la Cultura (1994)</span>
+					</div>
+				</a>
 			</div>
 		</section>
 	</div>

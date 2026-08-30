@@ -1,280 +1,298 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ChronicleAccordion from '../components/ChronicleAccordion.astro';
-import CultorCard from '../components/CultorCard.astro';
+
+const featuredBiographies = [
+	{
+		id: 'cheo-pena',
+		name: 'José "Cheo" Peña',
+		specialty: 'Artesano Escultor · "El Rey de las Taparas"',
+		period: '1949 – Presente',
+		imageSrc: '/galeria/_biografía_de_jose_peña_img_0.webp',
+		imageAlt: 'Retrato de José Cheo Peña en su taller',
+		badge: 'Patrimonio Viviente',
+		summary: 'Nacido en Portuguesa en 1949, llegó a Las Vegas a los 14 años atraído por el auge del tabaco en los hornos de El Espinal (Hornos de Buen Pan). En estas tierras echó raíces junto a su esposa Ligia Lara y sus tres hijos veguenses.',
+		body: [
+			'Desde muy temprana edad, Cheo transformaba los elementos que el llano ponía a su alcance en juguetes cotidianos: trompos de madera, carritos de tusa y zarandas. Sin haber cursado estudios formales de bellas artes, su talento innato floreció en el tallado y modelado de la <strong>tapara (totuma)</strong>, madera rústica y raíces.',
+			'Su obra abarca desde recreaciones costumbristas de faenas llaneras y pesebres criollos hasta sofisticadas esculturas que han sido expuestas en galerías regionales y nacionales. Cheo Peña no solo es artesano: es un guardián de la memoria material veguense, demostrando que con los frutos de la tierra se puede forjar la más alta expresión del arte popular.',
+		],
+		quote: '«El arte no se estudia cuando ya viene sembrado en las manos y en el corazón del llanero.»',
+	},
+	{
+		id: 'isora-molina',
+		name: 'Isora del Carmen Molina',
+		specialty: 'Promotora Cultural, Atleta y Líder Comunitaria',
+		period: '1964 – 2022',
+		imageSrc: '/galeria/_biografía_de_isora_molina_img_0.webp',
+		imageAlt: 'Isora Molina en su juventud',
+		badge: 'Memoria Inolvidable',
+		summary: 'Nacida el 3 de septiembre de 1964 en una humilde casa de bahareque en Las Vegas. Hija de Juan Montenegro y Esther Rodríguez, creció en una familia de 11 hermanos superando las precariedades sanitarias de la época.',
+		body: [
+			'Durante su juventud se convirtió en una formidable <strong>atleta de voleibol</strong>, representando con orgullo al estado Cojedes en certámenes interregionales. Su disciplina deportiva se transformó con los años en una incansable vocación de servicio social y cultural.',
+			'Isora fue columna vertebral en la fundación y consolidación de la <strong>Casa de la Cultura "Prof. Octavio Páez"</strong>, donde consagró su vida al rescate de las danzas tradicionales, la formación de niños en situación vulnerable y la defensa de la identidad veguense. En su conmovedor testamento biográfico titulado <em>"¡He aquí lo que he luchado!"</em>, dejó plasmado su amor indestructible por Las Vegas.',
+		],
+		quote: '«Mi lucha nunca fue por aplausos, sino para que cada niño veguense tuviera un espacio digno donde cantar, bailar y sentirse orgulloso de sus raíces.»',
+	},
+	{
+		id: 'isaac-mujica',
+		name: 'José Ysaac Mujica Álvarez',
+		specialty: 'Cronista Oficial, Folklorista y Poeta Ambientalista',
+		period: '1965 – Presente',
+		imageSrc: '/galeria/_biografía_de_jose_peña_img_16.webp',
+		imageAlt: 'José Ysaac Mujica Álvarez',
+		badge: 'Cronista Municipal',
+		summary: 'Cronista Oficial del Municipio Rómulo Gallegos. Dedicado desde su adolescencia a la investigación histórica, la preservación ecológica y la recopilación de la memoria oral de los pobladores.',
+		body: [
+			'Autor de obras poéticas y de investigación comunitaria fundamentales como <em>"Oda al campesino en su día"</em> y el ensayo costumbrista <em>"Entre poetas y locos"</em>. Coautor del diseño y sustento heráldico del Escudo de Armas y letrista del Himno Municipal <em>"Estampas Veguenses"</em>.',
+			'Su incansable labor de campo ha permitido rescatar los nombres de los primeros pobladores de 1916 y salvaguardar las leyendas orales que hoy nutren este archivo digital.',
+		],
+	},
+];
+
+const otherCultores = [
+	{
+		name: 'Italia Porfiria Salomone Rodríguez',
+		role: 'Educadora y Poeta Infantil (Nacida en 1964)',
+		desc: 'Licenciada en Educación e integrante histórica del círculo de escritores de Las Vegas. Especializada en la literatura infantil con obras consagradas como "Gladiador", "Campanas" y "Morrocoy", ganadora de múltiples certámenes de autores inéditos.',
+	},
+	{
+		name: 'Braulio José Sánchez Mena',
+		role: 'Compositor Criollo (Felipero, 1963)',
+		desc: 'Inspirado en las faenas del conuco, el río y la pesca. Célebre creador de piezas folclóricas llenas de picardía llanera como "El Tigre del Charquito" y "Mi Llano es Lindo", grabadas por diversos cantantes de la región.',
+	},
+	{
+		name: 'Dixon Dijasmar Rattia',
+		role: 'Cantautor de Música Llanera',
+		desc: 'Voz galardonada en festivales de pasaje y joropo en Cojedes. Compositor de más de 20 temas de corte lírico y espiritual como "Porque Te Amo".',
+	},
+	{
+		name: 'Carmen Maritza Páez',
+		role: 'Compositora y Cultora Popular',
+		desc: 'Autora de la célebre canción y poema costumbrista "El Mango de Cojedes", himno popular a la generosidad de la tierra veguense y su fruto rey.',
+	},
+];
 ---
 
 <Layout
-	title="Cultura y Sociedad | Archivo Digital Rómulo Gallegos"
-	description="Compendio de crónicas, mitos, tradiciones, instituciones y biografías de cultores del Municipio Rómulo Gallegos (Las Vegas, Cojedes)."
+	title="Biografías, Cultores y Tradiciones | Archivo Digital Rómulo Gallegos"
+	description="Semblanzas biográficas completas, cultores ilustres, mitos y tradiciones del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
 >
 	<div class="space-y-12 sm:space-y-16">
-		<!-- Encabezado de Sección -->
-		<header class="space-y-3 border-b border-neutral-200 pb-6">
-			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
-				Patrimonio Inmaterial, Creadores y Memoria
-			</span>
-			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
-				Cultura, Tradiciones y Sociedad
+		<!-- Encabezado Editorial -->
+		<header class="space-y-4 border-b border-neutral-200 pb-8">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
+				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7 0 3.75 3.75 0 017 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+				</svg>
+				Gente, Tradición y Memoria
+			</div>
+			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
+				Biografías, Cultores y Tradiciones Veguenses
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Archivo enciclopédico de relatos orales, expresiones festivas, instituciones fundacionales y semblanzas de las personalidades que han forjado el acervo cultural de Las Vegas.
+				Homenaje a los hombres y mujeres que con su arte, letras, trabajo comunitario y manifestaciones folclóricas han inmortalizado el gentilicio de Las Vegas y el Municipio Rómulo Gallegos.
 			</p>
 		</header>
 
-		<!-- Sección 1: Mitos y Leyendas -->
-		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
-				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Mitos y Leyendas
+		<!-- Sección 1: Biografías Extensas Ilustradas -->
+		<section class="space-y-8">
+			<div class="border-b border-neutral-200 pb-3">
+				<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900">
+					Grandes Figuras del Gentilicio
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Relatos del imaginario popular y misterios transmitidos por generaciones.
+					Semblanzas documentales en profundidad con registros fotográficos originales.
 				</p>
 			</div>
 
-			<div class="space-y-4">
-				<ChronicleAccordion
-					title="El Fantasma del Mango Pequeñero"
-					author="Tradición Oral (1968)"
-					category="Leyenda Local"
-				>
-					<p class="mb-4">
-						Cuenta la historia que en mayo de 1968, Doña María Teodosia regresaba de noche con sus hijos por una zona deshabitada cerca de la finca de don Isaacs Esade, donde se erguía un frondoso árbol de mango centenario.
-					</p>
-					<p class="mb-4">
-						Al pasar frente al mango pequeñero, sopló una brisa fuerte y fría. Escuchó un lloriqueo que venía de las ramas y, al alumbrar, vio un bulto blanco que flotaba hacia abajo. El terror fue tal que los niños huyeron despavoridos y ella se desmayó en plena vía.
-					</p>
-					<p>
-						Desde entonces, se dice que a los "enbicicletaos" (personas que pasan apuradas en bicicleta por el lugar de noche) los asusta el muerto del mango, soplándoles una brisa que los tumba o atravesándoles un cachicamo gigante en la carretera.
-					</p>
-				</ChronicleAccordion>
+			<div class="space-y-10">
+				{featuredBiographies.map((bio) => (
+					<article
+						id={bio.id}
+						class="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden shadow-xs hover:border-neutral-400 transition-all duration-300 grid grid-cols-1 md:grid-cols-12 gap-0"
+					>
+						<!-- Foto de Perfil Grande -->
+						<div class="md:col-span-4 bg-neutral-100 relative min-h-[300px] md:min-h-full overflow-hidden">
+							<img
+								src={bio.imageSrc}
+								alt={bio.imageAlt}
+								loading="lazy"
+								class="w-full h-full object-cover object-center"
+							/>
+							<div class="absolute top-4 left-4">
+								<span class="bg-black/75 backdrop-blur-xs text-amber-300 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-amber-500/40">
+									{bio.badge}
+								</span>
+							</div>
+						</div>
 
-				<ChronicleAccordion
-					title="El Silbón y la Mochila de Huesos"
-					author="Mitos del Llano Veguense"
-					category="Mito Llanero"
-				>
-					<p class="mb-4">
-						La leyenda del Silbón es un clásico de la llanura que cobró fuerza en los campos veguenses. Narra la maldición de un joven malcriado que, enfurecido porque su padre no cazó un venado para complacerlo, lo asesinó a golpes. Condenado para toda la vida, vaga por las sabanas anunciando su presencia con un silbido aterrador.
-					</p>
-					<p>
-						A esto se suma la variante local de la "Mochila de Huesos", asociada al antiguo matarife don Luis Jaspe, de quien se cuenta que sale a espantar a los trasnochadores cargando un saco con los huesos de todos los animales que sacrificó en vida, golpeando a los desprevenidos en las oscuras noches del caserío.
-					</p>
-				</ChronicleAccordion>
+						<!-- Contenido Biográfico Extenso -->
+						<div class="md:col-span-8 p-6 sm:p-8 md:p-10 flex flex-col justify-between space-y-6">
+							<div class="space-y-4">
+								<div>
+									<span class="text-xs font-bold uppercase tracking-wider text-amber-700">
+										{bio.period}
+									</span>
+									<h3 class="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
+										{bio.name}
+									</h3>
+									<p class="text-sm font-semibold text-neutral-600">
+										{bio.specialty}
+									</p>
+								</div>
+
+								<p class="text-sm sm:text-base font-medium text-neutral-800 bg-neutral-50 p-4 rounded-xl border border-neutral-200/70 leading-relaxed">
+									{bio.summary}
+								</p>
+
+								<div class="space-y-3 text-neutral-700 text-sm sm:text-base leading-relaxed select-text">
+									{bio.body.map((par) => (
+										<p set:html={par} />
+									))}
+								</div>
+							</div>
+
+							{bio.quote && (
+								<blockquote class="border-l-2 border-amber-600 pl-4 italic text-xs sm:text-sm text-neutral-600 font-serif bg-amber-50/40 p-3 rounded-r-lg">
+									{bio.quote}
+								</blockquote>
+							)}
+						</div>
+					</article>
+				))}
 			</div>
 		</section>
 
-		<!-- Sección 2: Tradiciones y Festividades -->
+		<!-- Sección 2: Creadores y Poetas del Municipio -->
 		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
+			<div class="border-b border-neutral-200 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Tradiciones y Festividades
+					Poetas, Músicos y Educadores
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Celebraciones comunitarias, devociones y costumbres típicas del municipio.
+					Creadores que han enriquecido el cancionero y las letras de Las Vegas.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				{otherCultores.map((c) => (
+					<article class="bg-white rounded-xl border border-neutral-200 p-6 shadow-xs hover:border-neutral-300 transition-all flex flex-col justify-between space-y-3">
+						<div class="space-y-1.5">
+							<span class="text-xs font-bold uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2.5 py-0.5 rounded">
+								{c.role}
+							</span>
+							<h3 class="text-xl font-bold text-neutral-950 pt-1">
+								{c.name}
+							</h3>
+							<p class="text-sm text-neutral-600 leading-relaxed pt-1">
+								{c.desc}
+							</p>
+						</div>
+					</article>
+				))}
+			</div>
+		</section>
+
+		<!-- Sección 3: Tradiciones y Folclore Veguense -->
+		<section class="space-y-6">
+			<div class="border-b border-neutral-200 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+					Tradiciones Festivas y Expresiones Populares
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Celebraciones comunitarias transmitidas de generación en generación.
 				</p>
 			</div>
 
 			<div class="space-y-4">
 				<ChronicleAccordion
 					title="Las Parrandas Navideñas"
-					author="Manifestación Folclórica"
-					category="Festividad Decembrina"
+					author="Manifestación Folclórica Decembrina"
+					category="Patrimonio Musical"
 				>
 					<p class="mb-4">
-						Las parrandas navideñas son el alma decembrina de Las Vegas. Las primeras festividades fueron animadas por agrupaciones pioneras como <strong>"Los Arreboles"</strong>, quienes recorrían el caserío casa por casa improvisando aguinaldos a cambio de un rial, hallacas o carato de maíz.
+						Las parrandas navideñas son el alma sonora de Las Vegas. Desde mediados del siglo XX, agrupaciones pioneras como <strong>"Los Arreboles"</strong> recorrían el caserío de casa en casa cantando aguinaldos improvisados a cambio de un rial, hallacas o carato de maíz.
 					</p>
 					<p class="mb-4">
-						Con el tiempo, la tradición se institucionalizó con grupos legendarios como <strong>"Los Vencedores"</strong> (nacidos en 1968, famosos por introducir el tradicional baile de la "Burra" en 1978), <strong>"Los Zambos de Las Vegas"</strong> (fundados en 1980) y <strong>"Los Vencedores de Las Vegas"</strong> (liderados por el cultor Cheo Peña).
+						La manifestación se consolidó con grupos legendarios como <strong>"Los Vencedores"</strong> (fundados en 1968, célebres por introducir en 1978 el emblemático baile de la "Burra"), <strong>"Los Zambos de Las Vegas"</strong> (1980) y <strong>"Los Vencedores de Las Vegas"</strong> dirigidos por el maestro Cheo Peña.
 					</p>
 					<p>
-						Estas agrupaciones, al son del furruco, el cuatro, la charrasca y el violín, mantienen viva la costumbre de amanecer cantando desde el 24 de diciembre hasta la llegada de los Reyes Magos.
+						Al repique del furruco, el cuatro, las maracas y la charrasca, estas agrupaciones mantienen la vigencia de amanecer cantando desde la Nochebuena hasta el Día de Reyes.
 					</p>
 				</ChronicleAccordion>
 
 				<ChronicleAccordion
 					title="Las Locainas del 28 de Diciembre"
-					author="Tradición Popular"
+					author="Tradición de los Santos Inocentes"
 					category="Folclore Tradicional"
 				>
 					<p class="mb-4">
-						El baile de Las Locainas o "Parranda de los Locos" se celebra cada 28 de diciembre (Día de los Santos Inocentes). Es una tradición de raíces tinaquilleras traída al municipio en los años 60 por familias campesinas asentadas en El Espinal y El Cerrito.
+						Manifestación de hondas raíces comunitarias traída en la década de 1960 por familias campesinas de Tinaquillo que se asentaron en El Espinal y El Cerrito.
 					</p>
 					<p class="mb-4">
-						Originalmente, los participantes elaboraban sus máscaras con <strong>totumo</strong>. La comparsa recorre las calles llevando un muñeco en una caja, liderados por la figura del <strong>"Caporal"</strong> (personificado históricamente por figuras como el "Chingo Godoy"), quien con machete en mano y sonando un cuerno impone disciplina y anuncia el fin del baile.
-					</p>
-					<p>
-						Los locos tienen la "licencia" tradicional para bromear con los desprevenidos, acompañados siempre por la cruz, la estrella, la bandera del grupo y la música criolla.
+						Los integrantes confeccionaban antiguamente sus máscaras con <strong>totumo</strong> silvestre. La comparsa recorre los sectores con un muñeco en una caja, bajo el mando disciplinario del <strong>"Caporal"</strong> (personaje inmortalizado por cultores como el "Chingo Godoy"), quien con cuerno y machete de madera guía las danzas y bromas tradicionales.
 					</p>
 				</ChronicleAccordion>
 
 				<ChronicleAccordion
 					title='El Canto al Mango de Cojedes'
-					author="Carmen Maritza Páez (Poema y Canción)"
+					author="Carmen Maritza Páez (Composición Lírica)"
 					category="Lírica Popular"
 				>
-					<p class="mb-3 font-serif italic text-neutral-800">
+					<p class="mb-3 font-serif italic text-neutral-800 text-base leading-relaxed">
 						"La fruta mejor del mundo es el mango de Cojedes, lo consumen los viejitos, los niños y las mujeres. Cojedes pueblo dichoso por poseer la semilla, lo dicen los visitantes: ¡qué fruta, qué maravilla!... Las Vegas es un pueblito que pertenece a Cojedes, donde se cultiva el mango igual como sus mujeres. Si existe un araguaney y un pájaro turpial, ¿por qué no poner al mango como fruta nacional?"
-					</p>
-					<p class="text-xs text-neutral-500 font-sans">
-						Composición lírica y costumbrista que rinde tributo a la fertilidad del suelo veguense y a la tradición frutal de la región.
 					</p>
 				</ChronicleAccordion>
 			</div>
 		</section>
 
-		<!-- Sección 3: Personajes y Cultores Locales -->
+		<!-- Sección 4: Mitos y Leyendas Populares -->
 		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
+			<div class="border-b border-neutral-200 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Personajes y Cultores Locales
+					Mitos y Leyendas del Imaginario Popular
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Semblanzas biográficas de creadores, cronistas, músicos y promotores de la vida comunitaria.
-				</p>
-			</div>
-
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-				<!-- Tarjeta 1: José Ysaac Mujica Álvarez -->
-				<CultorCard
-					name="José Ysaac Mujica Álvarez"
-					specialty="Cronista, Folklorista y Ambientalista"
-				>
-					<p>
-						Nacido en 1965, es el Cronista oficial del Municipio. Desde los 12 años cultiva la escritura, pasando de poemas líricos a obras de profundo carácter histórico y ecológico como <em>'Oda al campesino en su día'</em> y <em>'Entre poetas y locos'</em>. Su obra busca despertar el sentido de pertenencia y la conservación de la tierra veguense.
-					</p>
-				</CultorCard>
-
-				<!-- Tarjeta 2: Italia Porfiria Salomone Rodríguez -->
-				<CultorCard
-					name="Italia Porfiria Salomone Rodríguez"
-					specialty="Educadora y Poeta"
-				>
-					<p>
-						Nacida en 1964, es licenciada en Educación. Inició su camino en la poesía a los 16 años, integrándose al círculo de escritores de Las Vegas. Desde 2004 se ha especializado en la poesía infantil, aportando obras como <em>'Gladiador'</em>, <em>'Campanas'</em> y <em>'Morrocoy'</em>, y participando en certámenes de autores inéditos a nivel nacional.
-					</p>
-				</CultorCard>
-
-				<!-- Tarjeta 3: Braulio José Sánchez Mena -->
-				<CultorCard
-					name="Braulio José Sánchez Mena"
-					specialty="Compositor de Música Llanera"
-				>
-					<p>
-						Nacido en Felipero en 1963. Su vida ligada a las labores del campo, la pesca y el conuco ha sido la principal fuente de inspiración para sus letras. Compositor de temas jocosos, animados y profundamente costumbristas como <em>'Mi Llano es Lindo'</em> y el famoso <em>'El Tigre del Charquito'</em>, temas grabados por diversos cantantes llaneros.
-					</p>
-				</CultorCard>
-
-				<!-- Tarjeta 4: José 'Cheo' Peña -->
-				<CultorCard
-					name="José 'Cheo' Peña"
-					specialty="Artesano Taparero"
-				>
-					<p>
-						Nacido en 1949, conocido como <em>'El Rey de las Taparas'</em>. Llegó a Las Vegas en 1963 con el auge del tabaco. Artesano de pura cepa que transforma totumas, raíces y maderas en hermosas esculturas, juguetes tradicionales y pesebres criollos, rescatando los materiales autóctonos y la esencia de Las Vegas.
-					</p>
-				</CultorCard>
-
-				<!-- Tarjeta 5: Isora del Carmen Molina -->
-				<CultorCard
-					name="Isora del Carmen Molina"
-					specialty="Promotora Cultural y Atleta (1964-2022)"
-				>
-					<p>
-						Nacida en Las Vegas en 1964. Destacada atleta de voleibol en su juventud y pilar fundamental en la consolidación de la Casa de la Cultura 'Prof. Octavio Páez'. Un ejemplo imperecedero de vocación social, trabajo comunitario y entrega absoluta al desarrollo cultural del municipio.
-					</p>
-				</CultorCard>
-
-				<!-- Tarjeta 6: Dixon Dijasmar Rattia -->
-				<CultorCard
-					name="Dixon Dijasmar Rattia"
-					specialty="Cantautor de Música Llanera"
-				>
-					<p>
-						Destacado intérprete y compositor de joropo y pasaje llanero, galardonado en festivales de la región y autor de más de 20 composiciones folclóricas y espirituales como <em>'Porque Te Amo'</em>, consolidando la música criolla veguense.
-					</p>
-				</CultorCard>
-			</div>
-		</section>
-
-		<!-- Sección 4: Instituciones Históricas y Educativas -->
-		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
-				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Instituciones Históricas y Educativas
-				</h2>
-				<p class="text-sm text-neutral-500">
-					Centros emblemáticos de fe, educación, cultura y vida comunitaria en Las Vegas.
+					Historias orales de misterio y aparecidos en los caminos de antaño.
 				</p>
 			</div>
 
 			<div class="space-y-4">
 				<ChronicleAccordion
-					title="Iglesia Nuestra Señora de Coromoto y San Roberto Bellarmino"
-					author="Patrimonio Religioso"
-					category="Patrimonio Eclesiástico"
+					title="El Fantasma del Mango Pequeñero"
+					author="Tradición Oral (Mayo de 1968)"
+					category="Leyenda Local"
 				>
 					<p class="mb-4">
-						En los primeros años, los oficios religiosos se realizaban en San Carlos o en las escuelas locales. La construcción del templo comenzó en 1956 y fue inaugurado finalmente en 1958, siendo su primer párroco el presbítero italiano Antonio Ragli.
+						Cuenta la memoria colectiva que en mayo de 1968, doña María Teodosia transitaba de noche con sus hijos por el camino desolado cercano a la finca de don Isaacs Esade, donde reinaba un centenario árbol de mango.
+					</p>
+					<p class="mb-4">
+						Al pasar bajo sus ramas, una ráfaga helada sopló con furia, seguida de un lamento infantil. Al alumbrar con su linterna, un bulto blanco suspendido flotó hacia la tierra, provocando el desmayo de la mujer y la huida despavorida de los niños.
 					</p>
 					<p>
-						Ese mismo año, la Diócesis de Valencia impartió la bendición solemne, consolidando este espacio como el epicentro de la fe católica y refugio espiritual de los veguenses.
+						Desde aquel suceso, la tradición advierte que a los ciclistas nocturnos ("los enbicicletaos") se les aparece el espanto del mango para tumbarlos con una brisa helada o atravesarles un cachicamo espectral.
 					</p>
 				</ChronicleAccordion>
 
 				<ChronicleAccordion
-					title="Casa de la Cultura Prof. Octavio Páez"
-					author="Patrimonio Cultural"
-					category="Centro Cultural"
+					title="El Silbón y la Mochila de Huesos"
+					author="Mitos de la Sabana Veguense"
+					category="Mito Llanero"
 				>
 					<p class="mb-4">
-						Inaugurada el 28 de enero de 1994, lleva el nombre del ilustre profesor y poeta Octavio Páez. Esta institución transformó las viejas instalaciones del Centro Social Las Vegas (que en la época perezjimenista sirvió como prefectura) en un crisol de actividades.
-					</p>
-					<p>
-						Hoy en día es el corazón del arte local, albergando talleres de música, danza (como Talento Unido), artes plásticas y siendo sede fundamental para la preservación de las tradiciones del municipio.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					title="Biblioteca Pública Rómulo Gallegos"
-					author="Patrimonio Educativo y del Saber"
-					category="Centro del Conocimiento"
-				>
-					<p class="mb-4">
-						Pilar del acceso democrático a la información, la lectura y la investigación escolar en Las Vegas. Alberga el acervo documental municipal, enciclopedias, textos históricos y espacios de estudio para generaciones de estudiantes y docentes de la región.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					title="Liceo Creación Juan Ángel Bravo y CBIT Las Vegas"
-					author="Pioneros de la Educación Secundaria y Tecnológica"
-					category="Institución Educativa"
-				>
-					<p class="mb-4">
-						Institución educativa insigne donde se han graduado generaciones de bachilleres veguenses. Sede del Centro Bolivariano de Informática y Telemática (CBIT), baluarte en la alfabetización digital y formación tecnológica de la juventud local.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					title="Estadio Municipal Ramón Sánchez"
-					author="Patrimonio Deportivo"
-					category="Instalación Deportiva"
-				>
-					<p class="mb-4">
-						Escenario central de la pasión deportiva de Las Vegas. Hogar histórico de torneos de béisbol y sóftbol que han forjado a destacadas figuras del atletismo y el deporte cojedeño.
+						Variante veguense del clásico mito llanero del Silbón, enriquecida por la memoria local con la figura de la <strong>"Mochila de Huesos"</strong> de don Luis Jaspe, antiguo matarife del pueblo, de quien se cuenta que sale en las noches oscuras cargando un saco con las osamentas de los animales sacrificados en vida para espantar a los trasnochadores.
 					</p>
 				</ChronicleAccordion>
 			</div>
 		</section>
 
-		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<!-- Ficha Bibliográfica -->
 		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
 			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
 				Referencia Bibliográfica del Archivo:
 			</p>
 			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Compendio de Cultura, Cultores e Instituciones de Las Vegas, Cojedes. Documentación: Archivo de la Casa de la Cultura &amp; Cronistas Locales.
+				Archivo Digital Rómulo Gallegos. (2026). Biografías de Cultores, Manifestaciones Folclóricas y Mitos de Las Vegas, Cojedes. Fuentes: Autobiografía de Isora Molina, Archivos de la Casa de la Cultura &amp; Crónicas de Isaac Mujica.
 			</p>
 		</section>
 	</div>

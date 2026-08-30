@@ -1,0 +1,207 @@
+---
+import { galleryItems } from '../data/galeriaData';
+
+const categories = [
+	{ id: 'all', label: 'Todas las Fotos' },
+	{ id: 'iglesia', label: 'Iglesia & Fe' },
+	{ id: 'cultores', label: 'Cultores & Artesanos' },
+	{ id: 'lugares', label: 'Patrimonio & Lugares' },
+	{ id: 'deporte', label: 'Deportes' },
+	{ id: 'historia', label: 'Historia & Orígenes' },
+];
+---
+
+<div class="space-y-8" id="gallery-container">
+	<!-- Botones de Filtro -->
+	<div class="flex flex-wrap gap-2 items-center justify-center sm:justify-start" role="tablist">
+		{categories.map((cat, idx) => (
+			<button
+				type="button"
+				data-filter={cat.id}
+				class={`gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+					idx === 0
+						? 'bg-neutral-900 text-white shadow-xs'
+						: 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900'
+				}`}
+			>
+				{cat.label}
+			</button>
+		))}
+	</div>
+
+	<!-- Mosaico / Grid de Fotografías -->
+	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
+		{galleryItems.map((item) => (
+			<article
+				data-category={item.category}
+				class="gallery-item group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-400 transition-all duration-300 flex flex-col cursor-pointer"
+				data-img-src={item.imageSrc}
+				data-img-title={item.title}
+				data-img-desc={item.description}
+				data-img-badge={item.categoryLabel}
+				data-img-year={item.year || ''}
+			>
+				<!-- Contenedor de Imagen con Overlay Zoom -->
+				<div class="relative aspect-4/3 w-full overflow-hidden bg-neutral-100">
+					<img
+						src={item.imageSrc}
+						alt={item.title}
+						loading="lazy"
+						class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+					/>
+					<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+						<span class="text-white text-xs font-semibold flex items-center gap-1.5 bg-black/40 backdrop-blur-xs px-2.5 py-1 rounded-full">
+							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
+							</svg>
+							Ver en alta definición
+						</span>
+					</div>
+					{item.year && (
+						<span class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-neutral-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-xs border border-neutral-200/60">
+							{item.year}
+						</span>
+					)}
+				</div>
+
+				<!-- Metadatos de la Foto -->
+				<div class="p-5 flex-1 flex flex-col justify-between space-y-2">
+					<div class="space-y-1">
+						<span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-50 px-2 py-0.5 rounded inline-block">
+							{item.categoryLabel}
+						</span>
+						<h3 class="text-base font-bold text-neutral-900 group-hover:text-amber-800 transition-colors leading-snug">
+							{item.title}
+						</h3>
+					</div>
+					<p class="text-xs sm:text-sm text-neutral-600 line-clamp-2 leading-relaxed">
+						{item.description}
+					</p>
+				</div>
+			</article>
+		))}
+	</div>
+
+	<!-- Modal Lightbox (Vanilla JS) -->
+	<div
+		id="lightbox-modal"
+		class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4 sm:p-6"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Visor de fotografía histórica"
+	>
+		<div class="relative max-w-4xl w-full bg-neutral-950 rounded-2xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[90vh]">
+			<!-- Botón Cerrar -->
+			<button
+				type="button"
+				id="lightbox-close"
+				class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-white hover:text-black transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500"
+				aria-label="Cerrar visor"
+			>
+				<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+				</svg>
+			</button>
+
+			<!-- Contenedor Imagen Grande -->
+			<div class="flex-1 min-h-0 bg-black flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+				<img
+					id="lightbox-img"
+					src=""
+					alt=""
+					class="max-w-full max-h-[65vh] object-contain rounded-lg shadow-lg"
+				/>
+			</div>
+
+			<!-- Barra Inferior con Información -->
+			<div class="p-4 sm:p-6 bg-neutral-900 border-t border-neutral-800 text-left space-y-1.5">
+				<div class="flex items-center gap-2">
+					<span id="lightbox-badge" class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-950/80 border border-amber-800/50 px-2.5 py-0.5 rounded-full"></span>
+					<span id="lightbox-year" class="text-xs font-medium text-neutral-400"></span>
+				</div>
+				<h4 id="lightbox-title" class="text-lg sm:text-xl font-bold text-white"></h4>
+				<p id="lightbox-desc" class="text-xs sm:text-sm text-neutral-300 leading-relaxed max-w-3xl"></p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	function setupGallery() {
+		const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+		const items = document.querySelectorAll('.gallery-item');
+		const modal = document.getElementById('lightbox-modal');
+		const closeBtn = document.getElementById('lightbox-close');
+		const modalImg = document.getElementById('lightbox-img') as HTMLImageElement;
+		const modalTitle = document.getElementById('lightbox-title');
+		const modalDesc = document.getElementById('lightbox-desc');
+		const modalBadge = document.getElementById('lightbox-badge');
+		const modalYear = document.getElementById('lightbox-year');
+
+		if (!modal || !modalImg) return;
+
+		// Filtros por Categoría
+		filterBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const filter = btn.getAttribute('data-filter');
+
+				filterBtns.forEach((b) => {
+					b.classList.remove('bg-neutral-900', 'text-white', 'shadow-xs');
+					b.classList.add('bg-neutral-100', 'text-neutral-600');
+				});
+				btn.classList.remove('bg-neutral-100', 'text-neutral-600');
+				btn.classList.add('bg-neutral-900', 'text-white', 'shadow-xs');
+
+				items.forEach((item) => {
+					const category = item.getAttribute('data-category');
+					if (filter === 'all' || category === filter) {
+						(item as HTMLElement).style.display = 'flex';
+					} else {
+						(item as HTMLElement).style.display = 'none';
+					}
+				});
+			});
+		});
+
+		// Apertura del Lightbox al hacer clic en cualquier tarjeta
+		items.forEach((item) => {
+			item.addEventListener('click', () => {
+				const src = item.getAttribute('data-img-src') || '';
+				const title = item.getAttribute('data-img-title') || '';
+				const desc = item.getAttribute('data-img-desc') || '';
+				const badge = item.getAttribute('data-img-badge') || '';
+				const year = item.getAttribute('data-img-year') || '';
+
+				modalImg.src = src;
+				modalImg.alt = title;
+				if (modalTitle) modalTitle.textContent = title;
+				if (modalDesc) modalDesc.textContent = desc;
+				if (modalBadge) modalBadge.textContent = badge;
+				if (modalYear) modalYear.textContent = year ? `· Año: ${year}` : '';
+
+				modal.classList.remove('hidden');
+				document.body.style.overflow = 'hidden';
+			});
+		});
+
+		// Cierre del Lightbox
+		function closeModal() {
+			modal.classList.add('hidden');
+			document.body.style.overflow = '';
+			if (modalImg) modalImg.src = '';
+		}
+
+		closeBtn?.addEventListener('click', closeModal);
+		modal.addEventListener('click', (e) => {
+			if (e.target === modal) closeModal();
+		});
+
+		window.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+				closeModal();
+			}
+		});
+	}
+
+	setupGallery();
+</script>

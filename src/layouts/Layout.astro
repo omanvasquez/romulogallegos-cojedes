@@ -5,25 +5,27 @@ interface Props {
 }
 
 const {
-	title = 'Archivo Digital Rómulo Gallegos',
-	description = 'Archivo digital y enciclopedia de consulta histórica, geográfica y cultural del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes, Venezuela).',
+	title = 'Archivo Digital Rómulo Gallegos | Las Vegas, Cojedes',
+	description = 'Portal documental y museo digital de consulta histórica, fotográfica, geográfica y cultural del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes, Venezuela).',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
 	{ name: 'Inicio', href: '/' },
-	{ name: 'Símbolos', href: '/simbolos' },
 	{ name: 'Historia', href: '/historia' },
+	{ name: 'Galería', href: '/galeria' },
+	{ name: 'Biografías', href: '/cultura' },
+	{ name: 'Patrimonio', href: '/lugares' },
 	{ name: 'Geografía', href: '/geografia' },
-	{ name: 'Cultura', href: '/cultura' },
+	{ name: 'Símbolos', href: '/simbolos' },
 ];
 
 const schemaOrgData = {
 	'@context': 'https://schema.org',
 	'@type': 'ArchiveOrganization',
 	name: 'Archivo Digital del Municipio Rómulo Gallegos',
-	alternateName: 'Archivo Digital Las Vegas Cojedes',
+	alternateName: 'Archivo Histórico y Museo Digital de Las Vegas, Cojedes',
 	url: Astro.url.href,
 	description: description,
 	areaServed: {
@@ -35,7 +37,7 @@ const schemaOrgData = {
 ---
 
 <!doctype html>
-<html lang="es" class="h-full bg-white text-neutral-900 scroll-smooth">
+<html lang="es" class="h-full bg-[#fcfbf9] text-neutral-900 scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -64,37 +66,37 @@ const schemaOrgData = {
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
 	</head>
-	<body class="min-h-full flex flex-col antialiased bg-white text-neutral-900 selection:bg-neutral-200">
-		<!-- Header / Navbar -->
-		<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-200 print:hidden">
-			<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-				<div class="flex items-center justify-between h-16">
-					<!-- Logo / Título del Sitio -->
-					<a href="/" class="flex items-center gap-2 group">
-						<div class="w-8 h-8 rounded bg-neutral-900 text-white flex items-center justify-center font-bold text-sm">
+	<body class="min-h-full flex flex-col antialiased bg-[#fcfbf9] text-neutral-900 selection:bg-amber-100 selection:text-amber-950 font-sans">
+		<!-- Header / Navbar Principal -->
+		<header class="sticky top-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-md border-b border-neutral-200/80 print:hidden">
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex items-center justify-between h-16 sm:h-20">
+					<!-- Logo / Título del Archivo -->
+					<a href="/" class="flex items-center gap-3 group">
+						<div class="w-10 h-10 rounded-xl bg-neutral-950 text-amber-400 border border-neutral-800 flex items-center justify-center font-bold text-base shadow-xs group-hover:bg-neutral-800 transition-colors">
 							RG
 						</div>
 						<div class="flex flex-col">
-							<span class="text-base font-semibold tracking-tight text-neutral-950 group-hover:text-neutral-700 transition">
+							<span class="text-base sm:text-lg font-extrabold tracking-tight text-neutral-950 group-hover:text-amber-800 transition-colors leading-tight">
 								Rómulo Gallegos
 							</span>
-							<span class="text-xs text-neutral-500 font-normal">
-								Las Vegas, Cojedes
+							<span class="text-xs text-neutral-500 font-medium tracking-wide">
+								Archivo Digital · Las Vegas, Cojedes
 							</span>
 						</div>
 					</a>
 
 					<!-- Enlaces Desktop -->
-					<nav class="hidden md:flex items-center space-x-1" aria-label="Navegación principal">
+					<nav class="hidden lg:flex items-center space-x-1" aria-label="Navegación principal">
 						{navLinks.map((link) => {
 							const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
 							return (
 								<a
 									href={link.href}
-									class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+									class={`px-3.5 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
 										isActive
-											? 'bg-neutral-100 text-neutral-950 font-semibold'
-											: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50'
+											? 'bg-neutral-900 text-white shadow-xs'
+											: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
 									}`}
 								>
 									{link.name}
@@ -103,22 +105,20 @@ const schemaOrgData = {
 						})}
 					</nav>
 
-					<!-- Botón Menú Móvil (Hamburguesa) -->
-					<div class="flex md:hidden">
+					<!-- Botón de Menú Móvil -->
+					<div class="flex lg:hidden items-center gap-2">
 						<button
 							type="button"
 							id="mobile-menu-btn"
 							aria-controls="mobile-menu"
 							aria-expanded="false"
 							aria-label="Abrir menú de navegación"
-							class="p-2 rounded-md text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400"
+							class="p-2.5 rounded-xl text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 border border-neutral-200/80 focus:outline-none focus:ring-2 focus:ring-amber-500"
 						>
-							<!-- Icono Menú (Hamburguesa) -->
-							<svg id="menu-icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+							<svg id="menu-icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
 							</svg>
-							<!-- Icono Cerrar (X) -->
-							<svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+							<svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
 							</svg>
 						</button>
@@ -126,17 +126,17 @@ const schemaOrgData = {
 				</div>
 			</div>
 
-			<!-- Panel Menú Móvil -->
-			<div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 pt-2 pb-4 space-y-1">
+			<!-- Panel Desplegable Móvil -->
+			<div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 bg-[#fcfbf9] px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
 				{navLinks.map((link) => {
 					const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
 					return (
 						<a
 							href={link.href}
-							class={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+							class={`block px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
 								isActive
-									? 'bg-neutral-100 text-neutral-950 font-semibold'
-									: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50'
+									? 'bg-neutral-900 text-white shadow-xs'
+									: 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100'
 							}`}
 						>
 							{link.name}
@@ -147,17 +147,26 @@ const schemaOrgData = {
 		</header>
 
 		<!-- Contenido Central -->
-		<main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
 			<slot />
 		</main>
 
-		<!-- Footer -->
-		<footer class="bg-neutral-100 py-6 mt-12 border-t border-neutral-200 text-center text-sm text-neutral-600 print:hidden">
-			<p>Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.</p>
-			<p class="mt-2">Un proyecto creado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-800 hover:text-blue-600 underline">Oman Vasquez</a></p>
+		<!-- Footer Maestro -->
+		<footer class="bg-neutral-100 py-8 mt-16 border-t border-neutral-200 text-center text-sm text-neutral-600 print:hidden">
+			<div class="max-w-6xl mx-auto px-4 space-y-2">
+				<p class="font-semibold text-neutral-800">
+					Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.
+				</p>
+				<p class="text-xs text-neutral-500">
+					Preservación histórica, geográfica y cultural comunitaria · Estado Cojedes, Venezuela
+				</p>
+				<p class="pt-2 text-sm">
+					Un proyecto creado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-900 hover:text-blue-600 underline">Oman Vasquez</a>
+				</p>
+			</div>
 		</footer>
 
-		<!-- Script Vanilla para control de menú móvil -->
+		<!-- Script Menú Móvil -->
 		<script>
 			function setupMobileMenu() {
 				const btn = document.getElementById('mobile-menu-btn');
@@ -183,7 +192,7 @@ const schemaOrgData = {
 			setupMobileMenu();
 		</script>
 
-		<!-- Estilos de Impresión Optimizada -->
+		<!-- Estilos de Impresión Optimizados -->
 		<style is:global>
 			@media print {
 				details {
