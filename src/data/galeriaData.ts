@@ -10,6 +10,15 @@ export interface PhotoItem {
 
 export const galleryItems: PhotoItem[] = [
 	{
+		id: 'cultor-isaac-mujica',
+		title: 'José Ysaac Mujica Álvarez · Reconocimiento Municipal',
+		category: 'cultores',
+		categoryLabel: 'Cultores & Pioneros',
+		imageSrc: '/galeria/isaac_mujica.webp',
+		description: 'El cronista oficial, poeta y letrista del Himno Municipal "Estampas Veguenses", José Ysaac Mujica Álvarez, recibiendo reconocimiento institucional.',
+		year: 'Actualidad',
+	},
+	{
 		id: 'historia-nueva-1',
 		title: 'Francisco Tovar y Caporales de la Lancaster (1960)',
 		category: 'historia',
