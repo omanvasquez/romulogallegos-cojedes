@@ -38,36 +38,57 @@ const alcaldesChronology = [
 	{
 		number: '1er Alcalde Electo',
 		name: 'Héctor Velásquez',
-		period: '1996 – 2000',
-		party: 'COPEI',
-		achievements: 'Primer mandatario municipal elegido por voto universal. Durante su gobierno se ejecutó la modernización de la Plaza Bolívar con la fuente luminosa y la Concha Acústica "Elsa Sandoval", además de planes masivos de electrificación y red vial en barrios populares.',
-		imageSrc: '/galeria/_historia_del_municipio_rómulo_gallegos_img_0.webp',
+		period: '1995 – 2000',
+		party: 'Partido COPEI',
+		badge: 'Primer Alcalde Constitucional',
+		imageSrc: '/galeria/alcalde_img_10.webp',
+		achievements: 'Primer alcalde bajo elecciones directas. Durante su gestión se llevó a cabo la modernización de la Plaza Bolívar con la fuente luminosa y la Concha Acústica "Elsa Sandoval", además de la expansión de electrificación y vialidad en sectores populares. (En el año 2000 se realizaron elecciones generales adelantadas tras la aprobación de la Constitución de 1999).',
 	},
 	{
 		number: '2do Alcalde Electo',
 		name: 'Alberto Molina',
 		period: '2000 – 2004',
-		party: 'Electo por Voto Popular',
-		achievements: 'Fundador y primer director de la Casa de la Cultura "Prof. Octavio Páez". Durante su mandato municipal impulsó la creación de la Casa de la Mujer, la consolidación de las I Ferias del Milenio (2001) y la construcción de infraestructura barrial y deportiva en los 17 sectores de Las Vegas.',
-		imageSrc: '/galeria/_casa_de_la_cultura_img_0.webp',
+		party: 'Partido I.A.P.',
+		badge: 'Segundo Alcalde Constitucional',
+		imageSrc: '/galeria/alcalde_img_9.webp',
+		achievements: 'Segundo alcalde bajo elecciones directas. Fundador y primer director de la Casa de la Cultura "Prof. Octavio Páez". Durante su mandato municipal impulsó la creación de la Casa de la Mujer, la consolidación de las I Ferias del Milenio (2001) y la construcción de infraestructura barrial y deportiva en los 17 sectores de Las Vegas.',
 	},
 	{
 		number: '3er Alcalde Electo',
 		name: 'Jesús Francisco Oviedo Guerra',
-		period: '2004 – 2008',
-		party: 'Electo por Voto Popular',
-		achievements: 'Promotor del concurso cívico que oficializó la Bandera Municipal el 11 de mayo de 2005 en la Plaza Bolívar. Impulsor de la Aldea Universitaria y las misiones educativas en alianza con las coordinaciones pedagógicas locales.',
-		imageSrc: '/galeria/_historia_del_municipio_rómulo_gallegos_img_1.webp',
+		period: '2004 – 2008 · 2008 – 2013',
+		party: 'Partido MVR / PSUV (Reelecto)',
+		badge: 'Tercer Alcalde Constitucional',
+		imageSrc: '/galeria/alcalde_img_8.webp',
+		achievements: 'Tercer alcalde bajo elecciones directas y reelecto en 2008 para un segundo mandato (cuyas elecciones de 2012 se postergaron a 2013). Promotor del histórico acto popular del 11 de mayo de 2005 en la Plaza Bolívar donde se oficializó la Bandera Municipal de Rómulo Gallegos. Impulsor de la Aldea Universitaria y misiones educativas.',
+	},
+	{
+		number: '4to Alcalde Electo',
+		name: 'Ismael Fernández',
+		period: '2013 – 2017 · 2017 – 2021',
+		party: 'Partido PSUV (Reelecto)',
+		badge: 'Cuarto Alcalde Constitucional',
+		imageSrc: '/galeria/alcalde_img_6.webp',
+		achievements: 'Cuarto alcalde bajo elecciones directas, reelecto en los comicios municipales de 2017 para un segundo periodo. Guió programas de asistencia social, fortalecimiento de la red de ambulatorios rurales y consultorios populares, apoyo al sector campesino y mantenimiento de servicios comunitarios en el municipio.',
+	},
+	{
+		number: '5to Alcalde Electo',
+		name: 'Abrahan Martín',
+		period: '2021 – 2025 (Gestión Actual)',
+		party: 'Partido PJ / MUD',
+		badge: 'Quinto Alcalde Constitucional',
+		imageSrc: '/galeria/alcalde_img_5.webp',
+		achievements: 'Quinto alcalde bajo elecciones directas, electo en los comicios regionales y municipales de noviembre de 2021. Dirige la administración municipal actual con proyectos de recuperación de espacios públicos, saneamiento urbano, apoyo a los sectores productivos y consolidación comunitaria en Las Vegas y sus caseríos.',
 	},
 ];
 ---
 
 <Layout
 	title="Historia y Alcaldes | Archivo Digital Rómulo Gallegos"
-	description="Historia completa, orígenes, cronología de poblamiento, prefecturas y registro de los Alcaldes del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+	description="Historia completa, orígenes, cronología de poblamiento, prefecturas y registro fotográfico de todos los Alcaldes del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
 >
 	<div class="space-y-14 sm:space-y-20">
-		<!-- Hero Editorial -->
+		<!-- Hero Editorial con Fondo Enriquecido -->
 		<header class="relative bg-gradient-to-br from-neutral-900 via-neutral-900 to-amber-950 text-white rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden shadow-md">
 			<div class="relative z-10 max-w-4xl space-y-4">
 				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold uppercase tracking-wider border border-amber-500/30">
@@ -78,7 +99,7 @@ const alcaldesChronology = [
 					Historia y Evolución de Las Vegas
 				</h1>
 				<p class="text-base sm:text-lg text-neutral-300 max-w-2xl leading-relaxed font-normal">
-					Registro documental integral: desde las naciones aborígenes y los pioneros del Caño Buen Pan, pasando por las comisarías y prefecturas, hasta la sucesión de los gobiernos municipales autónomos.
+					Registro documental integral: desde las naciones aborígenes y los pioneros del Caño Buen Pan, pasando por las comisarías y prefecturas, hasta la galería fotográfica de todos los Alcaldes del municipio.
 				</p>
 			</div>
 
@@ -114,52 +135,62 @@ const alcaldesChronology = [
 			</Timeline>
 		</section>
 
-		<!-- Sección 2: Galería de Alcaldes y Gobernabilidad Municipal -->
+		<!-- Sección 2: Galería Fotográfica de Todos los Alcaldes del Municipio -->
 		<section class="space-y-8">
 			<div class="border-b border-neutral-200 pb-4">
 				<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider mb-2">
-					Gobernanza Local
+					Poder Público Municipal
 				</div>
 				<h2 class="text-2xl sm:text-3xl font-extrabold text-neutral-950 tracking-tight">
-					Sucesión de Alcaldes del Municipio Rómulo Gallegos
+					Galería Histórica de Alcaldes del Municipio Rómulo Gallegos
 				</h2>
 				<p class="text-sm sm:text-base text-neutral-600 max-w-3xl leading-relaxed mt-1">
-					Tras la promulgación de la autonomía municipal en diciembre de 1994, el pueblo de Las Vegas ejerció por primera vez su derecho al sufragio en 1996 para elegir a sus propias autoridades civiles. Este es el registro histórico de los mandatarios que han guiado los destinos del municipio.
+					Desde la primera elección por voto popular y directo en 1995 hasta la actualidad, estos han sido los mandatarios constitucionales que han liderado el Poder Ejecutivo Municipal:
 				</p>
 			</div>
 
-			<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 				{alcaldesChronology.map((alcalde) => (
 					<article class="bg-white rounded-2xl border border-neutral-200/90 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-400 transition-all duration-300 flex flex-col justify-between">
-						<div class="p-6 sm:p-7 space-y-4">
-							<div class="flex items-center justify-between border-b border-neutral-100 pb-3">
-								<span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md">
-									{alcalde.number}
-								</span>
-								<span class="text-xs font-semibold text-neutral-500">
-									{alcalde.period}
-								</span>
+						<!-- Retrato del Alcalde -->
+						<div class="relative aspect-4/3 w-full overflow-hidden bg-neutral-100 border-b border-neutral-200/80">
+							<img
+								src={alcalde.imageSrc}
+								alt={`Fotografía oficial de ${alcalde.name}`}
+								loading="lazy"
+								class="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+							/>
+							<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-neutral-900 text-xs font-bold px-2.5 py-1 rounded-full shadow-xs border border-neutral-200">
+								{alcalde.period}
 							</div>
-
-							<div>
-								<h3 class="text-xl sm:text-2xl font-bold text-neutral-950 tracking-tight">
-									{alcalde.name}
-								</h3>
-								<span class="text-xs font-medium text-neutral-500">
-									{alcalde.party}
-								</span>
+							<div class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-xs text-amber-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider border border-amber-500/30">
+								{alcalde.number}
 							</div>
-
-							<p class="text-xs sm:text-sm text-neutral-700 leading-relaxed select-text pt-2">
-								{alcalde.achievements}
-							</p>
 						</div>
 
-						<div class="bg-neutral-50 px-6 py-3 border-t border-neutral-100 text-[11px] font-semibold text-neutral-500 flex items-center gap-1.5">
-							<svg class="w-3.5 h-3.5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-							</svg>
-							Registro Histórico Municipal
+						<!-- Información y Logros -->
+						<div class="p-6 flex-1 flex flex-col justify-between space-y-4">
+							<div class="space-y-2">
+								<div>
+									<h3 class="text-xl sm:text-2xl font-bold text-neutral-950 tracking-tight">
+										{alcalde.name}
+									</h3>
+									<p class="text-xs font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded inline-block mt-1">
+										{alcalde.party}
+									</p>
+								</div>
+
+								<p class="text-xs sm:text-sm text-neutral-700 leading-relaxed select-text pt-2">
+									{alcalde.achievements}
+								</p>
+							</div>
+
+							<div class="pt-3 border-t border-neutral-100 flex items-center gap-1.5 text-[11px] font-semibold text-neutral-500">
+								<svg class="w-3.5 h-3.5 text-amber-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+								</svg>
+								Registro Histórico Municipal Oficial
+							</div>
 						</div>
 					</article>
 				))}
