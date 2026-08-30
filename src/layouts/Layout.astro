@@ -52,6 +52,14 @@ const schemaOrgData = {
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 
+		<!-- Google Fonts: Newsreader (Serif Editorial) + Plus Jakarta Sans (Sans Moderna) -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&display=swap"
+			rel="stylesheet"
+		/>
+
 		<!-- SEO Metatags -->
 		<title>{title}</title>
 		<meta name="description" content={description} />
@@ -74,18 +82,21 @@ const schemaOrgData = {
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
 	</head>
-	<body class="min-h-full flex flex-col antialiased bg-[#fcfbf9] text-neutral-900 selection:bg-amber-100 selection:text-amber-950 font-sans">
+	<body class="min-h-full flex flex-col antialiased bg-[#fcfbf9] text-neutral-900 selection:bg-amber-100 selection:text-amber-950">
+		<!-- Barra Dorada de Progreso de Lectura -->
+		<div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 w-0 z-50 transition-all duration-75"></div>
+
 		<!-- Header / Navbar Principal -->
-		<header class="sticky top-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-md border-b border-neutral-200/80 print:hidden">
+		<header class="sticky top-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-md border-b border-neutral-200/80 print:hidden transition-all duration-200">
 			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 				<div class="flex items-center justify-between h-16 sm:h-20">
-					<!-- Logo / Título del Archivo -->
+					<!-- Logo / Título del Archivo con Silueta Territorial -->
 					<a href="/" class="flex items-center gap-3 group">
-						<div class="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-1 shadow-xs group-hover:bg-neutral-800 transition-colors">
+						<div class="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-1.5 shadow-xs group-hover:scale-105 group-hover:bg-neutral-900 transition-all duration-300">
 							<img src="/favicon.svg" alt="Silueta Territorial de Las Vegas y Municipio Rómulo Gallegos" class="w-full h-full object-contain" />
 						</div>
 						<div class="flex flex-col">
-							<span class="text-base sm:text-lg font-extrabold tracking-tight text-neutral-950 group-hover:text-amber-800 transition-colors leading-tight">
+							<span class="text-base sm:text-lg font-extrabold tracking-tight text-neutral-950 group-hover:text-amber-800 transition-colors leading-tight font-display">
 								Rómulo Gallegos
 							</span>
 							<span class="text-xs text-neutral-500 font-medium tracking-wide">
@@ -117,14 +128,14 @@ const schemaOrgData = {
 						<!-- Botón de Búsqueda Global Trigger -->
 						<button
 							type="button"
-							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-2xs"
+							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-2xs hover:border-neutral-300"
 							aria-label="Abrir buscador rápido"
 						>
 							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
 							</svg>
 							<span>Buscar</span>
-							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500">Ctrl K</kbd>
+							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500 shadow-2xs">Ctrl K</kbd>
 						</button>
 					</div>
 
@@ -184,6 +195,18 @@ const schemaOrgData = {
 			<slot />
 		</main>
 
+		<!-- Botón Flotante Volver Arriba -->
+		<button
+			id="scroll-to-top-btn"
+			type="button"
+			aria-label="Volver arriba"
+			class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-neutral-900/90 text-amber-400 border border-neutral-700 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:bg-neutral-950 transition-all duration-300 focus:outline-none"
+		>
+			<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+			</svg>
+		</button>
+
 		<!-- Footer Maestro con Enlaces de Contacto y Aportes -->
 		<footer class="bg-neutral-100 py-10 mt-16 border-t border-neutral-200 print:hidden">
 			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-center">
@@ -197,7 +220,7 @@ const schemaOrgData = {
 				</div>
 
 				<div class="space-y-2 border-t border-neutral-200/80 pt-6">
-					<p class="font-bold text-neutral-900 text-sm sm:text-base">
+					<p class="font-bold text-neutral-900 text-sm sm:text-base font-display">
 						Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.
 					</p>
 					<p class="text-xs text-neutral-500 max-w-2xl mx-auto leading-relaxed">
@@ -211,13 +234,13 @@ const schemaOrgData = {
 						href={whatsappUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200/60"
+						class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/60 shadow-2xs hover:scale-105 transition-all"
 					>
 						<span>💬 WhatsApp:</span> <strong>{phone}</strong>
 					</a>
 					<a
 						href={emailUrl}
-						class="inline-flex items-center gap-1 text-neutral-800 hover:text-blue-700 bg-white px-3 py-1.5 rounded-full border border-neutral-200/80"
+						class="inline-flex items-center gap-1.5 text-neutral-800 hover:text-blue-700 bg-white px-3.5 py-1.5 rounded-full border border-neutral-200/80 shadow-2xs hover:scale-105 transition-all"
 					>
 						<span>✉️ Correo:</span> <strong>{email}</strong>
 					</a>
@@ -232,34 +255,72 @@ const schemaOrgData = {
 		<!-- Modal del Buscador Global -->
 		<SearchModal />
 
-		<!-- Script Menú Móvil -->
+		<!-- Script Menú Móvil, Barra de Progreso y Scroll to Top -->
 		<script>
-			function setupMobileMenu() {
+			function setupInteractivity() {
+				// 1. Menú Móvil
 				const btn = document.getElementById('mobile-menu-btn');
 				const menu = document.getElementById('mobile-menu');
 				const iconOpen = document.getElementById('menu-icon-open');
 				const iconClose = document.getElementById('menu-icon-close');
 
-				if (!btn || !menu) return;
+				if (btn && menu) {
+					btn.addEventListener('click', () => {
+						const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+						const newExpanded = !isExpanded;
+						btn.setAttribute('aria-expanded', String(newExpanded));
+						menu.classList.toggle('hidden', isExpanded);
 
-				btn.addEventListener('click', () => {
-					const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-					const newExpanded = !isExpanded;
-					btn.setAttribute('aria-expanded', String(newExpanded));
-					menu.classList.toggle('hidden', isExpanded);
+						if (iconOpen && iconClose) {
+							iconOpen.classList.toggle('hidden', newExpanded);
+							iconClose.classList.toggle('hidden', !newExpanded);
+						}
+					});
+				}
 
-					if (iconOpen && iconClose) {
-						iconOpen.classList.toggle('hidden', newExpanded);
-						iconClose.classList.toggle('hidden', !newExpanded);
+				// 2. Barra de Progreso de Lectura & Botón Volver Arriba
+				const progressBar = document.getElementById('reading-progress-bar');
+				const scrollTopBtn = document.getElementById('scroll-to-top-btn');
+
+				window.addEventListener('scroll', () => {
+					const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+					const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+					const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+
+					if (progressBar) {
+						progressBar.style.width = scrolled + '%';
 					}
+
+					if (scrollTopBtn) {
+						if (winScroll > 350) {
+							scrollTopBtn.classList.remove('opacity-0', 'pointer-events-none');
+							scrollTopBtn.classList.add('opacity-100', 'pointer-events-auto');
+						} else {
+							scrollTopBtn.classList.add('opacity-0', 'pointer-events-none');
+							scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
+						}
+					}
+				});
+
+				scrollTopBtn?.addEventListener('click', () => {
+					window.scrollTo({ top: 0, behavior: 'smooth' });
 				});
 			}
 
-			setupMobileMenu();
+			setupInteractivity();
 		</script>
 
-		<!-- Estilos de Impresión Optimizados -->
+		<!-- Tipografía y Estilos Editoriales Globales -->
 		<style is:global>
+			:root {
+				font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+			}
+
+			h1, h2, h3, .font-display, .font-serif {
+				font-family: 'Newsreader', Georgia, serif;
+				letter-spacing: -0.015em;
+			}
+
 			@media print {
 				details {
 					display: block !important;
