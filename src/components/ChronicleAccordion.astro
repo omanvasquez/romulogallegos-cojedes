@@ -1,0 +1,56 @@
+---
+interface Props {
+	title?: string;
+	titulo?: string;
+	author?: string;
+	autor?: string;
+	category?: string;
+	categoria?: string;
+}
+
+const {
+	title,
+	titulo,
+	author,
+	autor,
+	category,
+	categoria,
+} = Astro.props;
+
+const displayTitle = title || titulo || 'Crónica sin título';
+const displayAuthor = author || autor;
+const displayCategory = category || categoria;
+---
+
+<details class="group bg-white rounded-xl border border-neutral-200 overflow-hidden shadow-xs transition-all duration-200 [&_summary::-webkit-details-marker]:hidden">
+	<!-- Encabezado / Botón Desplegable -->
+	<summary class="flex items-center justify-between p-4 sm:p-5 cursor-pointer bg-neutral-50/70 hover:bg-neutral-100/90 transition-colors select-none list-none">
+		<div class="space-y-1 text-left pr-4">
+			{displayCategory && (
+				<span class="text-xs uppercase tracking-wider text-neutral-500 font-semibold block">
+					{displayCategory}
+				</span>
+			)}
+			<h3 class="text-base sm:text-lg font-bold text-neutral-900 group-hover:text-neutral-950 transition-colors">
+				{displayTitle}
+			</h3>
+			{displayAuthor && (
+				<p class="text-xs sm:text-sm text-neutral-500 font-normal">
+					{displayAuthor}
+				</p>
+			)}
+		</div>
+
+		<!-- Indicador Icono de Despliegue -->
+		<div class="shrink-0 w-8 h-8 rounded-full bg-white border border-neutral-200 flex items-center justify-center text-neutral-600 group-hover:text-neutral-900 group-hover:border-neutral-300 transition-all">
+			<svg class="w-4 h-4 transition-transform duration-200 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+			</svg>
+		</div>
+	</summary>
+
+	<!-- Contenedor del Texto de la Crónica -->
+	<div class="p-5 sm:p-7 border-t border-neutral-200 bg-white text-neutral-700 text-sm sm:text-base leading-relaxed select-text space-y-4">
+		<slot />
+	</div>
+</details>

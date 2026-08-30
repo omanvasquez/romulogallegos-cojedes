@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
+  <rect width="400" height="250" fill="#f1f5f9" rx="8"/>
+  <rect x="20" y="20" width="360" height="210" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <circle cx="200" cy="110" r="36" fill="#cbd5e1"/>
+  <path d="M185 125 L195 105 L205 118 L215 95 L225 125 Z" fill="#94a3b8"/>
+  <circle cx="193" cy="92" r="6" fill="#94a3b8"/>
+  <text x="200" y="175" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#64748b" text-anchor="middle">Imagen: Bandera Municipal</text>
+  <text x="200" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Placeholder temporal</text>
+</svg>

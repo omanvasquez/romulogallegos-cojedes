@@ -1,0 +1,201 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = 'Archivo Digital Rómulo Gallegos',
+	description = 'Archivo digital y enciclopedia de consulta histórica, geográfica y cultural del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes, Venezuela).',
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+	{ name: 'Inicio', href: '/' },
+	{ name: 'Símbolos', href: '/simbolos' },
+	{ name: 'Historia', href: '/historia' },
+	{ name: 'Geografía', href: '/geografia' },
+	{ name: 'Cultura', href: '/cultura' },
+];
+
+const schemaOrgData = {
+	'@context': 'https://schema.org',
+	'@type': 'ArchiveOrganization',
+	name: 'Archivo Digital del Municipio Rómulo Gallegos',
+	alternateName: 'Archivo Digital Las Vegas Cojedes',
+	url: Astro.url.href,
+	description: description,
+	areaServed: {
+		'@type': 'AdministrativeArea',
+		name: 'Municipio Rómulo Gallegos, Estado Cojedes, Venezuela',
+	},
+	inLanguage: 'es',
+};
+---
+
+<!doctype html>
+<html lang="es" class="h-full bg-white text-neutral-900 scroll-smooth">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+
+		<!-- SEO Metatags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+		<link rel="canonical" href={Astro.url.href} />
+
+		<!-- Open Graph / Redes Sociales -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={Astro.url.href} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:locale" content="es_VE" />
+		<meta property="og:site_name" content="Archivo Digital Rómulo Gallegos" />
+
+		<!-- Twitter Meta -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+
+		<!-- Schema.org JSON-LD -->
+		<script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
+	</head>
+	<body class="min-h-full flex flex-col antialiased bg-white text-neutral-900 selection:bg-neutral-200">
+		<!-- Header / Navbar -->
+		<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-neutral-200 print:hidden">
+			<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+				<div class="flex items-center justify-between h-16">
+					<!-- Logo / Título del Sitio -->
+					<a href="/" class="flex items-center gap-2 group">
+						<div class="w-8 h-8 rounded bg-neutral-900 text-white flex items-center justify-center font-bold text-sm">
+							RG
+						</div>
+						<div class="flex flex-col">
+							<span class="text-base font-semibold tracking-tight text-neutral-950 group-hover:text-neutral-700 transition">
+								Rómulo Gallegos
+							</span>
+							<span class="text-xs text-neutral-500 font-normal">
+								Las Vegas, Cojedes
+							</span>
+						</div>
+					</a>
+
+					<!-- Enlaces Desktop -->
+					<nav class="hidden md:flex items-center space-x-1" aria-label="Navegación principal">
+						{navLinks.map((link) => {
+							const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+							return (
+								<a
+									href={link.href}
+									class={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
+										isActive
+											? 'bg-neutral-100 text-neutral-950 font-semibold'
+											: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50'
+									}`}
+								>
+									{link.name}
+								</a>
+							);
+						})}
+					</nav>
+
+					<!-- Botón Menú Móvil (Hamburguesa) -->
+					<div class="flex md:hidden">
+						<button
+							type="button"
+							id="mobile-menu-btn"
+							aria-controls="mobile-menu"
+							aria-expanded="false"
+							aria-label="Abrir menú de navegación"
+							class="p-2 rounded-md text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-400"
+						>
+							<!-- Icono Menú (Hamburguesa) -->
+							<svg id="menu-icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+							</svg>
+							<!-- Icono Cerrar (X) -->
+							<svg id="menu-icon-close" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+							</svg>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Panel Menú Móvil -->
+			<div id="mobile-menu" class="hidden md:hidden border-t border-neutral-200 bg-white px-4 pt-2 pb-4 space-y-1">
+				{navLinks.map((link) => {
+					const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
+					return (
+						<a
+							href={link.href}
+							class={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
+								isActive
+									? 'bg-neutral-100 text-neutral-950 font-semibold'
+									: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-50'
+							}`}
+						>
+							{link.name}
+						</a>
+					);
+				})}
+			</div>
+		</header>
+
+		<!-- Contenido Central -->
+		<main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+			<slot />
+		</main>
+
+		<!-- Footer -->
+		<footer class="bg-neutral-100 py-6 mt-12 border-t border-neutral-200 text-center text-sm text-neutral-600 print:hidden">
+			<p>Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.</p>
+			<p class="mt-2">Un proyecto creado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-semibold text-neutral-800 hover:text-blue-600 underline">Oman Vasquez</a></p>
+		</footer>
+
+		<!-- Script Vanilla para control de menú móvil -->
+		<script>
+			function setupMobileMenu() {
+				const btn = document.getElementById('mobile-menu-btn');
+				const menu = document.getElementById('mobile-menu');
+				const iconOpen = document.getElementById('menu-icon-open');
+				const iconClose = document.getElementById('menu-icon-close');
+
+				if (!btn || !menu) return;
+
+				btn.addEventListener('click', () => {
+					const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+					const newExpanded = !isExpanded;
+					btn.setAttribute('aria-expanded', String(newExpanded));
+					menu.classList.toggle('hidden', isExpanded);
+
+					if (iconOpen && iconClose) {
+						iconOpen.classList.toggle('hidden', newExpanded);
+						iconClose.classList.toggle('hidden', !newExpanded);
+					}
+				});
+			}
+
+			setupMobileMenu();
+		</script>
+
+		<!-- Estilos de Impresión Optimizada -->
+		<style is:global>
+			@media print {
+				details {
+					display: block !important;
+				}
+				details > div {
+					display: block !important;
+				}
+				summary {
+					pointer-events: none;
+				}
+			}
+		</style>
+	</body>
+</html>

@@ -1,0 +1,34 @@
+---
+interface Props {
+	title?: string;
+	titulo?: string;
+	value?: string;
+	valor?: string;
+	description?: string;
+}
+
+const {
+	title,
+	titulo,
+	value,
+	valor,
+	description,
+} = Astro.props;
+
+const displayTitle = titulo || title || 'Dato';
+const displayValue = valor || value || '-';
+---
+
+<article class="bg-white rounded-xl border border-neutral-200 p-5 sm:p-6 shadow-xs hover:border-neutral-300 hover:shadow-sm transition-all duration-200 text-center flex flex-col justify-center items-center">
+	<span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+		{displayTitle}
+	</span>
+	<p class="text-2xl sm:text-3xl font-bold tracking-tight text-blue-800 select-text">
+		{displayValue}
+	</p>
+	{description && (
+		<p class="text-xs text-neutral-400 mt-1">
+			{description}
+		</p>
+	)}
+</article>

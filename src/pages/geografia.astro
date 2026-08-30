@@ -1,0 +1,150 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DataCard from '../components/DataCard.astro';
+import ChronicleAccordion from '../components/ChronicleAccordion.astro';
+---
+
+<Layout
+	title="Geografía y Entorno | Archivo Digital Rómulo Gallegos"
+	description="Datos geográficos, relieve, hidrografía, clima, comunidades y biodiversidad del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+>
+	<div class="space-y-12 sm:space-y-16">
+		<!-- Encabezado de Sección -->
+		<header class="space-y-3 border-b border-neutral-200 pb-6">
+			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
+				Territorio, Recursos y Demografía
+			</span>
+			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
+				Geografía y Entorno Natural
+			</h1>
+			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
+				Ficha técnica y caracterización ambiental del territorio veguense: suelos aluviales, cuencas hidrográficas, organización comunitaria y riqueza natural en el corazón del llano cojedeño.
+			</p>
+		</header>
+
+		<!-- Sección 1: Datos Generales -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+					Datos Generales
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Métricas territoriales, climáticas y demográficas del municipio.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+				<DataCard
+					titulo="Superficie"
+					valor="92.700 Has"
+				/>
+
+				<DataCard
+					titulo="Temperatura Media"
+					valor="26°C - 30°C"
+				/>
+
+				<DataCard
+					titulo="Población Estimada (2010)"
+					valor="19.280 Hab."
+				/>
+
+				<DataCard
+					titulo="Precipitación Anual"
+					valor="1.208 mm"
+				/>
+			</div>
+		</section>
+
+		<!-- Sección 2: Entorno Natural -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+					Entorno Natural y Ecosistemas
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Relieve orográfico, cuencas de agua y biodiversidad autóctona.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Relieve y Suelos"
+					autor="Datos Topográficos"
+					categoria="Geomorfología"
+				>
+					<p class="mb-4">
+						El 92,4% del territorio es plano, correspondiente a llanos altos y sabanas aluviales. Presenta accidentes orográficos aislados conocidos como "Cerros Testigos" al este (Cerro La Virgen, Cerro La Yaguara). Hacia el sur se encuentran humedales y esteros arcillosos propensos a inundaciones, mientras que los suelos norteños son franco-arenosos, ideales para la producción frutícola y tabacalera.
+					</p>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Hidrografía (Los Ríos)"
+					autor="Recursos Hídricos"
+					categoria="Cuencas Fluviales"
+				>
+					<p class="mb-4">
+						El municipio está flanqueado por dos colosos de agua: al Oeste el <strong>Río San Carlos (Tirgua)</strong> y al Este el <strong>Río Tinaco</strong>. Internamente, la red se alimenta de caños históricos como Buen Pan (eje fundacional del pueblo), La Nigua, Rabo de Iguana y La Yaguara. Posee además un rico potencial de aguas subterráneas explotado históricamente mediante aljibes y pozos para riego.
+					</p>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Flora y Fauna Autóctona"
+					autor="Biodiversidad Llanera"
+					categoria="Fauna y Vegetación"
+				>
+					<p class="mb-4">
+						El árbol emblemático es el <strong>Samán Negro</strong> (o Samán Gacho), visible en la Plaza Bolívar. A pesar del avance agropecuario, sobreviven especies de maderas finas como la Caoba, el Apamate y el Saquisaqui.
+					</p>
+					<p>
+						La fauna silvestre registra históricamente la presencia de pumas (león americano), cunaguaros, chigüires, lapas, venados y una vasta diversidad de aves que incluyen garzas, gabanes y el majestuoso rey zamuro.
+					</p>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 3: Comunidades y Asentamientos -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
+					Organización Territorial y Comunidades
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Distribución poblacional entre el casco urbano y las zonas rurales.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Casco Urbano y Sectores de Las Vegas"
+					autor="Distribución Urbana"
+					categoria="Poblamiento Urbano"
+				>
+					<p class="mb-4">
+						El 82% de la población municipal se concentra en el área urbana de <strong>Las Vegas</strong>, distribuida a lo largo de 17 barrios y sectores históricos, entre los que destacan: El Espinal, El Cerrito, 23 de Enero, Las Vegas Centro, El Silencio, entre otros.
+					</p>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Comunidades Rurales y Caseríos"
+					autor="Geografía Rural"
+					categoria="Ámbito Rural"
+				>
+					<p class="mb-4">
+						El resto del territorio está conformado por pujantes comunidades rurales de vocación agrícola y pecuaria: <strong>La Blanca</strong> (el segundo centro poblado más importante del municipio), <strong>Las Margaritas</strong>, <strong>La Vigía</strong>, <strong>El Guásimo</strong>, <strong>Rincón Moreno</strong>, <strong>La Fortuna</strong>, <strong>La Yaguara</strong> y <strong>Felipero</strong>.
+					</p>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
+			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
+				Referencia Bibliográfica del Archivo:
+			</p>
+			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
+				Archivo Digital Rómulo Gallegos. (2026). Geografía, Entorno y Comunidades de Las Vegas, Cojedes. Documentación Oficial del Censo y Archivos Municipales.
+			</p>
+		</section>
+	</div>
+</Layout>

@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SymbolCard from '../components/SymbolCard.astro';
+import AnthemBlock from '../components/AnthemBlock.astro';
+---
+
+<Layout
+	title="Símbolos Patrios | Archivo Digital Rómulo Gallegos"
+	description="Símbolos oficiales, bandera, escudo e himno del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+>
+	<div class="space-y-10 sm:space-y-12">
+		<!-- Encabezado de Sección -->
+		<header class="space-y-3 border-b border-neutral-200 pb-6">
+			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
+				Identidad Municipal
+			</span>
+			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
+				Símbolos Patrios del Municipio
+			</h1>
+			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
+				Compendio oficial de los emblemas cics que representan la historia, geografía y valores del Municipio Rómulo Gallegos (Las Vegas, Cojedes).
+			</p>
+		</header>
+
+		<!-- Sección de Emblemas (Bandera y Escudo) -->
+		<section class="space-y-6">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
+				<!-- Tarjeta de la Bandera -->
+				<SymbolCard
+					title="Bandera del Municipio Rómulo Gallegos"
+					imageSrc="/bandera.webp"
+					imageAlt="Bandera oficial del Municipio Rómulo Gallegos"
+					description={`Diseñada por la U.E. Alejandro Febres y oficializada el 11 de mayo de 2005. Se compone de tres franjas horizontales:
+<strong>Rojo Bermejo (37%):</strong> Simboliza el coraje de nuestros libertadores y el 'sol de los venados' de los atardeceres llaneros.
+<strong>Verde Grama (37%):</strong> Representa la juventud, la esperanza y la inmensa riqueza vegetal y agrícola del municipio.
+<strong>Marrón Pardo (26%):</strong> Simboliza la tierra fértil y el tesón de los fundadores del pueblo.
+<strong>Estrella de los cuatro vientos:</strong> Ubicada en el centro, representa la diversa procedencia de los pobladores originarios que migraron para forjar nuestro gentilicio.`}
+				/>
+
+				<!-- Tarjeta del Escudo de Armas -->
+				<SymbolCard
+					title="Escudo de Armas del Municipio"
+					imageSrc="/escudo.png"
+					imageAlt="Escudo de armas oficial del Municipio Rómulo Gallegos"
+					description={`Diseñado por Rafael E. Carbonell Arreaza. Se divide en tres cuarteles centrales:
+<strong>Superior Diestro (Verde):</strong> Con ramificaciones acuíferas, representa el desarrollo agrícola y la juventud.
+<strong>Superior Siniestro (Verde):</strong> Con un toro, simboliza el enorme potencial pecuario de la región.
+<strong>Inferior (Rojo):</strong> Refleja la valentía de los pobladores, con la estrella de los cuatro vientos en el centro.
+Lo acompañan un <strong>Sol Lúcido</strong> (símbolo de progreso), una franja azul (espiritualidad y justicia) y ramas de olivo (victorias). Los gallardetes rojos marcan dos fechas clave: <strong>12 de marzo de 1916</strong> (llegada de los primeros pobladores) y <strong>30 de diciembre de 1994</strong> (autonomía como Municipio).`}
+				/>
+			</div>
+		</section>
+
+		<!-- Sección del Himno Municipal -->
+		<section class="space-y-4 pt-2">
+			<AnthemBlock
+				title='Himno del Municipio: "Estampas Veguenses"'
+				lyricsBy="Isaac Mujica Álvarez"
+				musicBy="Héctor González (padre)"
+				promulgation="Promulgado oficialmente el 2 de agosto de 2023 mediante un concurso organizado por el Concejo Municipal. Fue entonado por primera vez por las voces de la Orquesta Sinfónica Alma Llanera de Rómulo Gallegos y la Orquesta Sinfónica del municipio Tinaco."
+				note="Actualmente nos encontramos en la búsqueda de la transcripción oficial de las cuatro estrofas y el coro de nuestro himno. Si posees el texto oficial, contáctanos para integrarlo a este archivo histórico comunitario."
+			/>
+		</section>
+
+		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
+			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
+				Referencia Bibliográfica del Archivo:
+			</p>
+			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
+				Archivo Digital Rómulo Gallegos. (2026). Símbolos Patrios, Bandera, Escudo e Himno de Las Vegas, Cojedes. Documentación: Concejo Municipal &amp; Archivo Histórico del Estado Cojedes.
+			</p>
+		</section>
+	</div>
+</Layout>

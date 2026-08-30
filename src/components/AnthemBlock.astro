@@ -1,0 +1,56 @@
+---
+interface Props {
+	title?: string;
+	subtitle?: string;
+	lyricsBy?: string;
+	musicBy?: string;
+	promulgation?: string;
+	note?: string;
+}
+
+const {
+	title = 'Himno del Municipio: "Estampas Veguenses"',
+	subtitle = 'Himno Oficial Municipal',
+	lyricsBy = 'Isaac Mujica Álvarez',
+	musicBy = 'Héctor González (padre)',
+	promulgation = 'Promulgado oficialmente el 2 de agosto de 2023 mediante un concurso organizado por el Concejo Municipal. Fue entonado por primera vez por las voces de la Orquesta Sinfónica Alma Llanera de Rómulo Gallegos y la Orquesta Sinfónica del municipio Tinaco.',
+	note = 'Actualmente nos encontramos en la búsqueda de la transcripción oficial de las cuatro estrofas y el coro de nuestro himno. Si posees el texto oficial, contáctanos para integrarlo a este archivo histórico comunitario.',
+} = Astro.props;
+---
+
+<section class="bg-[#fcfbf7] border border-amber-200/80 rounded-xl p-6 sm:p-10 shadow-sm relative text-center">
+	<!-- Encabezado -->
+	<header class="border-b border-amber-200/60 pb-6 mb-8 max-w-2xl mx-auto">
+		<span class="text-xs uppercase tracking-widest text-amber-900 font-semibold font-sans block mb-1">
+			{subtitle}
+		</span>
+		<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 font-serif">
+			{title}
+		</h2>
+	</header>
+
+	<!-- Ficha Técnica y Contenido del Pergamino -->
+	<div class="max-w-2xl mx-auto space-y-6 font-serif text-neutral-800 select-text leading-relaxed">
+		<!-- Créditos de Autoría -->
+		<div class="bg-amber-50/70 border border-amber-200/60 rounded-lg p-4 sm:p-5 text-center space-y-1 font-sans">
+			<p class="text-sm sm:text-base text-neutral-900">
+				<strong class="text-amber-950 font-semibold">Letra:</strong> {lyricsBy}
+			</p>
+			<p class="text-sm sm:text-base text-neutral-900">
+				<strong class="text-amber-950 font-semibold">Música:</strong> {musicBy}
+			</p>
+		</div>
+
+		<!-- Reseña de Promulgación -->
+		<p class="text-base sm:text-lg text-neutral-700 leading-relaxed px-2 sm:px-4">
+			{promulgation}
+		</p>
+
+		<!-- Nota del Archivo Digital -->
+		<div class="border-t border-amber-200/60 pt-6 mt-6">
+			<div class="text-xs sm:text-sm text-neutral-600 bg-white/80 border border-amber-200/70 rounded-lg p-4 font-sans leading-relaxed text-left sm:text-center">
+				<span class="font-semibold text-neutral-900">Nota del Archivo Digital:</span> {note}
+			</div>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,74 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Timeline from '../components/Timeline.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+
+const historicalMilestones = [
+	{
+		epoch: 'Siglo XVI (Raíces Indígenas y Toponimia)',
+		text: 'El territorio estuvo habitado originariamente por la nación aborigen de los Guayqueríes, y específicamente por la tribu Coaheri en las riberas del río del mismo nombre. De la deformación fonética colonial castellana surgió la denominación "Coxedes" y posteriormente "Cojedes", registrada en las crónicas de exploración de Nicolaus de Federmann en 1530.',
+	},
+	{
+		epoch: '12 de Marzo de 1916 (Primer Asentamiento: Las Matas)',
+		text: "Llegada de los primeros llaneros de hato y labriegos provenientes de Apure y Barinas. Establecieron las primeras rancherías en la zona de paso hacia San Carlos, cerca de las fértiles riberas del Caño Buen Pan. A este núcleo inicial de chozas y labranza se le conoció formalmente como 'Las Matas'.",
+	},
+	{
+		epoch: 'Años 1930 - 1940 (Éxodo del Paludismo y Nacimiento de Las Vegas)',
+		text: "Llegan nuevas oleadas de pobladores huyendo de las epidemias de paludismo desde El Amparo y El Baúl. Destacan fundadores como Faustino Morales, Felipe Mena, Tomasa Morales y Epifanio Rivas. La abundante producción en las vegas fértiles (quinchoncho, caraotas, maíz) hace que el lugar se denomine 'Veguitas de San Carlos' y definitivamente 'Las Vegas'.",
+	},
+	{
+		epoch: 'Años 1950 (Espacio Cívico, Fe y Crecimiento)',
+		text: 'Consolidación urbana del caserío: edificación de la Plaza Bolívar (1953-1954) y construcción del templo parroquial Nuestra Señora de Coromoto y San Roberto Bellarmino (1956-1958). Nuevas familias de Portuguesa, Barinas y Carabobo consolidan la identidad multiétnica veguense.',
+	},
+	{
+		epoch: 'Años 1960 (Auge Tabacalero y Reforma Agraria)',
+		text: "Instalación de los hornos de tabaco de los Rojas Pucchini en El Espinal (Hornos de Buen Pan), trayendo familias de Piritú y maestros canarios (Timoteo y Eusebio). Paralelamente, la Reforma Agraria atrae a agricultores de Aragua, Carabobo, Yaracuy y los Andes, convirtiendo a Las Vegas en un polo agrícola regional.",
+	},
+	{
+		epoch: '30 de Diciembre de 1994 (Creación del Municipio Rómulo Gallegos)',
+		text: 'La Asamblea Legislativa del Estado Cojedes eleva a Las Vegas al rango de Municipio Autónomo Rómulo Gallegos (el 8vo municipio del estado). Con un crecimiento demográfico récord de 77,9% en la década de los 90, la localidad se consolida como el principal granero y corazón agrícola de Cojedes.',
+	},
+];
+---
+
+<Layout
+	title="Historia Local | Archivo Digital Rómulo Gallegos"
+	description="Línea de tiempo documental y evolución histórica del poblamiento de Las Vegas, Municipio Rómulo Gallegos, Estado Cojedes."
+>
+	<div class="space-y-10 sm:space-y-12">
+		<!-- Encabezado de Sección -->
+		<header class="space-y-3 border-b border-neutral-200 pb-6">
+			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
+				Memoria Histórica y Genealogía
+			</span>
+			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
+				Historia Local y Evolución Cronológica
+			</h1>
+			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
+				Registro documental del poblamiento de Las Vegas: desde las naciones aborígenes y los labriegos del Caño Buen Pan (1916), pasando por el auge del tabaco, hasta su elevación como Municipio Autónomo (1994).
+			</p>
+		</header>
+
+		<!-- Línea de Tiempo Cronológica -->
+		<section class="space-y-6">
+			<Timeline>
+				{historicalMilestones.map((milestone) => (
+					<TimelineItem
+						epoch={milestone.epoch}
+						text={milestone.text}
+					/>
+				))}
+			</Timeline>
+		</section>
+
+		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
+			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
+				Referencia Bibliográfica del Archivo:
+			</p>
+			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
+				Archivo Digital Rómulo Gallegos. (2026). Cronología y Evolución Histórica de Las Vegas, Cojedes. Fuentes: Archivo Histórico del Estado Cojedes &amp; Crónicas Municipales.
+			</p>
+		</section>
+	</div>
+</Layout>

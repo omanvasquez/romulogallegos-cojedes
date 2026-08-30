@@ -1,0 +1,11 @@
+---
+interface Props {
+	class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`relative border-l-2 border-neutral-200 ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-8 sm:space-y-10 ${className}`}>
+	<slot />
+</div>

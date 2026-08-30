@@ -1,0 +1,47 @@
+---
+interface Props {
+	year?: string;
+	epoch?: string;
+	period?: string;
+	title?: string;
+	text?: string;
+	description?: string;
+}
+
+const {
+	year,
+	epoch,
+	period = epoch || year,
+	title,
+	text,
+	description = text,
+} = Astro.props;
+
+const displayHeader = period || title;
+---
+
+<article class="relative group">
+	<!-- Nodo / Punto en la línea de tiempo -->
+	<div
+		class="absolute -left-[31px] sm:-left-[39px] top-4 sm:top-5 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-neutral-900 border-4 border-white ring-1 ring-neutral-300 group-hover:scale-125 group-hover:ring-neutral-900 transition-all duration-200"
+		aria-hidden="true"
+	></div>
+
+	<!-- Tarjeta de Contenido -->
+	<div class="bg-white rounded-xl border border-neutral-200 p-5 sm:p-6 shadow-xs hover:border-neutral-300 hover:shadow-sm transition-all duration-200">
+		{displayHeader && (
+			<div class="mb-3">
+				<span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs sm:text-sm font-semibold tracking-tight bg-neutral-100 text-neutral-900 border border-neutral-200/80">
+					{displayHeader}
+				</span>
+			</div>
+		)}
+
+		{description && (
+			<p class="text-neutral-700 text-sm sm:text-base leading-relaxed select-text">
+				{description}
+			</p>
+		)}
+		<slot />
+	</div>
+</article>

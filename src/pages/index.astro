@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const sections = [
+	{
+		title: 'Símbolos Patrios',
+		description: 'Bandera oficial, Escudo de Armas y reseña del Himno Municipal "Estampas Veguenses".',
+		href: '/simbolos',
+		badge: 'Identidad',
+	},
+	{
+		title: 'Nuestra Historia',
+		description: 'Línea de tiempo cronológica: desde las primeras rancherías en el Caño Buen Pan hasta la autonomía municipal.',
+		href: '/historia',
+		badge: 'Memoria',
+	},
+	{
+		title: 'Geografía y Entorno',
+		description: 'Métricas territoriales, cuencas de los ríos San Carlos y Tinaco, suelos y biodiversidad.',
+		href: '/geografia',
+		badge: 'Territorio',
+	},
+	{
+		title: 'Cultura y Tradiciones',
+		description: 'Mitos como El Mango Pequeñero, Parrandas Navideñas, Locainas y semblanzas de cultores locales.',
+		href: '/cultura',
+		badge: 'Patrimonio',
+	},
+];
+---
+
+<Layout
+	title="Inicio | Archivo Digital Rómulo Gallegos"
+	description="Archivo Digital del Municipio Rómulo Gallegos (Las Vegas, Cojedes). Espacio de consulta histórica, geográfica y cultural."
+>
+	<div class="space-y-12 sm:space-y-16">
+		<!-- Hero Section -->
+		<section class="bg-neutral-50/80 border border-neutral-200/80 rounded-2xl p-8 sm:p-14 text-center space-y-5 shadow-xs">
+			<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-neutral-200/70 text-neutral-800">
+				Las Vegas · Estado Cojedes
+			</span>
+			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950 max-w-3xl mx-auto leading-tight">
+				Archivo Digital del Municipio Rómulo Gallegos
+			</h1>
+			<p class="text-base sm:text-xl text-neutral-600 max-w-2xl mx-auto leading-relaxed">
+				Un espacio estático dedicado a preservar la memoria histórica, la geografía y la cultura de Las Vegas y sus pobladores.
+			</p>
+		</section>
+
+		<!-- Grid de Enlaces a Secciones -->
+		<section class="space-y-6">
+			<div class="border-b border-neutral-200 pb-3">
+				<h2 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900">
+					Secciones de Consulta
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Acceso directo a los capítulos del compendio enciclopédico.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+				{sections.map((section) => (
+					<a
+						href={section.href}
+						class="group bg-white rounded-xl border border-neutral-200 p-6 sm:p-7 shadow-xs hover:border-neutral-400 hover:shadow-sm transition-all duration-200 flex flex-col justify-between"
+					>
+						<div class="space-y-3">
+							<div class="flex items-center justify-between">
+								<span class="text-xs font-semibold uppercase tracking-wider text-neutral-500 bg-neutral-100 px-2.5 py-0.5 rounded-md">
+									{section.badge}
+								</span>
+								<span class="text-neutral-400 group-hover:text-neutral-900 group-hover:translate-x-1 transition-all duration-200 text-sm font-semibold flex items-center gap-1">
+									Entrar &rarr;
+								</span>
+							</div>
+							<h3 class="text-xl sm:text-2xl font-bold tracking-tight text-neutral-950 group-hover:text-neutral-800">
+								{section.title}
+							</h3>
+							<p class="text-sm sm:text-base text-neutral-600 leading-relaxed">
+								{section.description}
+							</p>
+						</div>
+					</a>
+				))}
+			</div>
+		</section>
+	</div>
+</Layout>
