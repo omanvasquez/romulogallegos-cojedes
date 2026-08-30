@@ -124,8 +124,8 @@ const healthFacilities = [
 ---
 
 <Layout
-	title="Geografía, Sectores y Comunidades | Archivo Digital Rómulo Gallegos"
-	description="Directorio oficial de más de 55 sectores, barrios, urbanizaciones y caseríos del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes), geografía y red de salud."
+	title="Geografía, Biodiversidad y Clima | Archivo Digital Rómulo Gallegos"
+	description="Catálogo científico y exhaustivo de la fauna, vegetación, clima, suelos, hidrografía, haciendas agroindustriales y directorio oficial de más de 55 sectores del Municipio Rómulo Gallegos (Las Vegas, Cojedes)."
 >
 	<div class="space-y-12 sm:space-y-16">
 		<!-- Encabezado Editorial -->
@@ -134,55 +134,478 @@ const healthFacilities = [
 				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 					<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25H12" />
 				</svg>
-				Territorio, Comunidades y Salud
+				Ciencias Naturales, Territorio y Ecosistemas
 			</div>
 			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
-				Geografía, Sectores y Comunidades
+				Geografía, Ecosistemas, Fauna y Vegetación
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Centro de información territorial del Municipio Rómulo Gallegos: directorio de más de {totalSectorsCount} sectores y caseríos, recursos naturales, haciendas agroindustriales y red pública de salud.
+				Compendio científico y documental exhaustivo: clasificación biológica y taxonómica de la fauna y flora, balance climatológico, geomorfología de suelos, cuencas fluviales, haciendas históricas y el directorio de {totalSectorsCount} comunidades.
 			</p>
 		</header>
 
-		<!-- Sección 1: Datos Generales y Estadísticas -->
+		<!-- Métricas Claves -->
+		<section class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+			<DataCard
+				titulo="Superficie Total"
+				valor="92.700 Has"
+				description="927 km² de sabanas y planicies aluviales"
+			/>
+			<DataCard
+				titulo="Clima (Köppen)"
+				valor="Aw (Tropical)"
+				description="Temp. 26°C a 30°C (máx. 38°C en marzo)"
+			/>
+			<DataCard
+				titulo="Ganadería Bovina"
+				valor="+67.000"
+				description="Cabezas de ganado y 4 centros de recría"
+			/>
+			<DataCard
+				titulo="Precipitación Media"
+				valor="1.208 mm"
+				description="Régimen bimodal de lluvias (mayo-nov)"
+			/>
+		</section>
+
+		<!-- Sección 1: Clima, Meteorología y Geomorfología -->
 		<section class="space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
-				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Métricas Territoriales y Demográficas
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
+					1. Climatología, Geomorfología y Recursos Geológicos
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Datos oficiales censales y caracterización física del municipio.
+					Condiciones meteorológicas, vientos, tipos de suelo y subsuelo.
 				</p>
 			</div>
 
-			<div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-				<DataCard
-					titulo="Superficie Total"
-					valor="92.700 Has"
-					description="927 km² de sabana y llanos altos"
-				/>
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Clasificación Climática, Temperaturas y Régimen Pluviométrico"
+					autor="Estudios Meteorológicos de Cojedes"
+					categoria="Climatología"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							El Municipio Rómulo Gallegos presenta un <strong>Clima Tropical de Sabana (clasificación Köppen Aw)</strong>, caracterizado por una marcada estacionalidad térmica y pluviométrica:
+						</p>
+						<ul class="list-disc pl-6 space-y-1.5 text-neutral-700">
+							<li><strong>Temperatura Media Anual:</strong> Oscila entre los <strong>26°C y 30°C</strong>. Durante el periodo de máxima sequía e irradiación solar (marzo y abril) se registran temperaturas máximas absolutas de hasta <strong>37°C y 38°C</strong> a la sombra, mientras que en los meses de diciembre y enero las temperaturas mínimas descienden a <strong>21°C y 22°C</strong> en horas de la madrugada.</li>
+							<li><strong>Precipitación Pluviométrica:</strong> Registra un promedio de <strong>1.208 a 1.400 mm anuales</strong> bajo un régimen bimodal. El periodo lluvioso abarca desde mayo hasta finales de noviembre, con máximos picos en julio y agosto. El periodo seco se extiende desde diciembre hasta abril.</li>
+							<li><strong>Dinámica de Vientos y Evaporación:</strong> Dominan los <strong>Vientos Alisios del Noreste</strong>, los cuales intensifican la evapotranspiración durante la temporada seca, secando los esteros y facilitando la zafra de caña de azúcar y la cosecha de cereales.</li>
+						</ul>
+					</div>
+				</ChronicleAccordion>
 
-				<DataCard
-					titulo="Sectores y Barrios"
-					valor={`${totalSectorsCount}+`}
-					description="Comunidades urbanas y rurales"
-				/>
-
-				<DataCard
-					titulo="Población Urbana"
-					valor="82%"
-					description="Concentrada en Las Vegas"
-				/>
-
-				<DataCard
-					titulo="Precipitación Anual"
-					valor="1.208 mm"
-					description="Régimen bimodal de lluvias"
-				/>
+				<ChronicleAccordion
+					titulo="Geomorfología, Tipos de Suelo y Yacimientos del Subsuelo"
+					autor="Geología y Edafología"
+					categoria="Geomorfología"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							El <strong>92,4% del territorio municipal</strong> corresponde a una topografía plana constituida por <em>llanuras aluviales del período Cuaternario</em> formadas por la sedimentación histórica de los ríos San Carlos y Tinaco.
+						</p>
+						<ul class="list-disc pl-6 space-y-1.5 text-neutral-700">
+							<li><strong>Accidentes Orográficos Aislados:</strong> Destacan al este los llamados <em>"Cerros Testigos"</em> o relictos rocosos como el <strong>Cerro La Virgen</strong> y el <strong>Cerro La Yaguara</strong>.</li>
+							<li><strong>Clases Agrológicas de Suelos:</strong>
+								<ul class="list-circle pl-6 mt-1 space-y-1">
+									<li><strong>Zona Norte (Las Vegas, El Espinal, Los Cocos):</strong> Suelos de Clase I y II, franco-arenosos y franco-limosos, profundos, de excelente drenaje y altísima fertilidad, ideales para cítricos, tabaco, hortalizas y frutales.</li>
+									<li><strong>Zona Sur y Planicies de Inundación:</strong> Suelos franco-arcillosos y vertisoles (asentamientos Mampostal, Charcote, El Guásimo), con horizontes densos que forman esteros y humedales en época de invierno, aprovechados para ganadería y arroz.</li>
+								</ul>
+							</li>
+							<li><strong>Recursos del Subsuelo:</strong> Estudios geológicos confirman la existencia de <strong>yacimientos de gas natural</strong> en el subsuelo municipal, además de mantos de arena dulce y grava para la construcción civil en las riberas de los ríos.</li>
+						</ul>
+					</div>
+				</ChronicleAccordion>
 			</div>
 		</section>
 
-		<!-- Sección 2: Directorio Completo de Sectores y Comunidades -->
+		<!-- Sección 2: Red Hidrográfica y Fauna Ictiológica -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
+					2. Red Hidrográfica y Peces de los Ríos y Caños
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Cuencas fluviales, caños tutelares y especies ictiológicas nativas.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Cuencas Fluviales y Dinámica Hídrica"
+					autor="Hidrografía de Las Vegas"
+					categoria="Cuencas Fluviales"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							El municipio constituye un delta interfluvial privilegiado delimitado por dos grandes arterias:
+						</p>
+						<ul class="list-disc pl-6 space-y-1.5 text-neutral-700">
+							<li><strong>Límite Occidental:</strong> El <strong>Río San Carlos (Tirgua)</strong>, que irriga toda la franja oeste y nutre las tomas de agua tradicionales.</li>
+							<li><strong>Límite Oriental:</strong> El <strong>Río Tinaco</strong>, afluente caudaloso que drena hacia el sur hacia el Río Portuguesa.</li>
+							<li><strong>Red de Caños Internos:</strong> El histórico <strong>Caño Buen Pan</strong> (eje del poblamiento inicial de 1916), el <strong>Caño La Nigua</strong>, el <strong>Caño Rabo de Iguana</strong>, el <strong>Caño La Yaguara</strong> y <strong>Caño Hondo</strong>.</li>
+							<li><strong>Aguas Subterráneas:</strong> El municipio posee un inmenso manto freático de aguas dulces de excelente calidad a profundidades de entre 12 y 40 metros, explotado por pozos profundos y aljibes comunales.</li>
+						</ul>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Catálogo Ictiológico: Peces Autóctonos de Agua Dulce"
+					autor="Ictiología de la Cuenca del Orinoco/Apure"
+					categoria="Fauna Acuática"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							Los ríos y caños veguenses albergan una rica variedad de especies acuáticas fundamentales para la dieta campesina y la pesca tradicional:
+						</p>
+						<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 text-xs font-mono">
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Bagre Rayado</span>
+								<span class="text-neutral-500 italic">Pseudoplatystoma fasciatum</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Coporo</span>
+								<span class="text-neutral-500 italic">Prochilodus mariae</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Bocachico</span>
+								<span class="text-neutral-500 italic">Prochilodus reticulatus</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Guabina</span>
+								<span class="text-neutral-500 italic">Hoplias malabaricus</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Pavón</span>
+								<span class="text-neutral-500 italic">Cichla ocellaris</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Cachama</span>
+								<span class="text-neutral-500 italic">Colossoma macropomum</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Caribe Colorado</span>
+								<span class="text-neutral-500 italic">Pygocentrus nattereri</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Temblador / Anguila Eléctrica</span>
+								<span class="text-neutral-500 italic">Electrophorus electricus</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Corroncho de Río</span>
+								<span class="text-neutral-500 italic">Chaetostoma guairense</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Palometa del Apure</span>
+								<span class="text-neutral-500 italic">Myloplus rubripinnis</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Cajaro</span>
+								<span class="text-neutral-500 italic">Phractocephalus hemioliopterus</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Raya de Río</span>
+								<span class="text-neutral-500 italic">Potamotrygon hystrix</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Pez Lunarejo</span>
+								<span class="text-neutral-500 italic">Leporinus friderici</span>
+							</div>
+							<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+								<span class="font-bold text-neutral-900 block font-sans">Mije</span>
+								<span class="text-neutral-500 italic">Synbranchus marmoratus</span>
+							</div>
+						</div>
+					</div>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 3: Vegetación y Flora Completa -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
+					3. Vegetación, Formaciones Vegetales y Flora Arbórea
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Bosques de galería, sabanas de gramíneas y árboles emblemáticos.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Formaciones Vegetales y Grado de Cobertura"
+					autor="Catálogo Botánico Municipal"
+					categoria="Botánica"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							A pesar de que la intervención agropecuaria y la deforestación histórica superan el <strong>50% de la cobertura original</strong>, el municipio conserva importantes unidades fitogeográficas:
+						</p>
+						<ul class="list-disc pl-6 space-y-1.5 text-neutral-700">
+							<li><strong>Bosques de Galería y Riparios:</strong> Protegidos a lo largo de las márgenes de los ríos San Carlos, Tinaco y caños mayores, con doseles de hasta 25 metros de altura.</li>
+							<li><strong>Sabanas Abiertas y Arboladas:</strong> Dominadas por gramíneas perennes del género <em>Trachypogon</em> (saeta), asociadas con matas de <strong>Chaparro</strong> (<em>Curatella americana</em>), <strong>Alcornoque</strong> (<em>Bowdichia virgilioides</em>) y la emblemática <strong>Palma Llanera</strong> (<em>Copernicia tectorum</em>).</li>
+							<li><strong>Área de Bosques Bajo Protección (ABRAE):</strong> Zonas decretadas por el Ministerio del Ambiente entre Las Margaritas y El Charcote para salvaguardar semilleros forestales.</li>
+						</ul>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Especies de Árboles y Maderas Autóctonas"
+					autor="Especies Forestales y Frutales"
+					categoria="Especies Botánicas"
+				>
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 text-xs font-mono select-text">
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Samán Negro / Samán Gacho</span>
+							<span class="text-neutral-500 italic">Samanea saman</span>
+							<span class="text-[11px] text-amber-800 font-sans block mt-1">Árbol Emblemático de Las Vegas</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Caoba Venezolana</span>
+							<span class="text-neutral-500 italic">Swietenia macrophylla</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Apamate Rosado</span>
+							<span class="text-neutral-500 italic">Tabebuia rosea</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Saquisaqui / Ceiba Espinosa</span>
+							<span class="text-neutral-500 italic">Bombacopsis quinata</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Guácimo</span>
+							<span class="text-neutral-500 italic">Guazuma ulmifolia</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Totumo / Tapara</span>
+							<span class="text-neutral-500 italic">Crescentia cujete</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Jobo</span>
+							<span class="text-neutral-500 italic">Spondias mombin</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Drago</span>
+							<span class="text-neutral-500 italic">Pterocarpus acapulcensis</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Yagrumo</span>
+							<span class="text-neutral-500 italic">Cecropia peltata</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Roble Blanco</span>
+							<span class="text-neutral-500 italic">Platymiscium diadelphum</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Chaparro Sabanero</span>
+							<span class="text-neutral-500 italic">Curatella americana</span>
+						</div>
+						<div class="p-2.5 bg-neutral-50 rounded-lg border border-neutral-200">
+							<span class="font-bold text-neutral-900 block font-sans">Palma Llanera</span>
+							<span class="text-neutral-500 italic">Copernicia tectorum</span>
+						</div>
+					</div>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 4: Catálogo Exhaustivo de Fauna Silvestre (Eduardo Röhl) -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
+					4. Catálogo Científico y Taxonómico de Fauna Silvestre
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Inventario documentado según las clasificaciones zoológicas de Eduardo Röhl (1986).
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Mamíferos Silvestres de Rómulo Gallegos (21 Especies)"
+					autor="Inventario Mastozoológico"
+					categoria="Mamíferos"
+				>
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 text-xs font-mono select-text">
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Rabipelado común</span><span class="italic text-neutral-500">Didelphis marsupialis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Perrito de Agua / Nutria</span><span class="italic text-neutral-500">Chironectes minimus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mono Araguato</span><span class="italic text-neutral-500">Alouatta ursina</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mono Capuchino / Machín</span><span class="italic text-neutral-500">Cebus nigrivittatus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Conejo de Monte</span><span class="italic text-neutral-500">Sylvilagus brasiliensis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Ardita Sabanera</span><span class="italic text-neutral-500">Guerlinguetus aestuans</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Puercoespín</span><span class="italic text-neutral-500">Coendou prehensilis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Chigüire</span><span class="italic text-neutral-500">Hydrochoerus hydrochaeris</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Lapa Llanera</span><span class="italic text-neutral-500">Cuniculus paca</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Picure / Acure de Monte</span><span class="italic text-neutral-500">Dasyprocta rubrata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Jaguar / Tigre Americano</span><span class="italic text-neutral-500">Panthera onca</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Puma / León Llanero</span><span class="italic text-neutral-500">Puma concolor</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cunaguaro</span><span class="italic text-neutral-500">Leopardus pardalis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Zorro Común</span><span class="italic text-neutral-500">Cerdocyon thous</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Oso Palmero / Hormiguero</span><span class="italic text-neutral-500">Myrmecophaga tridactyla</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Oso Melero</span><span class="italic text-neutral-500">Tamandua tetradactyla</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cachicamo Sabanero</span><span class="italic text-neutral-500">Dasypus novemcinctus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Venado Caramerudo</span><span class="italic text-neutral-500">Odocoileus virginianus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Venado Matacán</span><span class="italic text-neutral-500">Mazama americana</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Báquiro de Collar</span><span class="italic text-neutral-500">Tayassu tajacu</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Báquiro Cachete Blanco</span><span class="italic text-neutral-500">Tayassu pecari</span></div>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Avifauna: Aves Llaneras y de Humedales (46 Especies)"
+					autor="Inventario Ornitológico"
+					categoria="Aves"
+				>
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 text-xs font-mono select-text">
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Guacharaca del Llano</span><span class="italic text-neutral-500">Ortalis ruficauda</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Paují Copete de Piedra</span><span class="italic text-neutral-500">Crax daubentoni</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Perdiz de Monte</span><span class="italic text-neutral-500">Colinus cristatus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pato Güirirí</span><span class="italic text-neutral-500">Dendrocygna autumnalis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pato Real</span><span class="italic text-neutral-500">Cairina moschata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pato Cuchareta</span><span class="italic text-neutral-500">Anas clypeata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Garzón Soldado / Jabirú</span><span class="italic text-neutral-500">Jabiru mycteria</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Garza Blanca / Real</span><span class="italic text-neutral-500">Casmerodius albus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Garza Chusmita / Azul</span><span class="italic text-neutral-500">Egretta caerulea</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Garza Paleta / Espátula</span><span class="italic text-neutral-500">Ajaia ajaja</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Corocoro Colorado</span><span class="italic text-neutral-500">Eudocimus ruber</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cotara</span><span class="italic text-neutral-500">Aramides cajanea</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Gallito de Laguna</span><span class="italic text-neutral-500">Jacana spinosa</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Alcaraván</span><span class="italic text-neutral-500">Belonopterus cayannensis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Paloma Turca</span><span class="italic text-neutral-500">Leptotila verreauxi</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Paloma Sabanera</span><span class="italic text-neutral-500">Zenaidura auriculata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Tortolita Maraquera</span><span class="italic text-neutral-500">Scardafella squammata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Loro Guaro</span><span class="italic text-neutral-500">Amazona amazonica</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Loro Cabeza Amarilla</span><span class="italic text-neutral-500">Amazona ochrocephala</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Perico Cara Sucia</span><span class="italic text-neutral-500">Aratinga pertinax</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Periquito Mastrantero</span><span class="italic text-neutral-500">Forpus passerinus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pájaro Garrapatero / Orihuelo</span><span class="italic text-neutral-500">Crotophaga ani</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Piscua / Pájaro Vaco</span><span class="italic text-neutral-500">Piaya cayana</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Lechuza Blanca de Campanario</span><span class="italic text-neutral-500">Tyto alba</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mochuelo de Hoyo</span><span class="italic text-neutral-500">Speotito cunicularia</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pavita</span><span class="italic text-neutral-500">Glaucidium brasilianum</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Titirijí Guaticaminos</span><span class="italic text-neutral-500">Pulsatrix perspicillata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Golondrina Montañera</span><span class="italic text-neutral-500">Streptoprogne zonaris</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Colibrí Cola Blanca</span><span class="italic text-neutral-500">Phaethornis augusti</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Colibrí de Abanico</span><span class="italic text-neutral-500">Lophornis ornata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Colibrí Garganta de Rosa</span><span class="italic text-neutral-500">Chaetocercus rosae</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Carpintero Copete Rojo</span><span class="italic text-neutral-500">Phloeoceastes melanoleucos</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cristofué</span><span class="italic text-neutral-500">Pitangus sulphuratus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Tijereta Sabanera</span><span class="italic text-neutral-500">Muscivora tyrannus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Paraulata Llanera</span><span class="italic text-neutral-500">Mimus gilvus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Turpial (Ave Nacional)</span><span class="italic text-neutral-500">Icterus icterus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Gonzalito</span><span class="italic text-neutral-500">Icterus nigrogularis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Arrendajo</span><span class="italic text-neutral-500">Cacicus cela</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Conoto Negro</span><span class="italic text-neutral-500">Psarocolius decumanus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Tordo Negro</span><span class="italic text-neutral-500">Quiscalus lugubris</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Azulejo de Jardín</span><span class="italic text-neutral-500">Thraupis virens</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Pico de Plata</span><span class="italic text-neutral-500">Sporophila intermedia</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cardenalito</span><span class="italic text-neutral-500">Spinus cucullatus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Chirulí</span><span class="italic text-neutral-500">Spinus psaltria</span></div>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Reptiles y Anfibios de Sabanas y Humedales (24 Especies)"
+					autor="Inventario Herpetológico"
+					categoria="Herpetología"
+				>
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 pt-2 text-xs font-mono select-text">
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Baba Llanera</span><span class="italic text-neutral-500">Caiman crocodilus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mato de Agua / Tejú</span><span class="italic text-neutral-500">Tupinambis teguixin</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mato Común / Cotejo</span><span class="italic text-neutral-500">Ameiva ameiva</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Tuqueque de Pared</span><span class="italic text-neutral-500">Gonatodes albogularis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Iguana Verde</span><span class="italic text-neutral-500">Iguana iguana</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Camaleón Sabanero</span><span class="italic text-neutral-500">Polychrus marmoratus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Anaconda / Culebra de Agua</span><span class="italic text-neutral-500">Eunectes murinus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Tragavenado / Macaurel</span><span class="italic text-neutral-500">Boa constrictor</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cazadora o Tigre</span><span class="italic text-neutral-500">Spilotes pullatus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Culebra Sapa</span><span class="italic text-neutral-500">Xenodon merremii</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Culebra Bejuca</span><span class="italic text-neutral-500">Oxybelis aeneus / acuminatus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Cascabel Llanera</span><span class="italic text-neutral-500">Crotalus durissus terrificus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Coral Venenosa</span><span class="italic text-neutral-500">Micrurus corallinus</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Falsa Coral (No Venenosa)</span><span class="italic text-neutral-500">Erythrolamprus aesculapii</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Mapanare / Cuaima</span><span class="italic text-neutral-500">Lachesis muta / Bothrops</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Morrocoy Sabanero</span><span class="italic text-neutral-500">Chelonoidis carbonaria</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Matamata / Caripatúa</span><span class="italic text-neutral-500">Chelus fimbriata</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Galápago Llanero</span><span class="italic text-neutral-500">Podocnemis vogli</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Terecay</span><span class="italic text-neutral-500">Podocnemis unifilis</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Sapo Común / Cururú</span><span class="italic text-neutral-500">Rhinella marina</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Rana Cantora</span><span class="italic text-neutral-500">Boana crepitans</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Rana Platanera</span><span class="italic text-neutral-500">Phyllomedusa bicolor</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Rana Verde Acuática</span><span class="italic text-neutral-500">Lithobates palmipes</span></div>
+						<div class="p-2 bg-neutral-50 rounded border border-neutral-200"><span class="font-bold block font-sans">Culebra Ciega / Morrona</span><span class="italic text-neutral-500">Typhlonectes compressicauda</span></div>
+					</div>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 5: Haciendas Históricas y Motores Económicos -->
+		<section class="space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
+					5. Haciendas Históricas y Capacidad Productiva
+				</h2>
+				<p class="text-sm text-neutral-500">
+					Unidades agroindustriales pioneras que forjaron la economía y poblamiento de Las Vegas.
+				</p>
+			</div>
+
+			<div class="space-y-4">
+				<ChronicleAccordion
+					titulo="Hacienda La Ponderosa: Caña de Azúcar 'Montalbán' (535 Has)"
+					autor="Unidad Agroindustrial Azucarera"
+					categoria="Agroindustria"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							Ubicada en la Avenida Principal sector Los Cocos (entre Las Margaritas y Mampostal), cuenta con más de <strong>535 hectáreas</strong> de altísima productividad. Su origen se remonta a 1965 con su primer propietario, Don <strong>Paco Herrera</strong> (producción de maíz y tabaco). Entre 1978 y 1980 pasa a manos de la <strong>Familia Montenegro</strong>, incorporando la caña de azúcar. En 1994, el Dr. Gustavo Vollmer, presidente del Central Azucarero "El Palmar", adquiere las 535 Has para abastecer los ingenios de azúcar refinada <strong>"Montalbán"</strong>.
+						</p>
+						<p><strong>Distribución Operativa de las 535 Hectáreas:</strong></p>
+						<ul class="list-disc pl-6 space-y-1 text-neutral-700">
+							<li><strong>Zona San Roque:</strong> Oficinas administrativas principales adyacentes a la Aldea Universitaria.</li>
+							<li><strong>Zona J.R.:</strong> Talleres centrales de maquinaria pesada, galpones de fertilizantes e implementos agrícolas.</li>
+							<li><strong>Zona La Estrella:</strong> Tablones intensivos de caña de azúcar bajo riego.</li>
+							<li><strong>Zona La Chivera:</strong> Extensas parcelas bajo corte mecanizado y aplicación del secante <em>Guajara</em> para evitar la quema cerca del pueblo.</li>
+						</ul>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Hacienda Monasterios: Cuna de los Cítricos y la Naranja California (Años 40)"
+					autor="Pioneros Citrícolas de El Espinal"
+					categoria="Citrícola y Frutal"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							Fundada en la década de 1940 por la Sucesión Monasterio bajo la dirección de <strong>Pedro Monasterio (hijo)</strong> en El Espinal. Fue la empresa matriz que irradió la siembra de cítricos en Cojedes. En sus terrenos, el trabajador <strong>Isidoro Mena</strong> logró desarrollar mediante injertos la célebre variedad de <strong>Naranja California</strong>, adaptada al calor llanero a partir de patrones de Valencia y Bejuma.
+						</p>
+						<p>
+							La hacienda empleó a cuadrillas de trabajadores que dinamizaron el asentamiento de El Espinal: el caporal tabacalero Sotero, el maestro mecánico Lozada, los naranjeros sandiegueños y serenateros como Arquímedes Hernández, Sosimo Rodríguez y Juan Lara.
+						</p>
+					</div>
+				</ChronicleAccordion>
+
+				<ChronicleAccordion
+					titulo="Estructura Comercial y Capacidad Pecuaria Municipal"
+					autor="Economía y Empleo"
+					categoria="Economía Local"
+				>
+					<div class="space-y-3 select-text text-sm sm:text-base leading-relaxed">
+						<p>
+							El <strong>80% de la fuerza laboral activa</strong> del municipio se dedica a labores agrícolas y pecuarias. El hato ganadero supera las <strong>67.000 cabezas de ganado bovino</strong> de doble propósito (carne y leche), con <strong>cuatro de los centros de recría más importantes de Venezuela</strong> instalados en sus sabanas.
+						</p>
+						<p>
+							El sector comercial cuenta con más de <strong>87 establecimientos</strong> que incluyen la planta de almacenamiento <strong>Silos La Blanca</strong>, 44 abastos de víveres, 3 farmacias, panaderías y restaurantes criollos.
+						</p>
+					</div>
+				</ChronicleAccordion>
+			</div>
+		</section>
+
+		<!-- Sección 6: Directorio Completo de Sectores y Comunidades -->
 		<section class="space-y-8" id="directorio-sectores">
 			<div class="border-b border-neutral-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
 				<div>
@@ -235,7 +658,7 @@ const healthFacilities = [
 			</div>
 		</section>
 
-		<!-- Sección 3: Red de Salud Pública del Municipio -->
+		<!-- Sección 7: Red de Salud Pública del Municipio -->
 		<section class="bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-10 shadow-xs space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -266,106 +689,13 @@ const healthFacilities = [
 			</div>
 		</section>
 
-		<!-- Sección 4: Entorno Natural y Ecosistemas -->
-		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
-				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Relieve, Cuencas Fluviales y Fauna
-				</h2>
-				<p class="text-sm text-neutral-500">
-					Topografía, ríos tutelares y biodiversidad autóctona.
-				</p>
-			</div>
-
-			<div class="space-y-4">
-				<ChronicleAccordion
-					titulo="Relieve, Suelos y Recursos del Subsuelo"
-					autor="Datos Topográficos y Geológicos"
-					categoria="Geomorfología"
-				>
-					<p class="mb-4">
-						El 92,4% del territorio es plano, correspondiente a llanos altos y sabanas aluviales de gran vocación agrícola. Presenta accidentes orográficos aislados conocidos como <strong>"Cerros Testigos"</strong> al este (Cerro La Virgen, Cerro La Yaguara). Hacia el sur se encuentran humedales y esteros arcillosos propensos a inundaciones estacionales, mientras que los suelos del norte son franco-arenosos, ideales para frutales, maíz y tabaco.
-					</p>
-					<p>
-						En cuanto a recursos minerales y del subsuelo, los estudios geológicos señalan la presencia de importantes <strong>yacimientos de gas natural</strong>, además de arenas y gravas para la construcción.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					titulo="Hidrografía y Fauna Ictiológica (Peces de los Ríos)"
-					autor="Recursos Hídricos y Pesca"
-					categoria="Cuencas Fluviales"
-				>
-					<p class="mb-4">
-						El municipio está flanqueado por dos colosos hídricos: al Oeste el <strong>Río San Carlos (Tirgua)</strong> y al Este el <strong>Río Tinaco</strong>. Internamente, la red se alimenta de caños históricos como Buen Pan (eje fundacional), La Nigua, Rabo de Iguana y La Yaguara, además de un rico potencial de aguas subterráneas explotadas mediante aljibes y pozos profundos.
-					</p>
-					<p>
-						En sus aguas prolifera una rica fauna ictiológica tradicional de la llanura: <strong>coporo, guabina, bocachico, pavón, cachama, lunarejo y mije</strong>, sustento alimentario y recreativo de los pobladores.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					titulo="Flora y Fauna Silvestre Autóctona"
-					autor="Biodiversidad Llanera"
-					categoria="Fauna y Vegetación"
-				>
-					<p class="mb-4">
-						El árbol emblemático es el <strong>Samán Negro (o Samán Gacho)</strong>, visible en la Plaza Bolívar. A pesar del avance agropecuario, sobreviven especies de maderas finas como la Caoba, el Apamate, el Saquisaqui y el Totumo silvestre.
-					</p>
-					<p>
-						La fauna silvestre registra históricamente la presencia de pumas (león americano), cunaguaros, chigüires, lapas, venados y una vasta diversidad de aves que incluyen garzas, gabanes y el majestuoso rey zamuro.
-					</p>
-				</ChronicleAccordion>
-			</div>
-		</section>
-
-		<!-- Sección 5: Unidades de Producción y Economía -->
-		<section class="space-y-6">
-			<div class="space-y-1 border-b border-neutral-100 pb-3">
-				<h2 class="text-2xl font-bold tracking-tight text-neutral-900">
-					Actividades Económicas y Haciendas Emblemáticas
-				</h2>
-				<p class="text-sm text-neutral-500">
-					El "Granero de Cojedes": vocación agropecuaria e historia de la tierra.
-				</p>
-			</div>
-
-			<div class="space-y-4">
-				<ChronicleAccordion
-					titulo="Hacienda La Ponderosa: Gigante de la Caña y el Maíz"
-					autor="Unidad de Producción Agroindustrial"
-					categoria="Agroindustria"
-				>
-					<p class="mb-4">
-						Ubicada en la Avenida Principal sector Los Cocos (entre Las Margaritas y Mampostal), cuenta con más de <strong>535 hectáreas</strong>. Su origen se remonta a 1965 con su primer propietario, Don <strong>Paco Herrera</strong>, dedicada a la siembra de maíz y tabaco.
-					</p>
-					<p class="mb-4">
-						Hacia 1978–1980 pasa a manos de la <strong>Familia Montenegro</strong>, diversificando la siembra hacia la caña de azúcar. En 1994, el Dr. Gustavo Vollmer, presidente del Central Azucarero "El Palmar", adquiere la hacienda para abastecer de caña dulce los ingenios azucareros, consolidándola como un motor de empleo regional.
-					</p>
-				</ChronicleAccordion>
-
-				<ChronicleAccordion
-					titulo="Estructura Productiva y Comercial de Las Vegas"
-					autor="Economía Local"
-					categoria="Empleo y Comercio"
-				>
-					<p class="mb-4">
-						El <strong>80% de la población económicamente activa</strong> del municipio se desempeña en labores agrícolas y ganaderas (cultivo de maíz, mango, sorgo, tabaco y ganadería de leche y ceba).
-					</p>
-					<p>
-						Un 3% de la fuerza laboral dinamiza los más de <strong>87 establecimientos comerciales</strong> locales, mientras que el 17% restante se desempeña en actividades profesionales, educativas y técnicas.
-					</p>
-				</ChronicleAccordion>
-			</div>
-		</section>
-
 		<!-- Ficha Bibliográfica -->
 		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
 			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
 				Referencia Bibliográfica del Archivo:
 			</p>
 			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Directorio Oficial de Sectores, Comunidades, Red de Salud y Geografía de Las Vegas, Cojedes. Documentación Oficial del Censo y Archivos Municipales.
+				Archivo Digital Rómulo Gallegos. (2026). Geografía Física, Catálogo Taxonómico de Fauna (Eduardo Röhl), Flora, Hacienda La Ponderosa, Monasterios y Comunidades de Las Vegas, Cojedes. Fuentes: Documentación Oficial del Censo y Archivos Agropecuarios Municipales.
 			</p>
 		</section>
 	</div>
