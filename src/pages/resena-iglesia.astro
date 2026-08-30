@@ -1,0 +1,143 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const parishPriests = [
+	{ years: '1958', name: 'Pbro. Antonio Ragli', notes: 'Sacerdote italiano, primer párroco fundador. Celebró 50 bautizos y 1 matrimonio inaugural.' },
+	{ years: '1959', name: 'Pbro. Patricio Palacios', notes: 'Designado por Monseñor Doctor José Alí Lebrún.' },
+	{ years: '1964 – 1968', name: 'Pbro. Eladio Aguirre', notes: 'Adquisición de las imágenes de El Nazareno, El Santo Sepulcro y Jesús en la Cruz (1966).' },
+	{ years: '1968', name: 'Pbro. Juan Rodríguez', notes: 'Sacerdote español encargado del pastoreo de la comunidad.' },
+	{ years: '1970', name: 'Pbro. Jesús Vicente', notes: 'Sacerdote isleño canario.' },
+	{ years: '1978', name: 'Pbro. Rafael Silva', notes: 'Atención parroquial simultánea con la Parroquia Divina Pastora de Lagunitas.' },
+	{ years: '1979', name: 'Pbro. Víctor Parada', notes: 'Nombrado el 13 de octubre de 1979.' },
+	{ years: '1990', name: 'Pbro. Orlando Larreal', notes: 'Recepción tras la visita pastoral de Monseñor Antonio Arellano Durán.' },
+	{ years: '1991', name: 'Pbro. Francisco José Ruiz', notes: 'Nombrado el 28 de abril de 1991.' },
+	{ years: '1997', name: 'Pbro. Rafael Rodríguez Rodríguez', notes: 'Inicio de la gran remodelación del templo y casa cural en marzo de 1998.' },
+	{ years: '2006', name: 'Pbro. Rafael Silva', notes: 'Implementación de la catequesis comunitaria y nuevo comité económico.' },
+	{ years: '2017 – 2022', name: 'Pbro. Roseliano Páez & Pbro. Francisco Montoya', notes: 'Impulso de las Pequeñas Comunidades Cristianas (PCC) y cofradías.' },
+	{ years: '2022 – 2024', name: 'Pbro. Jhonluis Garaban', notes: 'Creación de Pastoral Caritas, cursos de teología y coro parroquial.' },
+	{ years: '2024 – Presente', name: 'Pbro. Rodolfo Monsalve / Pbro. Roseliano Páez', notes: 'Pastoreo pastoral designado por Monseñor Polito Rodríguez.' },
+];
+---
+
+<Layout
+	title="Reseña Histórica de la Iglesia Parroquial | Archivo Digital Rómulo Gallegos"
+	description="Crónica histórica completa de la Parroquia Nuestra Señora de Coromoto y San Roberto Bellarmino en Las Vegas, Cojedes. Por Msc. Pastora Herrera."
+>
+	<div class="max-w-4xl mx-auto space-y-12">
+		<!-- Encabezado Editorial -->
+		<header class="space-y-4 border-b border-neutral-200 pb-8">
+			<a
+				href="/lugares"
+				class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 hover:text-amber-900 transition-colors"
+			>
+				&larr; Volver a Patrimonio y Lugares
+			</a>
+
+			<div class="space-y-2">
+				<span class="text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3 py-1 rounded-full inline-block border border-amber-200/70">
+					Documento Eclesiástico y Comunitario
+				</span>
+				<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950 leading-tight">
+					Reseña Histórica de la Iglesia Católica de Las Vegas
+				</h1>
+				<p class="text-base sm:text-lg text-neutral-600 font-serif italic">
+					Parroquia Nuestra Señora de Coromoto y San Roberto Bellarmino (1956 – Presente) · Por Msc. Pastora Herrera
+				</p>
+			</div>
+		</header>
+
+		<!-- Foto Principal -->
+		<div class="rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-xs relative aspect-16/9">
+			<img
+				src="/galeria/_iglesia_católica_img_0.webp"
+				alt="Templo Parroquial de Las Vegas"
+				class="w-full h-full object-cover object-center"
+			/>
+			<div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 text-white">
+				<p class="text-sm font-semibold">Templo Parroquial consagrado el 15 de marzo de 1958 por Monseñor Gregorio Adám.</p>
+			</div>
+		</div>
+
+		<!-- Texto Íntegro de la Crónica -->
+		<article class="bg-white p-8 sm:p-12 rounded-3xl border border-neutral-200/90 shadow-xs space-y-6 text-neutral-800 text-base sm:text-lg leading-relaxed select-text font-serif">
+			<p class="first-letter:text-5xl first-letter:font-bold first-letter:text-amber-800 first-letter:mr-3 first-letter:float-left">
+				La Parroquia <strong>Nuestra Señora de Coromoto y San Roberto Bellarmino</strong>, ubicada en Las Vegas, ha sido un pilar fundamental en la vida espiritual y comunitaria desde su fundación a mediados del siglo XX. A lo largo de las décadas de 1950 y 1960, la parroquia se estableció como un bastión importante dentro del contexto católico cojedeño, guiada inicialmente bajo el pontificado de Pío XII y la dirección pastoral de <strong>Monseñor Gregorio Adám</strong>, obispo de la Diócesis de Valencia.
+			</p>
+
+			<p>
+				Este período inicial estuvo marcado por la ausencia de un templo formal: los primeros actos litúrgicos y matrimonios se realizaban en la Iglesia Santo Domingo en San Carlos o en las escuelas locales. En 1954 se celebró la primera comunión comunitaria de numerosos niños del caserío, consolidando la necesidad de levantar un recinto propio.
+			</p>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				Construcción y Consagración Solemne (1956 – 1958)
+			</h3>
+
+			<p>
+				La construcción de la iglesia comenzó con inmenso esfuerzo colectivo en <strong>1956</strong> en los terrenos asignados por el prefecto Don Demóstenes González. En 1958 entró formalmente en servicio bajo el liderazgo del <strong>Presbítero Antonio Ragli</strong>, sacerdote italiano que se convirtió en el primer párroco fundador, registrando ese primer año un total de 50 bautizos y un matrimonio solemne.
+			</p>
+
+			<p>
+				El <strong>15 de marzo de 1958</strong>, la Diócesis de Valencia impartió la bendición solemne con la titularidad patronal de Nuestra Señora de Coromoto y San Roberto Bellarmino. Con su arquitectura sacra y su torre campanario, la iglesia se erigió como el faro de espiritualidad de Las Vegas.
+			</p>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				Imágenes Sacras y Crecimiento Pastoral (1964 – 1998)
+			</h3>
+
+			<p>
+				En 1966, bajo la dirección del Presbítero Eladio Aguirre, se adquirieron las imágenes veneradas del <strong>Santo Nazareno, El Santo Sepulcro y Jesús en la Cruz</strong>, además de la capa de tela estampada negra de la Virgen Dolorosa, gracias a colectas populares y al donativo de generosos hacendados de la zona.
+			</p>
+
+			<p>
+				El 23 de marzo de 1998 se inició la remodelación general del templo y la casa cural bajo la dirección de la constructora González, impulsando la catequesis infantil en comunidades rurales como Las Margaritas y lanzando las campañas de solidaridad social.
+			</p>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				Cronología de Párrocos y Servidores de la Fe
+			</h3>
+
+			<div class="overflow-x-auto not-prose my-6 border border-neutral-200 rounded-2xl">
+				<table class="w-full text-left text-xs sm:text-sm text-neutral-700 font-sans">
+					<thead class="bg-neutral-100 text-neutral-900 uppercase font-bold border-b border-neutral-200">
+						<tr>
+							<th class="p-3 sm:p-4">Período</th>
+							<th class="p-3 sm:p-4">Sacerdote / Párroco</th>
+							<th class="p-3 sm:p-4">Hito Pastoral</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-neutral-200 bg-white">
+						{parishPriests.map((p) => (
+							<tr class="hover:bg-neutral-50">
+								<td class="p-3 sm:p-4 font-bold text-amber-800 whitespace-nowrap">{p.years}</td>
+								<td class="p-3 sm:p-4 font-semibold text-neutral-950">{p.name}</td>
+								<td class="p-3 sm:p-4 text-neutral-600">{p.notes}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				Evolución Contemporánea y Nuevas Parroquias
+			</h3>
+
+			<p>
+				El <strong>12 de julio de 2022</strong>, la Capilla de El Espinal fue elevada canónicamente a <strong>Parroquia Santísima Trinidad</strong> bajo la guía de su párroco fundador José Enrique Sánchez y posteriormente el presbítero Lexander Díaz, demostrando la madurez y multiplicación de la fe en el municipio.
+			</p>
+
+			<p>
+				En noviembre de 2023 se fundó la Hermandad de Emaús, consolidando el trabajo de los grupos de Apostolado, Cofradías, Caritas Parroquial y las Pequeñas Comunidades Cristianas (PCC) que mantienen vivo el mensaje evangélico en cada rincón veguense.
+			</p>
+		</article>
+
+		<!-- Ficha Bibliográfica -->
+		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
+			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
+				Fuentes y Autoría Documental:
+			</p>
+			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
+				Elaborado por: Msc. Pastora Herrera. Colaboradores: Msc. Zoraida Camacho y Luis José Acosta. Fuentes: Libros de Gobierno Parroquial, Archivo Histórico de Cojedes y Testigos Vivientes de Las Vegas.
+			</p>
+		</section>
+	</div>
+</Layout>

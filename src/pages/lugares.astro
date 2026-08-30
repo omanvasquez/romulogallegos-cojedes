@@ -11,9 +11,11 @@ const heritageSites = [
 		imageAlt: 'Fachada de la Iglesia Católica de Las Vegas',
 		paragraphs: [
 			'En los primeros años del caserío, los veguenses debían trasladarse a pie o en bestias a San Carlos o celebrar misas improvisadas en las escuelas locales. En 1956 comenzó con fervor la construcción comunitaria del templo parroquial, bendecido e inaugurado en 1958 bajo el liderazgo pastoral del presbítero italiano <strong>Antonio Ragli</strong>.',
-			'Ese mismo año, el obispo de la Diócesis de Valencia, Monseñor Gregorio Adám, otorgó la consagración solemne. Desde entonces, el templo alberga las veneradas imágenes de Nuestra Señora de Coromoto y San Roberto Bellarmino, convirtiéndose en el corazón de las fiestas patronales, las primeras comuniones y el refugio espiritual de la comunidad.',
+			'Ese mismo año, el obispo de la Diócesis de Valencia, Monseñor Gregorio Adám, otorgó la consagración solemne el 15 de marzo de 1958. Desde entonces, el templo alberga las veneradas imágenes de Nuestra Señora de Coromoto, San Roberto Bellarmino, El Nazareno y el Santo Sepulcro (adquiridos en 1966 con el Pbro. Eladio Aguirre).',
 		],
 		quote: '«La fe de un pueblo que levantó sus muros ladrillo a ladrillo para consolidar su identidad espiritual.» — Pastora Herrera',
+		linkHref: '/resena-iglesia',
+		linkText: 'Leer Crónica Eclesiástica Completa (1956 - 2024) →',
 	},
 	{
 		id: 'casa-cultura',
@@ -23,8 +25,8 @@ const heritageSites = [
 		imageSrc: '/galeria/_casa_de_la_cultura_img_0.webp',
 		imageAlt: 'Fachada de la Casa de la Cultura de Las Vegas',
 		paragraphs: [
-			'Inaugurada el 28 de enero de 1994, lleva el nombre del respetado educador y poeta <strong>Octavio Páez</strong>. La sede transformó de manera emblemática las viejas instalaciones del Centro Social Las Vegas, edificación que durante la dictadura perezjimenista sirvió como prefectura civil y centro de detención.',
-			'Hoy representa el faro de las artes en el municipio, albergando talleres continuos de música criolla, danza tradicional (como la agrupación <em>Talento Unido</em>), artes plásticas, literatura y siendo el epicentro de la preservación de las tradiciones orales veguenses.',
+			'Inaugurada el 28 de enero de 1994, lleva el nombre del respetado educador y poeta <strong>Octavio Páez</strong>. La sede transformó de manera emblemática las viejas instalaciones del Centro Social Las Vegas, edificación que durante la dictadura perezjimenista sirvió como prefectura civil y centro de detención bajo el mando de Demóstenes González.',
+			'A lo largo de sus tres décadas de labor ininterrumpida, ha sido dirigida por destacados cultores y gestores como Alberto Molina (su primer director fundador), el cantante Carlos Sequera, Maritza de Garcés, la recordada Isora Molina, y en la actualidad por la Lcda. Rosalinda Vitriago. Alberga talleres continuos de música criolla, artes plásticas, danza folclórica (como la agrupación <em>Talento Unido</em>) y el resguardo de la tradición oral veguense.',
 		],
 	},
 	{
@@ -35,8 +37,8 @@ const heritageSites = [
 		imageSrc: '/galeria/_historia_del_municipio_rómulo_gallegos_img_0.webp',
 		imageAlt: 'Plaza Bolívar de Las Vegas',
 		paragraphs: [
-			'Diseñada y construida a mediados de la década de 1950, la Plaza Bolívar es el testigo silencioso de los principales acontecimientos cívicos del municipio. Custodiada por su emblemático <strong>Samán Negro (o Samán Gacho)</strong>, árbol símbolo de la vegetación local.',
-			'En sus espacios abiertos se realizó el histórico 11 de mayo de 2005 la proclamación oficial de la Bandera Municipal tras una memorable sesión popular celebrada bajo un frondoso aguacero llanero.',
+			'Diseñada a mediados de la década de 1950 en lo que antiguamente era un estero rodeado de totumos y guácimos. Don Federico Pignataro donó el primer busto del Libertador ubicado bajo la sombra del centenario <strong>Samán Negro (o Samán Gacho)</strong>.',
+			'Durante el gobierno de Teófilo Rangel se instaló la estatua pedestre traída de San Carlos. Más adelante, en el mandato del alcalde Héctor Velásquez, se construyó la fuente luminosa y la Concha Acústica "Elsa Sandoval". En sus espacios abiertos se proclamó el 11 de mayo de 2005 la Bandera Municipal de Rómulo Gallegos.',
 		],
 	},
 	{
@@ -121,11 +123,22 @@ const heritageSites = [
 							</div>
 						</div>
 
-						{site.quote && (
-							<blockquote class="border-l-2 border-amber-600 pl-4 italic text-xs sm:text-sm text-neutral-600 font-serif bg-amber-50/50 p-3 rounded-r-lg">
-								{site.quote}
-							</blockquote>
-						)}
+						<div class="space-y-3">
+							{site.quote && (
+								<blockquote class="border-l-2 border-amber-600 pl-4 italic text-xs sm:text-sm text-neutral-600 font-serif bg-amber-50/50 p-3 rounded-r-lg">
+									{site.quote}
+								</blockquote>
+							)}
+
+							{site.linkHref && (
+								<a
+									href={site.linkHref}
+									class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 text-white font-bold text-xs sm:text-sm hover:bg-amber-800 transition-colors shadow-xs"
+								>
+									{site.linkText}
+								</a>
+							)}
+						</div>
 					</div>
 				</article>
 			))}

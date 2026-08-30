@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const cheoPhotos = [
+	{ src: '/galeria/_biografía_de_jose_peña_img_0.webp', title: 'Cheo Peña en su taller' },
+	{ src: '/galeria/_biografía_de_jose_peña_img_1.webp', title: 'Escultura campesina en tapara' },
+	{ src: '/galeria/_biografía_de_jose_peña_img_2.webp', title: 'Exposición y piezas artesanales' },
+	{ src: '/galeria/_biografía_de_jose_peña_img_7.webp', title: 'El Pesebre en totuma' },
+];
+
+const exhibitions = [
+	'II Encuentro de Saberes UNERS (Julio 2008)',
+	'III Encuentro de Artesanos de Cinco Estados Llaneros',
+	'IV Encuentro de Artesanos de Cinco Estados Llaneros',
+	'Salón de Artes Visuales Demetrio Silva – Fundaimagen (Noviembre 2006)',
+	'Sala Expositiva Policarpo Silva de Guanare, Estado Portuguesa (2005)',
+	'1ras Ferias Agro-artesanales, Turísticas y Comunitarias de Las Vegas (Marzo 2007)',
+	'Ferias Agro-artesanales de Cojedes (2008)',
+	'Homenaje Especial en la Reapertura de la Casa de la Cultura Octavio Páez (Mayo 2008)',
+];
+---
+
+<Layout
+	title="Biografía de José 'Cheo' Peña | Archivo Digital Rómulo Gallegos"
+	description="Biografía completa de José Cheo Peña, El Rey de las Taparas. Maestro escultor y artesano insigne de Las Vegas, Municipio Rómulo Gallegos."
+>
+	<div class="max-w-4xl mx-auto space-y-12">
+		<!-- Encabezado Editorial -->
+		<header class="space-y-4 border-b border-neutral-200 pb-8">
+			<a
+				href="/cultura"
+				class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-800 hover:text-amber-900 transition-colors"
+			>
+				&larr; Volver a Biografías y Cultores
+			</a>
+
+			<div class="space-y-2">
+				<span class="text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 px-3 py-1 rounded-full inline-block border border-amber-200/70">
+					Patrimonio Cultural Viviente
+				</span>
+				<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950 leading-tight">
+					José "Cheo" Peña: El Rey de las Taparas
+				</h1>
+				<p class="text-base sm:text-lg text-neutral-600 font-serif italic">
+					El maestro que convirtió los frutos del totumo y las maderas del llano en alta escultura popular
+				</p>
+			</div>
+		</header>
+
+		<!-- Foto Principal y Ficha Técnica -->
+		<div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center bg-white p-6 sm:p-8 rounded-3xl border border-neutral-200/90 shadow-xs">
+			<div class="sm:col-span-4 aspect-square rounded-2xl overflow-hidden bg-neutral-100 shadow-sm border border-neutral-200">
+				<img
+					src="/galeria/_biografía_de_jose_peña_img_0.webp"
+					alt="Cheo Peña en su taller de Las Vegas"
+					class="w-full h-full object-cover object-center"
+				/>
+			</div>
+			<div class="sm:col-span-8 space-y-3">
+				<span class="text-xs font-bold uppercase tracking-wider text-neutral-500">
+					Nacido el 17 de Mayo de 1949 en el Estado Portuguesa
+				</span>
+				<h2 class="text-2xl font-bold text-neutral-950">
+					José del Carmen Peña (Cheo)
+				</h2>
+				<p class="text-sm text-neutral-600 leading-relaxed">
+					Hijo de Vicente Anzola y Hermenegilda Peña. Residente en Las Vegas desde 1963. Casado con Ligia Lara, padre de tres hijos veguenses. Reconocido internacionalmente por transformar la rígida y fría tapara en obras de arte vivientes.
+				</p>
+			</div>
+		</div>
+
+		<!-- Texto Documental Completo -->
+		<article class="bg-white p-8 sm:p-12 rounded-3xl border border-neutral-200/90 shadow-xs space-y-6 text-neutral-800 text-base sm:text-lg leading-relaxed select-text font-serif">
+			<p class="first-letter:text-5xl first-letter:font-bold first-letter:text-amber-800 first-letter:mr-3 first-letter:float-left">
+				José "Cheo" Peña, conocido con admiración y cariño en toda la región como <em>"El Hombre de las Taparas"</em>, nació en el Estado Portuguesa el 17 de mayo de 1949, siendo sus progenitores Hermenegilda Peña y Vicente Anzola. Siendo apenas un muchacho de 14 años, en 1963, fue atraído por el auge inmenso de la siembra del tabaco que cobraba fuerza en las vegas cojedeñas.
+			</p>
+
+			<p>
+				Llegó a los célebres hornos de tabaco de los <strong>Rojas Pucchini</strong> ubicados en El Espinal, conocidos como los <em>Hornos de Buen Pan</em>. A ese lugar acudieron numerosas familias de Piritú (Portuguesa) como expertos cultivadores en el manejo, siembra, cosecha, almacenaje, maduración, maceración y secado de la hoja de tabaco, bajo la dirección técnica de dos maestros canarios: <strong>Timoteo y Eusebio</strong>.
+			</p>
+
+			<p>
+				En Las Vegas echó raíces definitivas. Formó un hogar bendecido junto a <strong>Ligia Lara</strong>, de cuya unión nacieron tres hijos (dos hembras y un varón), veguenses de pura cepa.
+			</p>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				El Juguete de Infancia como Semilla de Arte
+			</h3>
+
+			<p>
+				Cuenta Cheo que a temprana edad fabricaba sus propios juguetes: trompos de madera, zarandas, carritos y tractores utilizando tusas de maíz, semillas, ramas secas, taparas y cualquier material que la generosa naturaleza llanera ponía a su alcance. <em>"No hay cosa más útil en el mundo que un juguete"</em>, suele recordar.
+			</p>
+
+			<p>
+				De esa primera etapa lúdica brotaron figuras humanas, escenas cotidianas de arreo de ganado, adornos, muebles rústicos y pesebres criollos. Cheo Peña no estudió en academias de bellas artes: el arte ya venía sembrado en su corazón y en sus manos. Conocer los materiales que entrega la naturaleza, estudiar las piezas por sus formas y asumir la creación es, en sus propias palabras, asumir la vida misma.
+			</p>
+
+			<!-- Galería de Esculturas de Cheo Peña -->
+			<div class="my-8 grid grid-cols-2 sm:grid-cols-4 gap-3 not-prose">
+				{cheoPhotos.map((photo) => (
+					<div class="rounded-xl overflow-hidden border border-neutral-200 shadow-xs bg-neutral-100">
+						<img src={photo.src} alt={photo.title} class="w-full h-32 sm:h-40 object-cover" />
+						<p class="p-2 text-[11px] font-sans font-medium text-neutral-700 bg-white truncate">{photo.title}</p>
+					</div>
+				))}
+			</div>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				Trayectoria, Salones y Reconocimientos
+			</h3>
+
+			<p>
+				Trabajando paralelamente en Fundaimagen, Cheo dedicó cada minuto libre a pulir, tallar y dar vida a la tapara silvestre. Su obra ha representado con orgullo al Municipio Rómulo Gallegos en los más exigentes escenarios culturales de Venezuela:
+			</p>
+
+			<ul class="list-disc pl-6 space-y-2 text-sm sm:text-base font-sans text-neutral-700">
+				{exhibitions.map((ex) => (
+					<li>{ex}</li>
+				))}
+			</ul>
+
+			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">
+				El Taller de El Retoño: Un Faro de Creación
+			</h3>
+
+			<p>
+				Su taller artesanal está ubicado en el <strong>Barrio El Retoño</strong>, justo frente al tanque de agua municipal. Es un punto de referencia ineludible en Las Vegas, reconocible por la presencia de una imagen de la Sagrada Familia. Allí, Cheo Peña continúa abriendo sus puertas a niños, jóvenes y visitantes para enseñarles de forma gratuita cómo transformar los frutos silvestres en patrimonio cultural imperecedero.
+			</p>
+
+			<blockquote class="border-l-4 border-amber-600 pl-6 my-6 italic text-amber-950 bg-amber-50/70 p-4 rounded-r-2xl font-serif text-lg">
+				«Darle vida e imagen a una totuma que estaba botada en el suelo es recordarle a nuestra gente de dónde venimos y lo hermosa que es nuestra tierra llanera.»
+			</blockquote>
+		</article>
+
+		<!-- Ficha Bibliográfica -->
+		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
+			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
+				Fuente Documental:
+			</p>
+			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
+				Archivo Municipal de Rómulo Gallegos. (2026). Biografía de José "Cheo" Peña: El Rey de las Taparas. Casa de la Cultura Prof. Octavio Páez &amp; Testimonios del Cultor, Las Vegas, Cojedes.
+			</p>
+		</section>
+	</div>
+</Layout>

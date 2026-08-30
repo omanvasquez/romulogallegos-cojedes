@@ -11,10 +11,12 @@ const featuredBiographies = [
 		imageSrc: '/galeria/_biografía_de_jose_peña_img_0.webp',
 		imageAlt: 'Retrato de José Cheo Peña en su taller',
 		badge: 'Patrimonio Viviente',
+		linkHref: '/biografia-cheo-pena',
+		linkText: 'Leer Biografía Completa y Obras →',
 		summary: 'Nacido en Portuguesa en 1949, llegó a Las Vegas a los 14 años atraído por el auge del tabaco en los hornos de El Espinal (Hornos de Buen Pan). En estas tierras echó raíces junto a su esposa Ligia Lara y sus tres hijos veguenses.',
 		body: [
 			'Desde muy temprana edad, Cheo transformaba los elementos que el llano ponía a su alcance en juguetes cotidianos: trompos de madera, carritos de tusa y zarandas. Sin haber cursado estudios formales de bellas artes, su talento innato floreció en el tallado y modelado de la <strong>tapara (totuma)</strong>, madera rústica y raíces.',
-			'Su obra abarca desde recreaciones costumbristas de faenas llaneras y pesebres criollos hasta sofisticadas esculturas que han sido expuestas en galerías regionales y nacionales. Cheo Peña no solo es artesano: es un guardián de la memoria material veguense, demostrando que con los frutos de la tierra se puede forjar la más alta expresión del arte popular.',
+			'Su obra abarca desde recreaciones costumbristas de faenas llaneras y pesebres criollos hasta sofisticadas esculturas que han sido expuestas en salones de arte de todo el país. Su taller en el Barrio El Retoño permanece abierto como una escuela viva para las nuevas generaciones.',
 		],
 		quote: '«El arte no se estudia cuando ya viene sembrado en las manos y en el corazón del llanero.»',
 	},
@@ -26,10 +28,12 @@ const featuredBiographies = [
 		imageSrc: '/galeria/_biografía_de_isora_molina_img_0.webp',
 		imageAlt: 'Isora Molina en su juventud',
 		badge: 'Memoria Inolvidable',
-		summary: 'Nacida el 3 de septiembre de 1964 en una humilde casa de bahareque en Las Vegas. Hija de Juan Montenegro y Esther Rodríguez, creció en una familia de 11 hermanos superando las precariedades sanitarias de la época.',
+		linkHref: '/biografia-isora-molina',
+		linkText: 'Leer Autobiografía Íntegra ("¡He aquí lo que he luchado!") →',
+		summary: 'Nacida el 3 de septiembre de 1964 en una humilde casa de bahareque en Las Vegas. Hija de Juan Custodio Montenegro y Esther Rodríguez, creció en una familia de 11 hermanos superando las precariedades sanitarias de la época.',
 		body: [
-			'Durante su juventud se convirtió en una formidable <strong>atleta de voleibol</strong>, representando con orgullo al estado Cojedes en certámenes interregionales. Su disciplina deportiva se transformó con los años en una incansable vocación de servicio social y cultural.',
-			'Isora fue columna vertebral en la fundación y consolidación de la <strong>Casa de la Cultura "Prof. Octavio Páez"</strong>, donde consagró su vida al rescate de las danzas tradicionales, la formación de niños en situación vulnerable y la defensa de la identidad veguense. En su conmovedor testamento biográfico titulado <em>"¡He aquí lo que he luchado!"</em>, dejó plasmado su amor indestructible por Las Vegas.',
+			'Durante su juventud se convirtió en una formidable <strong>atleta de voleibol</strong>, representando con orgullo al estado Cojedes bajo la tutela del entrenador Nelson "Cotejo" Fajardo. Su disciplina deportiva se transformó en una incansable vocación de servicio social y cultural.',
+			'Isora fue columna vertebral en la fundación y consolidación de la <strong>Casa de la Cultura "Prof. Octavio Páez"</strong>, donde consagró su vida al rescate de las danzas tradicionales, la formación de niños en situación vulnerable y la defensa de la identidad veguense.',
 		],
 		quote: '«Mi lucha nunca fue por aplausos, sino para que cada niño veguense tuviera un espacio digno donde cantar, bailar y sentirse orgulloso de sus raíces.»',
 	},
@@ -74,8 +78,8 @@ const otherCultores = [
 ---
 
 <Layout
-	title="Biografías, Cultores y Tradiciones | Archivo Digital Rómulo Gallegos"
-	description="Semblanzas biográficas completas, cultores ilustres, mitos y tradiciones del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+	title="Biografías y Cultores | Archivo Digital Rómulo Gallegos"
+	description="Autobiografías completas, semblanzas de cultores, tradiciones orales y folclore del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
 >
 	<div class="space-y-12 sm:space-y-16">
 		<!-- Encabezado Editorial -->
@@ -90,7 +94,7 @@ const otherCultores = [
 				Biografías, Cultores y Tradiciones Veguenses
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Homenaje a los hombres y mujeres que con su arte, letras, trabajo comunitario y manifestaciones folclóricas han inmortalizado el gentilicio de Las Vegas y el Municipio Rómulo Gallegos.
+				Documentación íntegra de las vidas, testimonios y creaciones de los cultores populares que han enaltecido el gentilicio de Las Vegas y el Municipio Rómulo Gallegos.
 			</p>
 		</header>
 
@@ -101,7 +105,7 @@ const otherCultores = [
 					Grandes Figuras del Gentilicio
 				</h2>
 				<p class="text-sm text-neutral-500">
-					Semblanzas documentales en profundidad con registros fotográficos originales.
+					Haz clic en los enlaces para acceder a los documentos autobiográficos completos.
 				</p>
 			</div>
 
@@ -152,11 +156,22 @@ const otherCultores = [
 								</div>
 							</div>
 
-							{bio.quote && (
-								<blockquote class="border-l-2 border-amber-600 pl-4 italic text-xs sm:text-sm text-neutral-600 font-serif bg-amber-50/40 p-3 rounded-r-lg">
-									{bio.quote}
-								</blockquote>
-							)}
+							<div class="space-y-3 pt-2">
+								{bio.quote && (
+									<blockquote class="border-l-2 border-amber-600 pl-4 italic text-xs sm:text-sm text-neutral-600 font-serif bg-amber-50/40 p-3 rounded-r-lg">
+										{bio.quote}
+									</blockquote>
+								)}
+
+								{bio.linkHref && (
+									<a
+										href={bio.linkHref}
+										class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neutral-900 text-white font-bold text-xs sm:text-sm hover:bg-amber-800 transition-colors shadow-xs"
+									>
+										{bio.linkText}
+									</a>
+								)}
+							</div>
 						</div>
 					</article>
 				))}
@@ -269,7 +284,7 @@ const otherCultores = [
 					<p class="mb-4">
 						Al pasar bajo sus ramas, una ráfaga helada sopló con furia, seguida de un lamento infantil. Al alumbrar con su linterna, un bulto blanco suspendido flotó hacia la tierra, provocando el desmayo de la mujer y la huida despavorida de los niños.
 					</p>
-					<p>
+					<p class="mb-4">
 						Desde aquel suceso, la tradición advierte que a los ciclistas nocturnos ("los enbicicletaos") se les aparece el espanto del mango para tumbarlos con una brisa helada o atravesarles un cachicamo espectral.
 					</p>
 				</ChronicleAccordion>

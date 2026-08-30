@@ -6,35 +6,38 @@ import AnthemBlock from '../components/AnthemBlock.astro';
 
 <Layout
 	title="Símbolos Patrios | Archivo Digital Rómulo Gallegos"
-	description="Símbolos oficiales, bandera, escudo e himno del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
+	description="Símbolos oficiales, bandera, escudo e himno del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes). Actas de oficialización y fundamentación vexilológica."
 >
-	<div class="space-y-10 sm:space-y-12">
-		<!-- Encabezado de Sección -->
-		<header class="space-y-3 border-b border-neutral-200 pb-6">
-			<span class="text-xs uppercase font-semibold tracking-wider text-neutral-500">
-				Identidad Municipal
-			</span>
-			<h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-neutral-950">
-				Símbolos Patrios del Municipio
+	<div class="space-y-12 sm:space-y-16">
+		<!-- Encabezado Editorial -->
+		<header class="space-y-4 border-b border-neutral-200 pb-8">
+			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
+				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
+				</svg>
+				Identidad Cívica y Heráldica
+			</div>
+			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
+				Símbolos Patrios del Municipio Rómulo Gallegos
 			</h1>
 			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Compendio oficial de los emblemas cics que representan la historia, geografía y valores del Municipio Rómulo Gallegos (Las Vegas, Cojedes).
+				Compendio oficial de los emblemas cívicos que representan la historia, geografía, valentía y valores comunitarios de Las Vegas y sus pobladores.
 			</p>
 		</header>
 
-		<!-- Sección de Emblemas (Bandera y Escudo) -->
-		<section class="space-y-6">
+		<!-- Sección 1: Emblemas Visuales (Bandera y Escudo) -->
+		<section class="space-y-8">
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
 				<!-- Tarjeta de la Bandera -->
 				<SymbolCard
 					title="Bandera del Municipio Rómulo Gallegos"
 					imageSrc="/bandera.webp"
 					imageAlt="Bandera oficial del Municipio Rómulo Gallegos"
-					description={`Diseñada por la U.E. Alejandro Febres y oficializada el 11 de mayo de 2005. Se compone de tres franjas horizontales:
+					description={`Diseñada por la <strong>U.E. Alejandro Febres</strong> y oficializada el <strong>11 de mayo de 2005</strong> en la Plaza Bolívar. Se compone de tres franjas horizontales:
 <strong>Rojo Bermejo (37%):</strong> Simboliza el coraje de nuestros libertadores y el 'sol de los venados' de los atardeceres llaneros.
 <strong>Verde Grama (37%):</strong> Representa la juventud, la esperanza y la inmensa riqueza vegetal y agrícola del municipio.
 <strong>Marrón Pardo (26%):</strong> Simboliza la tierra fértil y el tesón de los fundadores del pueblo.
-<strong>Estrella de los cuatro vientos:</strong> Ubicada en el centro, representa la diversa procedencia de los pobladores originarios que migraron para forjar nuestro gentilicio.`}
+<strong>Estrella de los cuatro vientos:</strong> Ubicada en el centro, representa la diversa procedencia de los pobladores originarios que migraron de los cuatro puntos cardinales para forjar nuestro gentilicio.`}
 				/>
 
 				<!-- Tarjeta del Escudo de Armas -->
@@ -42,33 +45,63 @@ import AnthemBlock from '../components/AnthemBlock.astro';
 					title="Escudo de Armas del Municipio"
 					imageSrc="/escudo.png"
 					imageAlt="Escudo de armas oficial del Municipio Rómulo Gallegos"
-					description={`Diseñado por Rafael E. Carbonell Arreaza. Se divide en tres cuarteles centrales:
-<strong>Superior Diestro (Verde):</strong> Con ramificaciones acuíferas, representa el desarrollo agrícola y la juventud.
-<strong>Superior Siniestro (Verde):</strong> Con un toro, simboliza el enorme potencial pecuario de la región.
-<strong>Inferior (Rojo):</strong> Refleja la valentía de los pobladores, con la estrella de los cuatro vientos en el centro.
-Lo acompañan un <strong>Sol Lúcido</strong> (símbolo de progreso), una franja azul (espiritualidad y justicia) y ramas de olivo (victorias). Los gallardetes rojos marcan dos fechas clave: <strong>12 de marzo de 1916</strong> (llegada de los primeros pobladores) y <strong>30 de diciembre de 1994</strong> (autonomía como Municipio).`}
+					description={`Diseñado por <strong>Rafael E. Carbonell Arreaza</strong>, con la asesoría de Armando González Segovia (Archivo Histórico de Cojedes) e Isaac Mujica (Cronista). Se divide en tres cuarteles centrales:
+<strong>Superior Diestro (Verde):</strong> Ramificaciones acuíferas representativas del desarrollo agrícola y la pujanza de la juventud.
+<strong>Superior Siniestro (Verde):</strong> Un toro a medio cuerpo que simboliza el gran potencial pecuario.
+<strong>Inferior (Rojo):</strong> Valentía y arrojo de los pobladores con la estrella de los cuatro vientos.
+Lo coronan una <strong>franja azul</strong> (espiritualidad y lealtad), un <strong>Sol Lúcido</strong> (templanza y justicia) y ramas de olivo. Los gallardetes marcan: <strong>12 de marzo de 1916</strong> (primer asentamiento) y <strong>30 de diciembre de 1994</strong> (autonomía municipal).`}
 				/>
 			</div>
 		</section>
 
-		<!-- Sección del Himno Municipal -->
+		<!-- Sección 2: Crónica del 11 de Mayo de 2005 (Defensa de la Bandera) -->
+		<section class="bg-white p-8 sm:p-10 rounded-3xl border border-neutral-200 shadow-xs space-y-6">
+			<div class="space-y-1 border-b border-neutral-100 pb-3">
+				<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
+					Crónica Cívica
+				</span>
+				<h2 class="text-2xl font-bold text-neutral-950">
+					El Memorable 11 de Mayo de 2005: El Bautizo de la Bandera
+				</h2>
+			</div>
+
+			<div class="space-y-4 text-neutral-700 text-sm sm:text-base leading-relaxed font-serif select-text">
+				<p>
+					En diciembre de 2004, la Alcaldía convocó a todas las instituciones educativas del municipio para diseñar la enseña patria veguense. Tras una ronda clasificatoria de 18 propuestas, 6 escuelas pasaron a la gran final: E.B. Juan Ángel Bravo, E.B. La Blanca, E.B. La Vigía, E.B. Estefana González y la U.E. Alejandro Febres.
+				</p>
+				<p>
+					El acto final se celebró el <strong>11 de mayo de 2005</strong> en la Plaza Bolívar ante el Alcalde Jesús Oviedo, la jefa escolar Cándida de Salazar, el cronista Isaac Mujica, el historiador Armando González y la directora de cultura Clara de Sandoval.
+				</p>
+				<p>
+					A eso de las once de la mañana, en plena exposición, se desató un torrencial aguacero llanero. Ninguno de los presentes se movió de la plaza. En medio de la lluvia, el profesor <strong>Lic. Juan Noguera</strong>, subdirector de la U.E. Alejandro Febres, defendió con elocuencia la muestra tricolor con estas palabras históricas:
+				</p>
+				<blockquote class="border-l-4 border-amber-600 pl-4 italic text-neutral-800 bg-amber-50/60 p-4 rounded-r-xl">
+					«Buenos días en este mojado 11 de mayo de 2005... acompañados por tan ilustres ciudadanos que con estoicismo nos negamos a retirarnos hasta no terminar el evento, aún con este frondoso aguacero. La bandera hoy ganadora será de ahora y por siempre la bandera del gentilicio veguense. Pero esa creación no debe quedarse en lo simbólico: un crecimiento sostenido no puede lograrse si no conocemos quiénes somos y de dónde venimos...»
+				</blockquote>
+				<p>
+					Por decisión unánime del jurado calificador, la propuesta de la <strong>U.E. Alejandro Febres</strong> resultó la victoriosa enseña oficial del Municipio Rómulo Gallegos.
+				</p>
+			</div>
+		</section>
+
+		<!-- Sección 3: El Himno Municipal -->
 		<section class="space-y-4 pt-2">
 			<AnthemBlock
 				title='Himno del Municipio: "Estampas Veguenses"'
-				lyricsBy="Isaac Mujica Álvarez"
+				lyricsBy="José Ysaac Mujica Álvarez"
 				musicBy="Héctor González (padre)"
-				promulgation="Promulgado oficialmente el 2 de agosto de 2023 mediante un concurso organizado por el Concejo Municipal. Fue entonado por primera vez por las voces de la Orquesta Sinfónica Alma Llanera de Rómulo Gallegos y la Orquesta Sinfónica del municipio Tinaco."
-				note="Actualmente nos encontramos en la búsqueda de la transcripción oficial de las cuatro estrofas y el coro de nuestro himno. Si posees el texto oficial, contáctanos para integrarlo a este archivo histórico comunitario."
+				promulgation="Promulgado oficialmente el 2 de agosto de 2023 mediante concurso público organizado por el Concejo Municipal de Rómulo Gallegos. Fue entonado por primera vez por las voces conjuntas de la Orquesta Sinfónica Alma Llanera de Rómulo Gallegos y la Orquesta Sinfónica del Municipio Tinaco."
+				note="Actualmente nos encontramos en la recopilación de la partitura original y la transcripción oficial certificada de sus estrofas para integrarlas a este archivo histórico comunitario."
 			/>
 		</section>
 
-		<!-- Ficha de Cita para Estudiantes e Investigadores -->
+		<!-- Ficha Bibliográfica -->
 		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
 			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
 				Referencia Bibliográfica del Archivo:
 			</p>
 			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Símbolos Patrios, Bandera, Escudo e Himno de Las Vegas, Cojedes. Documentación: Concejo Municipal &amp; Archivo Histórico del Estado Cojedes.
+				Archivo Digital Rómulo Gallegos. (2026). Símbolos Patrios, Bandera, Escudo e Himno de Las Vegas, Cojedes. Fuentes: Discurso Vexilológico del Lic. Juan Noguera (2005), Decreto Heráldico de Rafael Carbonell Arreaza y Concejo Municipal.
 			</p>
 		</section>
 	</div>
