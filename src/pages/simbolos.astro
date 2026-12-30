@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import SymbolCard from '../components/SymbolCard.astro';
 import AnthemBlock from '../components/AnthemBlock.astro';
 import CitationBox from '../components/CitationBox.astro';
@@ -10,21 +11,14 @@ import CitationBox from '../components/CitationBox.astro';
 	description="Símbolos oficiales, bandera, escudo e himno del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes). Actas de oficialización y fundamentación vexilológica."
 >
 	<div class="space-y-12 sm:space-y-16">
-		<!-- Encabezado Editorial -->
-		<header class="space-y-4 border-b border-neutral-200 pb-8">
-			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
-				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0l2.77-.693a9 9 0 016.208.682l.108.054a9 9 0 006.086.71l3.114-.732a48.524 48.524 0 01-.005-10.499l-3.11.732a9 9 0 01-6.085-.711l-.108-.054a9 9 0 00-6.208-.682L3 4.5M3 15V4.5" />
-				</svg>
-				Identidad Cívica y Heráldica
-			</div>
-			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
-				Símbolos Patrios del Municipio Rómulo Gallegos
-			</h1>
-			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Compendio oficial de los emblemas cívicos que representan la historia, geografía, valentía y valores comunitarios de Las Vegas y sus pobladores.
-			</p>
-		</header>
+		<!-- Encabezado Editorial Unificado -->
+		<PageHero
+			badge="Identidad Cívica y Heráldica"
+			title="Símbolos Patrios del Municipio Rómulo Gallegos"
+			description="Compendio oficial de los emblemas cívicos que representan la historia, geografía, valentía y valores comunitarios de Las Vegas y sus pobladores."
+			watermark="2005"
+			theme="tierra"
+		/>
 
 		<!-- Sección 1: Emblemas Visuales (Bandera y Escudo) -->
 		<section id="emblemas" class="space-y-8 scroll-mt-24">

@@ -32,12 +32,15 @@ import CitationBox from '../components/CitationBox.astro';
 
 		<!-- Foto Principal y Ficha -->
 		<div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center bg-white p-6 sm:p-8 rounded-3xl border border-neutral-200/90 shadow-sm">
-			<div class="sm:col-span-4 aspect-square rounded-2xl overflow-hidden bg-neutral-100 shadow-sm border border-neutral-200">
-				<img
-					src="/galeria/_biografía_de_isora_molina_img_0.webp"
-					alt="Isora Molina"
-					class="w-full h-full object-cover object-center"
-				/>
+			<div class="sm:col-span-4 museum-frame">
+				<div class="aspect-square rounded-xl overflow-hidden bg-stone-100">
+					<img
+						src="/galeria/_biografía_de_isora_molina_img_0.webp"
+						alt="Isora Molina"
+						class="w-full h-full object-cover object-center"
+					/>
+				</div>
+				<p class="pt-2 px-1 text-[11px] font-serif italic text-stone-600 text-center">Isora del Carmen Molina · Archivo Municipal</p>
 			</div>
 			<div class="sm:col-span-8 space-y-3">
 				<span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-1 rounded-md">
@@ -66,15 +69,19 @@ import CitationBox from '../components/CitationBox.astro';
 				Por otro lado, existían en el hogar otros niños a los cuales había que proteger de aquel mal. Pues bien, a pesar del cuadro clínico de gravedad y los incipientes medicamentos, el "agua de arroz que es muy fresca" y el "Quimbombó" hicieron el milagro. Mis hermanos, a pesar de su edad y de que a cada momento estaban "metidos en el cuarto", no fueron contagiados.
 			</p>
 
-			<div class="my-8 grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
-				<div class="rounded-2xl overflow-hidden border border-neutral-200">
-					<img src="/galeria/_biografía_de_isora_molina_img_1.webp" alt="Isora Molina en la Casa de la Cultura" class="w-full h-48 object-cover" />
-					<p class="p-2.5 text-xs text-neutral-600 bg-neutral-50 font-sans">Isora Molina en la Casa de la Cultura Octavio Páez.</p>
-				</div>
-				<div class="rounded-2xl overflow-hidden border border-neutral-200">
-					<img src="/galeria/_biografía_de_isora_molina_img_2.webp" alt="Isora Molina en faenas comunitarias" class="w-full h-48 object-cover" />
-					<p class="p-2.5 text-xs text-neutral-600 bg-neutral-50 font-sans">Compromiso comunitario y social en Las Vegas.</p>
-				</div>
+			<div class="my-8 grid grid-cols-1 sm:grid-cols-2 gap-5 not-prose">
+				<figure class="museum-frame">
+					<div class="rounded-xl overflow-hidden bg-stone-200">
+						<img src="/galeria/_biografía_de_isora_molina_img_1.webp" alt="Isora Molina en la Casa de la Cultura" loading="lazy" class="w-full h-52 object-cover" />
+					</div>
+					<figcaption class="pt-2.5 px-1 text-xs text-stone-600 font-serif italic">Isora Molina en la Casa de la Cultura Octavio Páez.</figcaption>
+				</figure>
+				<figure class="museum-frame">
+					<div class="rounded-xl overflow-hidden bg-stone-200">
+						<img src="/galeria/_biografía_de_isora_molina_img_2.webp" alt="Isora Molina en faenas comunitarias" loading="lazy" class="w-full h-52 object-cover" />
+					</div>
+					<figcaption class="pt-2.5 px-1 text-xs text-stone-600 font-serif italic">Compromiso comunitario y social en Las Vegas.</figcaption>
+				</figure>
 			</div>
 
 			<h3 class="text-xl sm:text-2xl font-bold font-sans text-neutral-950 pt-4 border-t border-neutral-100">

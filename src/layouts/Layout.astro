@@ -14,7 +14,6 @@ const {
 } = Astro.props;
 
 const ogImageUrl = new URL(image, Astro.site || Astro.url).href;
-
 const currentPath = Astro.url.pathname;
 
 const navLinks = [
@@ -49,15 +48,27 @@ const schemaOrgData = {
 ---
 
 <!doctype html>
-<html lang="es" class="h-full bg-[#fcfbf9] text-neutral-900 scroll-smooth">
+<html lang="es" data-theme="light" class="h-full scroll-smooth">
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="apple-touch-icon" href="/icon-192.png" />
 		<link rel="manifest" href="/manifest.webmanifest" />
-		<meta name="theme-color" content="#171717" />
+		<meta name="theme-color" content="#1c1917" />
 		<meta name="generator" content={Astro.generator} />
+
+		<!-- Aplicar tema guardado antes del primer pintado (sin parpadeo) -->
+		<script is:inline>
+			(function () {
+				try {
+					var saved = localStorage.getItem('arg-theme');
+					if (saved === 'light' || saved === 'sepia' || saved === 'dark') {
+						document.documentElement.setAttribute('data-theme', saved);
+					}
+				} catch (e) {}
+			})();
+		</script>
 
 		<!-- Google Fonts: Newsreader (Serif Editorial) + Plus Jakarta Sans (Sans Moderna) -->
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -93,32 +104,39 @@ const schemaOrgData = {
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
 	</head>
-	<body class="min-h-full flex flex-col antialiased bg-[#fcfbf9] text-neutral-900 selection:bg-amber-100 selection:text-amber-950">
+	<body class="min-h-full flex flex-col antialiased selection:bg-amber-200/70 selection:text-stone-950">
+		<!-- Barra Tricolor Municipal Sutil (Rojo Bermejo · Verde Sabana · Marrón Pardo) -->
+		<div class="h-[3px] w-full flex print:hidden" aria-hidden="true">
+			<span class="w-[37%] bg-[#9f2b2b]"></span>
+			<span class="w-[37%] bg-[#166534]"></span>
+			<span class="w-[26%] bg-[#78350f]"></span>
+		</div>
+
 		<!-- Barra Dorada de Progreso de Lectura -->
-		<div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 w-0 z-50 transition-all duration-75 print:hidden"></div>
+		<div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#9f2b2b] via-amber-500 to-[#166534] w-0 z-50 transition-all duration-75 print:hidden"></div>
 
 		<!-- Header / Navbar Principal -->
-		<header class="sticky top-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-md border-b border-neutral-200/80 print:hidden transition-all duration-200">
+		<header class="site-header sticky top-0 z-40 backdrop-blur-md border-b print:hidden transition-colors duration-200">
 			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-				<div class="flex items-center justify-between h-16 sm:h-20">
+				<div class="flex items-center justify-between h-16 sm:h-20 gap-3">
 					<!-- Logo / Título del Archivo con Silueta Territorial -->
-					<a href="/" class="flex items-center gap-3 group">
-						<div class="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 group-hover:bg-neutral-900 transition-all duration-300">
+					<a href="/" class="flex items-center gap-3 group shrink-0">
+						<div class="w-10 h-10 rounded-xl bg-stone-950 border border-amber-500/30 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 transition-transform duration-300">
 							<img src="/favicon.svg" alt="Silueta Territorial de Las Vegas y Municipio Rómulo Gallegos" class="w-full h-full object-contain" />
 						</div>
 						<div class="flex flex-col">
-							<span class="text-base sm:text-lg font-extrabold tracking-tight text-neutral-950 group-hover:text-amber-800 transition-colors leading-tight font-display">
+							<span class="text-base sm:text-lg font-extrabold tracking-tight text-stone-950 group-hover:text-amber-800 transition-colors leading-tight font-display">
 								Rómulo Gallegos
 							</span>
-							<span class="text-xs text-neutral-500 font-medium tracking-wide">
+							<span class="text-[11px] sm:text-xs text-stone-500 font-medium tracking-wide">
 								Archivo Digital · Las Vegas, Cojedes
 							</span>
 						</div>
 					</a>
 
-					<!-- Enlaces Desktop + Buscador -->
-					<div class="hidden lg:flex items-center space-x-2">
-						<nav class="flex items-center space-x-1" aria-label="Navegación principal">
+					<!-- Enlaces Desktop + Buscador + Tema -->
+					<div class="hidden lg:flex items-center gap-2">
+						<nav class="flex items-center space-x-0.5" aria-label="Navegación principal">
 							{navLinks.map((link) => {
 								const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
 								return (
@@ -126,8 +144,8 @@ const schemaOrgData = {
 										href={link.href}
 										class={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
 											isActive
-												? 'bg-neutral-900 text-white shadow-sm'
-												: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
+												? 'nav-link-active bg-stone-900 text-amber-50 shadow-sm'
+												: 'text-stone-600 hover:text-stone-950 hover:bg-stone-200/60'
 										}`}
 									>
 										{link.name}
@@ -136,25 +154,47 @@ const schemaOrgData = {
 							})}
 						</nav>
 
+						<div class="h-5 w-px bg-stone-300/80 mx-1"></div>
+
+						<!-- Selector de Modo de Lectura (Claro / Sepia / Noche) -->
+						<button
+							type="button"
+							class="theme-toggle-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 border border-stone-200/90 text-xs font-semibold transition-all cursor-pointer"
+							aria-label="Cambiar modo de lectura (Papel, Sepia o Noche)"
+							title="Cambiar modo de lectura: Papel / Sepia / Noche"
+						>
+							<span class="theme-toggle-icon" aria-hidden="true">☀</span>
+							<span class="theme-toggle-label">Papel</span>
+						</button>
+
 						<!-- Botón de Búsqueda Global Trigger -->
 						<button
 							type="button"
-							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-sm hover:border-neutral-300"
+							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200/80 text-stone-700 hover:text-stone-950 border border-stone-200/90 text-xs font-semibold transition-all cursor-pointer shadow-sm"
 							aria-label="Abrir buscador rápido"
 						>
 							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
 							</svg>
 							<span>Buscar</span>
-							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500 shadow-sm">Ctrl K</kbd>
+							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-stone-300 font-mono text-stone-500">Ctrl K</kbd>
 						</button>
 					</div>
 
-					<!-- Acciones Móviles: Buscador + Menú -->
-					<div class="flex lg:hidden items-center gap-2">
+					<!-- Acciones Móviles: Tema + Buscador + Menú -->
+					<div class="flex lg:hidden items-center gap-1.5">
 						<button
 							type="button"
-							class="open-search-trigger p-2.5 rounded-xl text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 border border-neutral-200/80 focus:outline-none"
+							class="theme-toggle-btn p-2.5 rounded-xl text-stone-700 hover:bg-stone-200/60 border border-stone-200/80 text-xs font-bold focus:outline-none cursor-pointer"
+							aria-label="Cambiar modo de lectura"
+							title="Modo Papel / Sepia / Noche"
+						>
+							<span class="theme-toggle-icon" aria-hidden="true">☀</span>
+						</button>
+
+						<button
+							type="button"
+							class="open-search-trigger p-2.5 rounded-xl text-stone-700 hover:text-stone-950 hover:bg-stone-200/60 border border-stone-200/80 focus:outline-none cursor-pointer"
 							aria-label="Buscar en el archivo"
 						>
 							<svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -168,7 +208,7 @@ const schemaOrgData = {
 							aria-controls="mobile-menu"
 							aria-expanded="false"
 							aria-label="Abrir menú de navegación"
-							class="p-2.5 rounded-xl text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100 border border-neutral-200/80 focus:outline-none focus:ring-2 focus:ring-amber-500"
+							class="p-2.5 rounded-xl text-stone-700 hover:text-stone-950 hover:bg-stone-200/60 border border-stone-200/80 focus:outline-none focus:ring-2 focus:ring-amber-600 cursor-pointer"
 						>
 							<svg id="menu-icon-open" class="h-6 w-6 block" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -182,7 +222,7 @@ const schemaOrgData = {
 			</div>
 
 			<!-- Panel Desplegable Móvil -->
-			<div id="mobile-menu" class="hidden lg:hidden border-t border-neutral-200 bg-[#fcfbf9] px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
+			<div id="mobile-menu" class="site-mobile-menu hidden lg:hidden border-t px-4 pt-3 pb-6 space-y-1.5 shadow-lg">
 				{navLinks.map((link) => {
 					const isActive = currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href));
 					return (
@@ -190,8 +230,8 @@ const schemaOrgData = {
 							href={link.href}
 							class={`block px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
 								isActive
-									? 'bg-neutral-900 text-white shadow-sm'
-									: 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100'
+									? 'nav-link-active bg-stone-900 text-amber-50 shadow-sm'
+									: 'text-stone-700 hover:text-stone-950 hover:bg-stone-200/60'
 							}`}
 						>
 							{link.name}
@@ -202,7 +242,7 @@ const schemaOrgData = {
 		</header>
 
 		<!-- Contenido Central -->
-		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-16">
+		<main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 md:py-14">
 			<slot />
 		</main>
 
@@ -211,54 +251,61 @@ const schemaOrgData = {
 			id="scroll-to-top-btn"
 			type="button"
 			aria-label="Volver arriba"
-			class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-neutral-900/90 text-amber-400 border border-neutral-700 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:bg-neutral-950 transition-all duration-300 focus:outline-none print:hidden"
+			class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-stone-900/95 text-amber-400 border border-amber-500/30 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:bg-stone-950 transition-all duration-300 focus:outline-none print:hidden cursor-pointer"
 		>
 			<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
 			</svg>
 		</button>
 
-		<!-- Footer Maestro con Enlaces de Contacto y Aportes -->
-		<footer class="bg-neutral-100 py-10 mt-16 border-t border-neutral-200 print:hidden">
-			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 text-center">
-				<div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-neutral-700">
-					<a href="/historia" class="hover:text-amber-900">Historia</a>
-					<a href="/galeria" class="hover:text-amber-900">Galería Fotográfica</a>
-					<a href="/cultura" class="hover:text-amber-900">Biografías</a>
-					<a href="/lugares" class="hover:text-amber-900">Patrimonio</a>
-					<a href="/geografia" class="hover:text-amber-900">Geografía & Comunidades</a>
-					<a href="/simbolos" class="hover:text-amber-900">Símbolos Patrios</a>
+		<!-- Footer Maestro Editorial -->
+		<footer class="site-footer mt-16 border-t print:hidden">
+			<!-- Línea Tricolor Municipal -->
+			<div class="h-[2px] w-full flex opacity-70" aria-hidden="true">
+				<span class="w-[37%] bg-[#9f2b2b]"></span>
+				<span class="w-[37%] bg-[#166534]"></span>
+				<span class="w-[26%] bg-[#78350f]"></span>
+			</div>
+
+			<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6 text-center">
+				<div class="flex flex-wrap items-center justify-center gap-6 text-xs sm:text-sm font-semibold text-stone-700">
+					<a href="/historia" class="hover:text-amber-800 transition-colors">Historia</a>
+					<a href="/galeria" class="hover:text-amber-800 transition-colors">Galería Fotográfica</a>
+					<a href="/cultura" class="hover:text-amber-800 transition-colors">Biografías</a>
+					<a href="/lugares" class="hover:text-amber-800 transition-colors">Patrimonio</a>
+					<a href="/geografia" class="hover:text-amber-800 transition-colors">Geografía &amp; Comunidades</a>
+					<a href="/simbolos" class="hover:text-amber-800 transition-colors">Símbolos Patrios</a>
 				</div>
 
-				<div class="space-y-2 border-t border-neutral-200/80 pt-6">
-					<p class="font-bold text-neutral-900 text-sm sm:text-base font-display">
-						Archivo Digital de Las Vegas, Municipio Rómulo Gallegos.
+				<div class="space-y-2 border-t border-stone-200/80 pt-6">
+					<p class="font-bold text-stone-900 text-base sm:text-lg font-display">
+						Archivo Digital de Las Vegas · Municipio Rómulo Gallegos
 					</p>
-					<p class="text-xs text-neutral-500 max-w-2xl mx-auto leading-relaxed">
-						Monumento digital y centro de información documental para la preservación de la memoria histórica, geográfica y cultural de Las Vegas, Estado Cojedes, Venezuela.
+					<p class="text-xs text-stone-500 max-w-2xl mx-auto leading-relaxed">
+						Monumento digital y centro de documentación para la preservación de la memoria histórica, geográfica y cultural de Las Vegas, Estado Cojedes, Venezuela.
 					</p>
 				</div>
 
 				<!-- Enlaces de Aporte y Contacto Comunitario -->
-				<div class="flex flex-wrap items-center justify-center gap-4 text-xs font-semibold text-neutral-600">
+				<div class="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
 					<a
 						href={whatsappUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/60 shadow-sm hover:scale-105 transition-all"
+						class="inline-flex items-center gap-1.5 text-emerald-800 hover:text-emerald-900 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/80 shadow-sm hover:scale-105 transition-all"
 					>
-						<span>💬 WhatsApp:</span> <strong>{phone}</strong>
+						<span>WhatsApp:</span> <strong>{phone}</strong>
 					</a>
 					<a
 						href={emailUrl}
-						class="inline-flex items-center gap-1.5 text-neutral-800 hover:text-blue-700 bg-white px-3.5 py-1.5 rounded-full border border-neutral-200/80 shadow-sm hover:scale-105 transition-all"
+						class="inline-flex items-center gap-1.5 text-stone-800 hover:text-amber-900 bg-white px-3.5 py-1.5 rounded-full border border-stone-200/90 shadow-sm hover:scale-105 transition-all"
 					>
-						<span>✉️ Correo:</span> <strong>{email}</strong>
+						<span>Correo:</span> <strong>{email}</strong>
 					</a>
 				</div>
 
-				<p class="text-xs text-neutral-500 pt-2">
-					Un proyecto creado y coordinado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-neutral-900 hover:text-blue-600 underline">Oman Vasquez</a>
+				<p class="text-xs text-stone-500 pt-2">
+					Un proyecto creado y coordinado por <a href="https://oman-vasquez.web.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-stone-900 hover:text-amber-800 underline decoration-amber-600/60 underline-offset-2 transition-colors">Oman Vásquez</a> · 1916 – 2026
 				</p>
 			</div>
 		</footer>
@@ -266,7 +313,7 @@ const schemaOrgData = {
 		<!-- Modal del Buscador Global -->
 		<SearchModal />
 
-		<!-- Script Menú Móvil, Barra de Progreso y Scroll to Top -->
+		<!-- Script Menú Móvil, Tema de Lectura, Barra de Progreso y Scroll to Top -->
 		<script>
 			function setupInteractivity() {
 				// 1. Menú Móvil
@@ -289,7 +336,41 @@ const schemaOrgData = {
 					});
 				}
 
-				// 2. Barra de Progreso de Lectura & Botón Volver Arriba
+				// 2. Selector de Modo de Lectura (Papel -> Sepia -> Noche)
+				const themes = [
+					{ id: 'light', icon: '☀', label: 'Papel' },
+					{ id: 'sepia', icon: '📜', label: 'Sepia' },
+					{ id: 'dark', icon: '☾', label: 'Noche' },
+				];
+				const themeBtns = document.querySelectorAll<HTMLButtonElement>('.theme-toggle-btn');
+
+				function syncThemeUI(themeId: string) {
+					const meta = themes.find((t) => t.id === themeId) || themes[0];
+					document.documentElement.setAttribute('data-theme', meta.id);
+					themeBtns.forEach((b) => {
+						const iconEl = b.querySelector('.theme-toggle-icon');
+						const labelEl = b.querySelector('.theme-toggle-label');
+						if (iconEl) iconEl.textContent = meta.icon;
+						if (labelEl) labelEl.textContent = meta.label;
+					});
+				}
+
+				const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
+				syncThemeUI(currentTheme);
+
+				themeBtns.forEach((b) => {
+					b.addEventListener('click', () => {
+						const cur = document.documentElement.getAttribute('data-theme') || 'light';
+						const idx = themes.findIndex((t) => t.id === cur);
+						const next = themes[(idx + 1) % themes.length];
+						try {
+							localStorage.setItem('arg-theme', next.id);
+						} catch {}
+						syncThemeUI(next.id);
+					});
+				});
+
+				// 3. Barra de Progreso de Lectura & Botón Volver Arriba
 				const progressBar = document.getElementById('reading-progress-bar');
 				const scrollTopBtn = document.getElementById('scroll-to-top-btn');
 
@@ -311,13 +392,13 @@ const schemaOrgData = {
 							scrollTopBtn.classList.remove('opacity-100', 'pointer-events-auto');
 						}
 					}
-				});
+				}, { passive: true });
 
 				scrollTopBtn?.addEventListener('click', () => {
 					window.scrollTo({ top: 0, behavior: 'smooth' });
 				});
 
-				// 3. Registro del Service Worker (Modo Offline / PWA)
+				// 4. Registro del Service Worker (Modo Offline / PWA)
 				if ('serviceWorker' in navigator) {
 					window.addEventListener('load', () => {
 						navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -328,10 +409,160 @@ const schemaOrgData = {
 			setupInteractivity();
 		</script>
 
-		<!-- Tipografía y Estilos Editoriales Globales -->
+		<!-- Sistema Editorial de Tipografía y Modos de Lectura (Papel / Sepia / Noche) -->
 		<style is:global>
 			:root {
 				font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+				--bg-page: #faf7f2;
+				--bg-surface: #ffffff;
+				--bg-subtle: #f4efe6;
+				--bg-header: rgba(250, 247, 242, 0.94);
+				--bg-footer: #f2ece1;
+				--text-primary: #1c1917;
+				--text-secondary: #57534e;
+				--border-soft: #e7dfd3;
+				--accent-bermejo: #9f2b2b;
+				--accent-sabana: #166534;
+				--accent-tierra: #78350f;
+			}
+
+			html[data-theme='sepia'] {
+				--bg-page: #f2e8d5;
+				--bg-surface: #faf3e4;
+				--bg-subtle: #e9dcc3;
+				--bg-header: rgba(242, 232, 213, 0.95);
+				--bg-footer: #e6d7bb;
+				--text-primary: #291e12;
+				--text-secondary: #5d4a35;
+				--border-soft: #d5c3a1;
+			}
+
+			html[data-theme='dark'] {
+				--bg-page: #141210;
+				--bg-surface: #1e1b18;
+				--bg-subtle: #272320;
+				--bg-header: rgba(20, 18, 16, 0.94);
+				--bg-footer: #191614;
+				--text-primary: #f5f0e6;
+				--text-secondary: #b5aca0;
+				--border-soft: #332d28;
+			}
+
+			html, body {
+				background-color: var(--bg-page);
+				color: var(--text-primary);
+				transition: background-color 0.2s ease, color 0.2s ease;
+			}
+
+			.site-header {
+				background-color: var(--bg-header);
+				border-color: var(--border-soft);
+			}
+
+			.site-mobile-menu {
+				background-color: var(--bg-page);
+				border-color: var(--border-soft);
+			}
+
+			.site-footer {
+				background-color: var(--bg-footer);
+				border-color: var(--border-soft);
+			}
+
+			/* Adaptación armónica de tarjetas y textos en modo Sepia */
+			html[data-theme='sepia'] .bg-white {
+				background-color: var(--bg-surface) !important;
+			}
+			html[data-theme='sepia'] .bg-neutral-50,
+			html[data-theme='sepia'] .bg-stone-50,
+			html[data-theme='sepia'] .bg-neutral-100,
+			html[data-theme='sepia'] .bg-stone-100 {
+				background-color: var(--bg-subtle) !important;
+			}
+			html[data-theme='sepia'] .border-neutral-200,
+			html[data-theme='sepia'] .border-neutral-200\/80,
+			html[data-theme='sepia'] .border-neutral-200\/90,
+			html[data-theme='sepia'] .border-stone-200 {
+				border-color: var(--border-soft) !important;
+			}
+
+			/* Adaptación completa a Modo Noche Editorial */
+			html[data-theme='dark'] .bg-white {
+				background-color: var(--bg-surface) !important;
+			}
+			html[data-theme='dark'] .bg-neutral-50,
+			html[data-theme='dark'] .bg-stone-50,
+			html[data-theme='dark'] .bg-neutral-100,
+			html[data-theme='dark'] .bg-stone-100,
+			html[data-theme='dark'] .bg-\[\#fcfbf7\],
+			html[data-theme='dark'] .bg-\[\#f5f0e6\] {
+				background-color: var(--bg-subtle) !important;
+			}
+			html[data-theme='dark'] .bg-amber-50,
+			html[data-theme='dark'] .bg-amber-50\/60,
+			html[data-theme='dark'] .bg-amber-50\/70,
+			html[data-theme='dark'] .bg-amber-100\/80 {
+				background-color: rgba(180, 83, 9, 0.16) !important;
+			}
+			html[data-theme='dark'] .bg-emerald-50 {
+				background-color: rgba(22, 101, 52, 0.22) !important;
+			}
+			html[data-theme='dark'] .text-neutral-950,
+			html[data-theme='dark'] .text-neutral-900,
+			html[data-theme='dark'] .text-stone-950,
+			html[data-theme='dark'] .text-stone-900 {
+				color: #f5f0e6 !important;
+			}
+			html[data-theme='dark'] .text-neutral-800,
+			html[data-theme='dark'] .text-neutral-700,
+			html[data-theme='dark'] .text-stone-800,
+			html[data-theme='dark'] .text-stone-700 {
+				color: #d6cfc5 !important;
+			}
+			html[data-theme='dark'] .text-neutral-600,
+			html[data-theme='dark'] .text-neutral-500,
+			html[data-theme='dark'] .text-stone-600,
+			html[data-theme='dark'] .text-stone-500 {
+				color: #a89f94 !important;
+			}
+			html[data-theme='dark'] .text-amber-950,
+			html[data-theme='dark'] .text-amber-900,
+			html[data-theme='dark'] .text-amber-800,
+			html[data-theme='dark'] .text-amber-700 {
+				color: #fbbf24 !important;
+			}
+			html[data-theme='dark'] .text-emerald-800,
+			html[data-theme='dark'] .text-emerald-700 {
+				color: #6ee7b7 !important;
+			}
+			html[data-theme='dark'] .border-neutral-200,
+			html[data-theme='dark'] .border-neutral-200\/80,
+			html[data-theme='dark'] .border-neutral-200\/90,
+			html[data-theme='dark'] .border-neutral-100,
+			html[data-theme='dark'] .border-stone-200,
+			html[data-theme='dark'] .border-stone-200\/80,
+			html[data-theme='dark'] .border-stone-200\/90,
+			html[data-theme='dark'] .border-amber-200,
+			html[data-theme='dark'] .border-amber-200\/70,
+			html[data-theme='dark'] .border-amber-200\/80 {
+				border-color: var(--border-soft) !important;
+			}
+			html[data-theme='dark'] .nav-link-active {
+				background-color: #b45309 !important;
+				color: #ffffff !important;
+			}
+			html[data-theme='dark'] .museum-frame {
+				background-color: #272320 !important;
+				border-color: #3a332d !important;
+			}
+
+			/* Marco Editorial estilo Lámina de Museo */
+			.museum-frame {
+				background-color: #f5f0e6;
+				border: 1px solid #e2d8c7;
+				padding: 0.5rem;
+				border-radius: 1.25rem;
+				box-shadow: 0 6px 20px -8px rgba(28, 25, 23, 0.14);
 			}
 
 			h1, h2, h3, .font-display, .font-serif {

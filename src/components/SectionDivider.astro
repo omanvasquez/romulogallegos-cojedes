@@ -1,0 +1,18 @@
+---
+interface Props {
+	label?: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="flex items-center justify-center gap-4 py-1 select-none" aria-hidden="true">
+	<span class="h-px flex-1 bg-gradient-to-r from-transparent via-stone-300/90 to-stone-300/90"></span>
+	<span class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800/80">
+		<svg class="w-4 h-4 text-amber-700" viewBox="0 0 24 24" fill="currentColor">
+			<path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
+		</svg>
+		{label && <span>{label}</span>}
+	</span>
+	<span class="h-px flex-1 bg-gradient-to-l from-transparent via-stone-300/90 to-stone-300/90"></span>
+</div>

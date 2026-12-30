@@ -1,4 +1,4 @@
-const CACHE_NAME = 'archivo-romulo-gallegos-v1';
+const CACHE_NAME = 'archivo-romulo-gallegos-v2';
 const CORE_URLS = [
 	'/',
 	'/historia',

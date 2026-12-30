@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import ChronicleAccordion from '../components/ChronicleAccordion.astro';
 import CitationBox from '../components/CitationBox.astro';
 
@@ -83,21 +84,14 @@ const otherCultores = [
 	description="Autobiografías completas, semblanzas de cultores, tradiciones orales y folclore del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)."
 >
 	<div class="space-y-12 sm:space-y-16">
-		<!-- Encabezado Editorial -->
-		<header class="space-y-4 border-b border-neutral-200 pb-8">
-			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
-				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7 0 3.75 3.75 0 017 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
-				</svg>
-				Gente, Tradición y Memoria
-			</div>
-			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
-				Biografías, Cultores y Tradiciones Veguenses
-			</h1>
-			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Documentación íntegra de las vidas, testimonios y creaciones de los cultores populares que han enaltecido el gentilicio de Las Vegas y el Municipio Rómulo Gallegos.
-			</p>
-		</header>
+		<!-- Encabezado Editorial Unificado -->
+		<PageHero
+			badge="Gente, Tradición y Memoria"
+			title="Biografías, Cultores y Tradiciones Veguenses"
+			description="Documentación íntegra de las vidas, testimonios y creaciones de los cultores populares que han enaltecido el gentilicio de Las Vegas y el Municipio Rómulo Gallegos."
+			watermark="CULTURA"
+			theme="bermejo"
+		/>
 
 		<!-- Sección 1: Biografías Extensas Ilustradas -->
 		<section class="space-y-8">

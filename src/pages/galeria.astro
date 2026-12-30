@@ -1,7 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
 import CitationBox from '../components/CitationBox.astro';
+import { galleryItems } from '../data/galeriaData';
 ---
 
 <Layout
@@ -9,22 +11,14 @@ import CitationBox from '../components/CitationBox.astro';
 	description="Colección de fotografías históricas restauradas del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes): iglesias, cultores, tradiciones, deportes y arquitectura."
 >
 	<div class="space-y-10 sm:space-y-14">
-		<!-- Encabezado Editorial -->
-		<header class="space-y-4 border-b border-neutral-200 pb-8">
-			<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-bold uppercase tracking-wider">
-				<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 015.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 00-1.134-.175 2.31 2.31 0 01-1.64-1.055l-.822-1.316a2.192 2.192 0 00-1.736-1.039 48.774 48.774 0 00-5.232 0 2.192 2.192 0 00-1.736 1.039l-.821 1.316z" />
-					<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 11-9 0 4.5 4.5 0 019 0zM18.75 10.5h.008v.008h-.008V10.5z" />
-				</svg>
-				Acervo Visual Restaurado
-			</div>
-			<h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-neutral-950">
-				Galería Fotográfica Histórica
-			</h1>
-			<p class="text-base sm:text-lg text-neutral-600 max-w-3xl leading-relaxed">
-				Un recorrido visual por la memoria de Las Vegas a través de retratos patrimoniales, eventos religiosos, manifestaciones artísticas y escenas cotidianas que marcaron la identidad veguense.
-			</p>
-		</header>
+		<!-- Encabezado Editorial Unificado -->
+		<PageHero
+			badge={`Acervo Visual Restaurado · ${galleryItems.length} Fotografías`}
+			title="Galería Fotográfica Histórica"
+			description="Un recorrido visual por la memoria de Las Vegas a través de retratos patrimoniales, eventos religiosos, manifestaciones artísticas y escenas cotidianas que marcaron la identidad veguense."
+			watermark={String(galleryItems.length)}
+			theme="archivo"
+		/>
 
 		<!-- Mosaico Interactivo con Filtros y Lightbox -->
 		<section>

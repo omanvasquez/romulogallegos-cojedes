@@ -19,15 +19,15 @@ const displayTitle = titulo || title || 'Dato';
 const displayValue = valor || value || '-';
 ---
 
-<article class="bg-white rounded-xl border border-neutral-200 p-5 sm:p-6 shadow-sm hover:border-neutral-300 hover:shadow-sm transition-all duration-200 text-center flex flex-col justify-center items-center">
-	<span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-500 mb-2">
+<article class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm hover:border-amber-300 transition-all duration-200 text-center flex flex-col justify-center items-center">
+	<span class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-stone-500 mb-2">
 		{displayTitle}
 	</span>
-	<p class="text-2xl sm:text-3xl font-bold tracking-tight text-blue-800 select-text">
+	<p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-900 select-text font-display">
 		{displayValue}
 	</p>
 	{description && (
-		<p class="text-xs text-neutral-400 mt-1">
+		<p class="text-xs text-stone-500 mt-1">
 			{description}
 		</p>
 	)}

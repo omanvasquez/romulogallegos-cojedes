@@ -1,0 +1,70 @@
+---
+interface Props {
+	badge: string;
+	title: string;
+	description: string;
+	watermark?: string;
+	theme?: 'tierra' | 'sabana' | 'bermejo' | 'piedra' | 'archivo';
+}
+
+const {
+	badge,
+	title,
+	description,
+	watermark = '1916',
+	theme = 'tierra',
+} = Astro.props;
+
+const gradients: Record<NonNullable<Props['theme']>, string> = {
+	tierra: 'from-[#1c1917] via-[#261d17] to-[#4a220a]',
+	sabana: 'from-[#132018] via-[#17291f] to-[#14532d]',
+	bermejo: 'from-[#1f1515] via-[#2c1919] to-[#5f1d1d]',
+	piedra: 'from-[#1c1917] via-[#28221c] to-[#44311b]',
+	archivo: 'from-[#171514] via-[#231d19] to-[#3d2514]',
+};
+
+const badgeAccents: Record<NonNullable<Props['theme']>, string> = {
+	tierra: 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+	sabana: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35',
+	bermejo: 'bg-rose-500/20 text-amber-200 border-rose-400/35',
+	piedra: 'bg-amber-500/20 text-amber-200 border-amber-400/35',
+	archivo: 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+};
+
+const dotAccents: Record<NonNullable<Props['theme']>, string> = {
+	tierra: 'bg-amber-400',
+	sabana: 'bg-emerald-400',
+	bermejo: 'bg-rose-400',
+	piedra: 'bg-amber-300',
+	archivo: 'bg-amber-400',
+};
+---
+
+<header class={`relative bg-gradient-to-br ${gradients[theme]} text-white rounded-3xl overflow-hidden shadow-lg border border-stone-800/80`}>
+	<div class="relative z-10 p-8 sm:p-12 lg:p-14 max-w-4xl space-y-4">
+		<div class={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${badgeAccents[theme]}`}>
+			<span class={`w-2 h-2 rounded-full ${dotAccents[theme]}`}></span>
+			{badge}
+		</div>
+
+		<h1 class="text-3xl sm:text-5xl lg:text-[3.35rem] font-extrabold tracking-tight leading-[1.12] text-stone-50">
+			{title}
+		</h1>
+
+		<p class="text-base sm:text-lg text-stone-300 max-w-3xl leading-relaxed font-normal">
+			{description}
+		</p>
+	</div>
+
+	<!-- Marca de Agua Editorial -->
+	<div class="absolute -right-6 -bottom-8 opacity-[0.07] text-amber-100 font-serif font-black text-8xl sm:text-[9rem] leading-none select-none pointer-events-none tracking-tight">
+		{watermark}
+	</div>
+
+	<!-- Filete Tricolor Municipal en el Borde Inferior -->
+	<div class="h-[3px] w-full flex opacity-85" aria-hidden="true">
+		<span class="w-[37%] bg-[#9f2b2b]"></span>
+		<span class="w-[37%] bg-[#166534]"></span>
+		<span class="w-[26%] bg-[#b45309]"></span>
+	</div>
+</header>
