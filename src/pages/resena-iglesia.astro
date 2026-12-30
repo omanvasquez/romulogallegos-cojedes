@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CitationBox from '../components/CitationBox.astro';
 
 const parishPriests = [
 	{ years: '1958', name: 'Pbro. Antonio Ragli', notes: 'Sacerdote italiano, primer párroco fundador. Celebró 50 bautizos y 1 matrimonio inaugural.' },
@@ -47,7 +48,7 @@ const parishPriests = [
 		</header>
 
 		<!-- Foto Principal -->
-		<div class="rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-xs relative aspect-16/9">
+		<div class="rounded-3xl overflow-hidden bg-neutral-100 border border-neutral-200 shadow-sm relative aspect-video">
 			<img
 				src="/galeria/_iglesia_católica_img_0.webp"
 				alt="Templo Parroquial de Las Vegas"
@@ -59,7 +60,7 @@ const parishPriests = [
 		</div>
 
 		<!-- Texto Íntegro de la Crónica -->
-		<article class="bg-white p-8 sm:p-12 rounded-3xl border border-neutral-200/90 shadow-xs space-y-6 text-neutral-800 text-base sm:text-lg leading-relaxed select-text font-serif">
+		<article class="bg-white p-8 sm:p-12 rounded-3xl border border-neutral-200/90 shadow-sm space-y-6 text-neutral-800 text-base sm:text-lg leading-relaxed select-text font-serif">
 			<p class="first-letter:text-5xl first-letter:font-bold first-letter:text-amber-800 first-letter:mr-3 first-letter:float-left">
 				La Parroquia <strong>Nuestra Señora de Coromoto y San Roberto Bellarmino</strong>, ubicada en Las Vegas, ha sido un pilar fundamental en la vida espiritual y comunitaria desde su fundación a mediados del siglo XX. A lo largo de las décadas de 1950 y 1960, la parroquia se estableció como un bastión importante dentro del contexto católico cojedeño, guiada inicialmente bajo el pontificado de Pío XII y la dirección pastoral de <strong>Monseñor Gregorio Adám</strong>, obispo de la Diócesis de Valencia.
 			</p>
@@ -131,13 +132,9 @@ const parishPriests = [
 		</article>
 
 		<!-- Ficha Bibliográfica -->
-		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
-			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
-				Fuentes y Autoría Documental:
-			</p>
-			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Elaborado por: Msc. Pastora Herrera. Colaboradores: Msc. Zoraida Camacho y Luis José Acosta. Fuentes: Libros de Gobierno Parroquial, Archivo Histórico de Cojedes y Testigos Vivientes de Las Vegas.
-			</p>
-		</section>
+		<CitationBox
+			label="Fuentes y Autoría Documental"
+			citation="Elaborado por: Msc. Pastora Herrera. Colaboradores: Msc. Zoraida Camacho y Luis José Acosta. Fuentes: Libros de Gobierno Parroquial, Archivo Histórico de Cojedes y Testigos Vivientes de Las Vegas."
+		/>
 	</div>
 </Layout>

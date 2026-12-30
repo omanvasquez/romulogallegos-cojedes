@@ -1,0 +1,24 @@
+{
+  "name": "Archivo Digital Rómulo Gallegos",
+  "short_name": "Rómulo Gallegos",
+  "description": "Museo digital, archivo histórico, fotográfico, geográfico y cultural de Las Vegas, Municipio Rómulo Gallegos, Estado Cojedes.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fcfbf9",
+  "theme_color": "#171717",
+  "lang": "es-VE",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

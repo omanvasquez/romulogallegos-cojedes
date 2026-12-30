@@ -4,125 +4,8 @@ import DataCard from '../components/DataCard.astro';
 import ChronicleAccordion from '../components/ChronicleAccordion.astro';
 import InteractiveMap from '../components/InteractiveMap.astro';
 import CommunityContributions from '../components/CommunityContributions.astro';
-
-const sectorAxes = [
-	{
-		title: 'Eje Urbano Central (Las Vegas)',
-		badge: 'Casco Central y Urbanismos',
-		description: 'Núcleo urbano administrativo, cívico, residencial y comercial del municipio.',
-		sectors: [
-			'Centro I',
-			'Centro II',
-			'El Retoño',
-			'Brisas del Retoño',
-			'10 de Septiembre',
-			'El Laurel',
-			'Herederos de Zamora ("La Ponderosa")',
-			'Las Rosas',
-			'Los Cocos BM',
-			'Los Mangos Stadium',
-			'Mata Abdón I',
-			'Mata Abdón II',
-			'Mata Abdón III',
-			'San José',
-			'Urb. Gnl. Francisco de Miranda',
-			'Urb. Hugo Chávez',
-			'24 de Junio',
-			'El Márquez',
-			'El Silencio',
-			'23 de Enero',
-			'El Totumo',
-			'Las Babas',
-			'Belkis Lara',
-		],
-	},
-	{
-		title: 'Eje La Blanca · Las Margaritas · Gabinero',
-		badge: 'Zona Agropecuaria y Expansión',
-		description: 'Segundo centro de mayor envergadura demográfica, polo agrícola y comunidades adyacentes.',
-		sectors: [
-			'La Blanca',
-			'La Igualdad',
-			'La Romana',
-			'Las Margaritas 1 BM',
-			'Las Margaritas 2 BM',
-			'Las Margaritas "Los Mangos"',
-			'Los Pajaritos',
-			'Mafralet',
-			'Pica 1',
-			'Pica 2',
-			'Pica 3',
-			'Pica 4',
-			'Rincón Moreno',
-			'Sueño Bolivariano',
-			'Virgen de Gabinero',
-			'Jardines de Gabinero BM',
-			'Yaguara de Gabinero',
-			'Algarrobo',
-			'Cañito',
-		],
-	},
-	{
-		title: 'Eje El Espinal · San Miguel · Puerta Negra',
-		badge: 'Corredor Agroindustrial y Tabacalero',
-		description: 'Tierras históricas de los hornos de tabaco de Buen Pan y unidades de producción.',
-		sectors: [
-			'El Espinal 1 BM',
-			'El Espinal 2A',
-			'El Espinal 2B',
-			'Las Delicias BM',
-			'Las Villas BM',
-			'Puertas Negras (Sector 1)',
-			'Puertas Negras (Sector 2)',
-			'San Miguel 1 BM',
-			'San Miguel 2 BM',
-			'Punta Blanca',
-			'San Marcos',
-			'La Yunta',
-			'Flor Amarillo',
-		],
-	},
-	{
-		title: 'Eje Sabana Sur · El Charcote · Caseríos Fluviales',
-		badge: 'Planicie Aluvial y Asentamientos Rurales',
-		description: 'Comunidades ribereñas, sabanas ganaderas y asentamientos del sur municipal.',
-		sectors: [
-			'Caño La Iguana',
-			'Charcote Camoruquito',
-			'Taguara El Charcote',
-			'El Amparo',
-			'El Tirao',
-			'El Guásimo',
-			'El Jobal',
-			'Guasimal 2',
-			'La Fortuna',
-			'La Vigía',
-			'Las Pacas',
-			'Maporal',
-			'Sabana Larga',
-			'Ojo de Agua',
-			'Felipero',
-		],
-	},
-];
-
-const totalSectorsCount = sectorAxes.reduce((acc, axis) => acc + axis.sectors.length, 0);
-
-const healthFacilities = [
-	{ name: 'CDI Las Vegas', type: 'Centro de Diagnóstico Integral', location: 'Las Vegas Casco Urbano' },
-	{ name: 'Ambulatorio Rural Tipo I Las Margaritas', type: 'Ambulatorio Rural', location: 'Las Margaritas' },
-	{ name: 'Ambulatorio Rural Tipo I La Vigía', type: 'Ambulatorio Rural', location: 'La Vigía' },
-	{ name: 'Ambulatorio Rural Tipo I La Blanca', type: 'Ambulatorio Rural', location: 'La Blanca' },
-	{ name: 'Ambulatorio Rural Tipo I El Espinal', type: 'Ambulatorio Rural', location: 'El Espinal' },
-	{ name: 'Ambulatorio Rural Tipo I Sabana Larga', type: 'Ambulatorio Rural', location: 'Sabana Larga' },
-	{ name: 'Ambulatorio Rural Tipo I Ojo de Agua', type: 'Ambulatorio Rural', location: 'Ojo de Agua' },
-	{ name: 'Ambulatorio Rural Tipo I El Guásimo', type: 'Ambulatorio Rural', location: 'El Guásimo' },
-	{ name: 'Consultorio Popular El Espinal', type: 'Consultorio Popular', location: 'El Espinal' },
-	{ name: 'Consultorio Popular El Vigía', type: 'Consultorio Popular', location: 'El Vigía' },
-	{ name: 'Consultorio Popular Las Margaritas', type: 'Consultorio Popular', location: 'Las Margaritas' },
-	{ name: 'Consultorio Popular Mata Abdón', type: 'Consultorio Popular', location: 'Mata Abdón' },
-	{ name: 'Consultorio Popular 24 de Junio', type: 'Consultorio Popular', location: '24 de Junio' },
-];
+import CitationBox from '../components/CitationBox.astro';
+import { sectorAxes, totalSectorsCount, healthFacilities } from '../data/sectoresData';
 ---
 
 <Layout
@@ -176,7 +59,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 1: Clima, Meteorología y Geomorfología -->
-		<section class="space-y-6">
+		<section id="clima" class="space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
 					1. Climatología, Geomorfología y Recursos Geológicos
@@ -229,7 +112,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 2: Red Hidrográfica y Fauna Ictiológica -->
-		<section class="space-y-6">
+		<section id="hidrografia" class="space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
 					2. Red Hidrográfica y Peces de los Ríos y Caños
@@ -331,7 +214,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 3: Vegetación y Flora Completa -->
-		<section class="space-y-6">
+		<section id="flora" class="space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
 					3. Vegetación, Formaciones Vegetales y Flora Arbórea
@@ -420,7 +303,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 4: Catálogo Exhaustivo de Fauna Silvestre (Eduardo Röhl) -->
-		<section class="space-y-6">
+		<section id="fauna" class="space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
 					4. Catálogo Científico y Taxonómico de Fauna Silvestre
@@ -550,7 +433,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 5: Haciendas Históricas y Motores Económicos -->
-		<section class="space-y-6">
+		<section id="haciendas" class="space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<h2 class="text-2xl font-bold tracking-tight text-neutral-950">
 					5. Haciendas Históricas y Capacidad Productiva
@@ -613,7 +496,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 6: Directorio Completo de Sectores y Comunidades -->
-		<section class="space-y-8" id="directorio-sectores">
+		<section class="space-y-8 scroll-mt-24" id="directorio-sectores">
 			<div class="border-b border-neutral-200 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
 				<div>
 					<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
@@ -630,7 +513,7 @@ const healthFacilities = [
 
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
 				{sectorAxes.map((axis) => (
-					<article class="bg-white rounded-2xl border border-neutral-200/90 p-6 sm:p-7 shadow-xs hover:border-neutral-300 transition-all flex flex-col justify-between space-y-4">
+					<article class="bg-white rounded-2xl border border-neutral-200/90 p-6 sm:p-7 shadow-sm hover:border-neutral-300 transition-all flex flex-col justify-between space-y-4">
 						<div class="space-y-2">
 							<div class="flex items-center justify-between border-b border-neutral-100 pb-2">
 								<span class="text-xs font-bold uppercase tracking-wider text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded">
@@ -666,7 +549,7 @@ const healthFacilities = [
 		</section>
 
 		<!-- Sección 7: Red de Salud Pública del Municipio -->
-		<section class="bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-10 shadow-xs space-y-6">
+		<section id="red-salud" class="bg-white rounded-3xl border border-neutral-200/90 p-8 sm:p-10 shadow-sm space-y-6 scroll-mt-24">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
 					Infraestructura Social
@@ -702,13 +585,6 @@ const healthFacilities = [
 		</section>
 
 		<!-- Ficha Bibliográfica -->
-		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
-			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
-				Referencia Bibliográfica del Archivo:
-			</p>
-			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Geografía Física, Catálogo Taxonómico de Fauna (Eduardo Röhl), Flora, Hacienda La Ponderosa, Monasterios y Comunidades de Las Vegas, Cojedes. Fuentes: Documentación Oficial del Censo y Archivos Agropecuarios Municipales.
-			</p>
-		</section>
+		<CitationBox citation="Archivo Digital Rómulo Gallegos. (2026). Geografía Física, Catálogo Taxonómico de Fauna (Eduardo Röhl), Flora, Hacienda La Ponderosa, Monasterios y Comunidades de Las Vegas, Cojedes. Fuentes: Documentación Oficial del Censo y Archivos Agropecuarios Municipales." />
 	</div>
 </Layout>

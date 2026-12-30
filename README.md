@@ -1,7 +1,7 @@
 # 🏛️ Archivo Digital del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes)
 
 [![Astro](https://img.shields.io/badge/Astro-5.0-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
-[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-4.0-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Firebase Hosting](https://img.shields.io/badge/Firebase_Hosting-Live-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://romulogallegos-cojedes.web.app)
 
@@ -67,7 +67,9 @@ A diferencia de los resúmenes genéricos, este portal ofrece **documentación �
 ## 💻 Tecnologías Utilizadas
 
 * **Framework:** [Astro 5](https://astro.build/) (Renderizado estático puro SSG para máxima velocidad y cero tiempo de carga).
-* **Estilos:** [Tailwind CSS 4](https://tailwindcss.com/) con diseño tipográfico y paleta editorial inspirada en museos y archivos de papel envejecido.
+* **Estilos:** [Tailwind CSS 3.4](https://tailwindcss.com/) con diseño tipográfico y paleta editorial inspirada en museos y archivos de papel envejecido.
+* **Modo Offline (PWA):** `manifest.webmanifest` y Service Worker ligero para consulta escolar sin conexión.
+* **Herramientas Escolares:** Copiado rápido de citas bibliográficas, modo impresión/PDF limpio y buscador global navegable por teclado.
 * **Procesamiento de Imágenes:** [Sharp](https://sharp.pixelplumbing.com/) para optimización y compresión a formato WebP moderno.
 * **Buscador:** Vanilla JavaScript con normalización fonética y de acentos diacríticos.
 * **SEO & Datos Estructurados:** Sitemaps XML automáticos y metadatos enriquecidos con `Schema.org` (tipo `ArchiveOrganization`).

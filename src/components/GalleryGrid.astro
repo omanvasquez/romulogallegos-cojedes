@@ -9,51 +9,97 @@ const categories = [
 	{ id: 'lugares', label: 'Patrimonio & Lugares', count: galleryItems.filter((i) => i.category === 'lugares').length },
 	{ id: 'deporte', label: 'Deportes', count: galleryItems.filter((i) => i.category === 'deporte').length },
 ];
+
+const INITIAL_PAGE_SIZE = 24;
 ---
 
-<div class="space-y-8" id="gallery-container">
-	<!-- Botones de Filtro con Contador de Fotos -->
-	<div class="flex flex-wrap gap-2.5 items-center justify-center sm:justify-start" role="tablist">
-		{categories.map((cat, idx) => (
-			<button
-				type="button"
-				data-filter={cat.id}
-				class={`gallery-filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-					idx === 0
-						? 'bg-neutral-900 text-white shadow-xs'
-						: 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900'
-				}`}
-			>
-				<span>{cat.label}</span>
-				<span class={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${idx === 0 ? 'bg-amber-500 text-black' : 'bg-neutral-200 text-neutral-700'}`}>
-					{cat.count}
-				</span>
-			</button>
-		))}
+<div class="space-y-8" id="gallery-container" data-page-size={INITIAL_PAGE_SIZE}>
+	<!-- Barra de Filtros + Buscador Interno -->
+	<div class="space-y-4">
+		<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+			<!-- Buscador de Galería -->
+			<div class="relative flex-1 max-w-md">
+				<svg
+					class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
+					fill="none"
+					viewBox="0 0 24 24"
+					stroke-width="2"
+					stroke="currentColor"
+				>
+					<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+				</svg>
+				<input
+					type="search"
+					id="gallery-search-input"
+					placeholder="Filtrar por tema, personaje, año o lugar..."
+					class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-neutral-200 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-600 shadow-sm"
+				/>
+			</div>
+
+			<!-- Contador Visible -->
+			<p id="gallery-visible-status" class="text-xs sm:text-sm font-semibold text-neutral-500">
+				Mostrando {Math.min(INITIAL_PAGE_SIZE, galleryItems.length)} de {galleryItems.length} fotografías
+			</p>
+		</div>
+
+		<!-- Botones de Filtro con Contador de Fotos -->
+		<div class="flex flex-wrap gap-2 items-center justify-center sm:justify-start" role="tablist" aria-label="Categorías fotográficas">
+			{categories.map((cat, idx) => (
+				<button
+					type="button"
+					role="tab"
+					aria-selected={idx === 0 ? 'true' : 'false'}
+					data-filter={cat.id}
+					class={`gallery-filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
+						idx === 0
+							? 'bg-neutral-900 text-white shadow-sm'
+							: 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900'
+					}`}
+				>
+					<span>{cat.label}</span>
+					<span class={`text-[10px] px-2 py-0.5 rounded-full font-mono font-bold ${idx === 0 ? 'bg-amber-500 text-black' : 'bg-neutral-200 text-neutral-700'}`}>
+						{cat.count}
+					</span>
+				</button>
+			))}
+		</div>
+	</div>
+
+	<!-- Estado Vacío -->
+	<div id="gallery-empty-state" class="hidden bg-white rounded-2xl border border-neutral-200 p-10 text-center space-y-2">
+		<p class="text-base font-bold text-neutral-800">No se encontraron fotografías con ese criterio</p>
+		<p class="text-xs sm:text-sm text-neutral-500">Prueba otra palabra clave o selecciona la categoría «Todas las Fotos».</p>
 	</div>
 
 	<!-- Mosaico / Grid de Fotografías -->
 	<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="gallery-grid">
-		{galleryItems.map((item) => (
+		{galleryItems.map((item, idx) => (
 			<article
+				data-id={item.id}
 				data-category={item.category}
-				class="gallery-item group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1.5 hover:border-neutral-400 transition-all duration-300 flex flex-col cursor-pointer"
+				data-search={`${item.title} ${item.description} ${item.categoryLabel} ${item.year || ''}`.toLowerCase()}
 				data-img-src={item.imageSrc}
 				data-img-title={item.title}
 				data-img-desc={item.description}
 				data-img-badge={item.categoryLabel}
 				data-img-year={item.year || ''}
+				style={idx >= INITIAL_PAGE_SIZE ? 'display: none;' : undefined}
+				class="gallery-item group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 hover:border-neutral-400 transition-all duration-300 flex flex-col cursor-pointer"
+				tabindex="0"
+				role="button"
+				aria-label={`Ampliar fotografía: ${item.title}`}
 			>
 				<!-- Contenedor de Imagen con Overlay Zoom -->
-				<div class="relative aspect-4/3 w-full overflow-hidden bg-neutral-100">
+				<div class="relative aspect-[4/3] w-full overflow-hidden bg-neutral-100">
 					<img
 						src={item.imageSrc}
 						alt={item.title}
 						loading="lazy"
+						decoding="async"
 						class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
 					/>
 					<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-						<span class="text-white text-xs font-semibold flex items-center gap-1.5 bg-black/50 backdrop-blur-xs px-3 py-1 rounded-full border border-white/20">
+						<span class="text-white text-xs font-semibold flex items-center gap-1.5 bg-black/55 backdrop-blur-sm px-3 py-1 rounded-full border border-white/20">
 							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607zM10.5 7.5v6m3-3h-6" />
 							</svg>
@@ -61,7 +107,7 @@ const categories = [
 						</span>
 					</div>
 					{item.year && (
-						<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-neutral-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs border border-neutral-200/60">
+						<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-neutral-800 text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-sm border border-neutral-200/60">
 							{item.year}
 						</div>
 					)}
@@ -89,142 +135,375 @@ const categories = [
 			</article>
 		))}
 	</div>
+
+	<!-- Controles de Paginación -->
+	<div id="gallery-pagination" class="flex flex-wrap items-center justify-center gap-3 pt-2">
+		<button
+			type="button"
+			id="gallery-load-more"
+			class="px-6 py-3 rounded-xl bg-neutral-900 hover:bg-amber-800 text-white text-sm font-bold transition-colors shadow-sm cursor-pointer"
+		>
+			Cargar más fotografías
+		</button>
+		<button
+			type="button"
+			id="gallery-show-all"
+			class="px-5 py-3 rounded-xl bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-semibold border border-neutral-200 transition-colors cursor-pointer"
+		>
+			Mostrar todas
+		</button>
+	</div>
 </div>
 
-<!-- Modal Lightbox en Alta Definición -->
+<!-- Modal Lightbox en Alta Definición con Navegación -->
 <div
 	id="lightbox-modal"
-	class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex items-center justify-center p-4 sm:p-6 md:p-10 transition-opacity duration-300"
+	class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden flex items-center justify-center p-3 sm:p-6 md:p-10 transition-opacity duration-300"
 	role="dialog"
 	aria-modal="true"
 	aria-label="Visualizador de fotografía en alta definición"
 >
-	<div class="relative max-w-4xl w-full bg-neutral-950 text-white rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[90vh]">
+	<div class="relative max-w-5xl w-full bg-neutral-950 text-white rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[92vh]">
 		<!-- Barra Superior del Modal -->
-		<div class="p-4 sm:p-5 border-b border-neutral-800/80 flex items-center justify-between bg-neutral-900/80 backdrop-blur-xs">
-			<div class="flex items-center gap-3">
+		<div class="p-4 sm:p-5 border-b border-neutral-800/80 flex items-center justify-between gap-2 bg-neutral-900/80 backdrop-blur-sm">
+			<div class="flex flex-wrap items-center gap-2.5">
 				<span id="modal-badge" class="text-[11px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-2.5 py-1 rounded-full border border-amber-500/30">
 					Archivo Histórico
 				</span>
-				<span id="modal-year" class="text-xs text-neutral-400 font-mono"></span>
+				<span id="modal-counter" class="text-xs text-neutral-400 font-mono"></span>
+				<span id="modal-year" class="text-xs text-amber-200/80 font-mono"></span>
 			</div>
 
-			<button
-				type="button"
-				id="lightbox-close-btn"
-				class="p-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500"
-				aria-label="Cerrar visualizador"
-			>
-				<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-					<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-				</svg>
-			</button>
+			<div class="flex items-center gap-2">
+				<button
+					type="button"
+					id="lightbox-share-btn"
+					class="px-3 py-1.5 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-200 hover:text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer"
+					title="Copiar enlace directo a esta fotografía"
+				>
+					<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+					</svg>
+					<span id="lightbox-share-label">Enlace</span>
+				</button>
+
+				<a
+					id="lightbox-download-btn"
+					href="#"
+					download
+					class="px-3 py-1.5 rounded-xl bg-amber-600/90 hover:bg-amber-500 text-black text-xs font-bold transition-colors flex items-center gap-1.5"
+					title="Descargar fotografía"
+				>
+					<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2.2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+					</svg>
+					<span class="hidden sm:inline">Descargar</span>
+				</a>
+
+				<button
+					type="button"
+					id="lightbox-close-btn"
+					class="p-2 rounded-xl bg-neutral-800 hover:bg-neutral-700 text-neutral-300 hover:text-white transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer"
+					aria-label="Cerrar visualizador"
+				>
+					<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+					</svg>
+				</button>
+			</div>
 		</div>
 
-		<!-- Imagen Central -->
-		<div class="flex-1 bg-black flex items-center justify-center p-2 sm:p-4 overflow-hidden min-h-[300px]">
+		<!-- Imagen Central + Botones Anterior/Siguiente -->
+		<div id="lightbox-stage" class="relative flex-1 bg-black flex items-center justify-center p-2 sm:p-4 overflow-hidden min-h-[280px]">
+			<button
+				type="button"
+				id="lightbox-prev-btn"
+				aria-label="Fotografía anterior"
+				class="absolute left-2 sm:left-4 z-10 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-amber-600 text-white hover:text-black border border-white/20 transition-all cursor-pointer"
+			>
+				<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+				</svg>
+			</button>
+
 			<img
 				id="modal-img"
 				src=""
 				alt=""
-				class="max-h-[60vh] w-auto max-w-full object-contain rounded-lg shadow-md transition-all duration-300"
+				class="max-h-[60vh] w-auto max-w-full object-contain rounded-lg shadow-md select-none"
 			/>
+
+			<button
+				type="button"
+				id="lightbox-next-btn"
+				aria-label="Fotografía siguiente"
+				class="absolute right-2 sm:right-4 z-10 p-2.5 sm:p-3 rounded-full bg-black/70 hover:bg-amber-600 text-white hover:text-black border border-white/20 transition-all cursor-pointer"
+			>
+				<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+					<path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+				</svg>
+			</button>
 		</div>
 
 		<!-- Pie de Foto y Reseña Histórica -->
 		<div class="p-5 sm:p-6 bg-neutral-900/95 border-t border-neutral-800/80 space-y-2">
 			<h4 id="modal-title" class="text-lg sm:text-xl font-bold text-white tracking-tight"></h4>
 			<p id="modal-desc" class="text-xs sm:text-sm text-neutral-300 leading-relaxed font-serif"></p>
+			<p class="text-[11px] text-neutral-500 pt-1">
+				Usa las flechas <kbd class="px-1.5 py-0.5 bg-neutral-800 rounded border border-neutral-700 font-mono text-neutral-300">&larr;</kbd> <kbd class="px-1.5 py-0.5 bg-neutral-800 rounded border border-neutral-700 font-mono text-neutral-300">&rarr;</kbd> o desliza en tu teléfono para navegar.
+			</p>
 		</div>
 	</div>
 </div>
 
 <script>
 	function setupGalleryInteractivity() {
-		const filterBtns = document.querySelectorAll('.gallery-filter-btn');
-		const items = document.querySelectorAll<HTMLElement>('.gallery-item');
+		const container = document.getElementById('gallery-container');
+		const filterBtns = document.querySelectorAll<HTMLButtonElement>('.gallery-filter-btn');
+		const searchInput = document.getElementById('gallery-search-input') as HTMLInputElement | null;
+		const statusLabel = document.getElementById('gallery-visible-status');
+		const emptyState = document.getElementById('gallery-empty-state');
+		const paginationBox = document.getElementById('gallery-pagination');
+		const loadMoreBtn = document.getElementById('gallery-load-more');
+		const showAllBtn = document.getElementById('gallery-show-all');
+		const allItems = Array.from(document.querySelectorAll<HTMLElement>('.gallery-item'));
+
 		const modal = document.getElementById('lightbox-modal');
-		const modalImg = document.getElementById('modal-img') as HTMLImageElement;
+		const stage = document.getElementById('lightbox-stage');
+		const modalImg = document.getElementById('modal-img') as HTMLImageElement | null;
 		const modalTitle = document.getElementById('modal-title');
 		const modalDesc = document.getElementById('modal-desc');
 		const modalBadge = document.getElementById('modal-badge');
 		const modalYear = document.getElementById('modal-year');
+		const modalCounter = document.getElementById('modal-counter');
 		const closeBtn = document.getElementById('lightbox-close-btn');
+		const prevBtn = document.getElementById('lightbox-prev-btn');
+		const nextBtn = document.getElementById('lightbox-next-btn');
+		const downloadBtn = document.getElementById('lightbox-download-btn') as HTMLAnchorElement | null;
+		const shareBtn = document.getElementById('lightbox-share-btn');
+		const shareLabel = document.getElementById('lightbox-share-label');
 
-		// Filtrado de Categorías
-		filterBtns.forEach((btn) => {
-			btn.addEventListener('click', () => {
-				const filter = btn.getAttribute('data-filter');
+		const pageSize = Number(container?.getAttribute('data-page-size') || '24');
+		let activeCategory = 'all';
+		let searchQuery = '';
+		let visibleLimit = pageSize;
+		let matchedItems: HTMLElement[] = [...allItems];
+		let currentLightboxIndex = -1;
 
-				filterBtns.forEach((b) => {
-					b.classList.remove('bg-neutral-900', 'text-white', 'shadow-xs');
-					b.classList.add('bg-neutral-100', 'text-neutral-600');
-					const badge = b.querySelector('span:last-child');
-					if (badge) {
-						badge.className = 'text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-neutral-200 text-neutral-700';
-					}
-				});
+		function normalize(txt: string) {
+			return txt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+		}
 
-				btn.classList.remove('bg-neutral-100', 'text-neutral-600');
-				btn.classList.add('bg-neutral-900', 'text-white', 'shadow-xs');
-				const activeBadge = btn.querySelector('span:last-child');
-				if (activeBadge) {
-					activeBadge.className = 'text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-amber-500 text-black';
-				}
+		function applyFilters() {
+			const normQuery = normalize(searchQuery.trim());
+			matchedItems = allItems.filter((item) => {
+				const cat = item.getAttribute('data-category') || '';
+				const matchesCat = activeCategory === 'all' || cat === activeCategory;
+				if (!matchesCat) return false;
+				if (!normQuery) return true;
+				const haystack = normalize(item.getAttribute('data-search') || '');
+				return haystack.includes(normQuery);
+			});
 
-				items.forEach((item) => {
-					const cat = item.getAttribute('data-category');
-					if (filter === 'all' || cat === filter) {
+			let shownCount = 0;
+			const matchedSet = new Set(matchedItems);
+			let matchedPosition = 0;
+
+			allItems.forEach((item) => {
+				if (matchedSet.has(item)) {
+					if (matchedPosition < visibleLimit) {
 						item.style.display = 'flex';
+						shownCount++;
 					} else {
 						item.style.display = 'none';
 					}
+					matchedPosition++;
+				} else {
+					item.style.display = 'none';
+				}
+			});
+
+			if (statusLabel) {
+				statusLabel.textContent =
+					matchedItems.length === 0
+						? '0 fotografías encontradas'
+						: `Mostrando ${shownCount} de ${matchedItems.length} fotografías`;
+			}
+
+			if (emptyState) {
+				emptyState.classList.toggle('hidden', matchedItems.length > 0);
+			}
+
+			if (paginationBox) {
+				const hasMore = shownCount < matchedItems.length;
+				paginationBox.classList.toggle('hidden', !hasMore);
+				if (loadMoreBtn && hasMore) {
+					const remaining = matchedItems.length - shownCount;
+					loadMoreBtn.textContent = `Cargar más fotografías (+${Math.min(pageSize, remaining)})`;
+				}
+			}
+		}
+
+		// Filtrado por categoría
+		filterBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activeCategory = btn.getAttribute('data-filter') || 'all';
+				visibleLimit = pageSize;
+
+				filterBtns.forEach((b) => {
+					const isSelected = b === btn;
+					b.setAttribute('aria-selected', String(isSelected));
+					b.classList.toggle('bg-neutral-900', isSelected);
+					b.classList.toggle('text-white', isSelected);
+					b.classList.toggle('shadow-sm', isSelected);
+					b.classList.toggle('bg-neutral-100', !isSelected);
+					b.classList.toggle('text-neutral-600', !isSelected);
+
+					const badge = b.querySelector('span:last-child');
+					if (badge) {
+						badge.className = isSelected
+							? 'text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-amber-500 text-black'
+							: 'text-[10px] px-2 py-0.5 rounded-full font-mono font-bold bg-neutral-200 text-neutral-700';
+					}
 				});
+
+				applyFilters();
 			});
 		});
 
-		// Modal Lightbox
-		items.forEach((item) => {
-			item.addEventListener('click', () => {
-				const src = item.getAttribute('data-img-src') || '';
-				const title = item.getAttribute('data-img-title') || '';
-				const desc = item.getAttribute('data-img-desc') || '';
-				const badge = item.getAttribute('data-img-badge') || 'Archivo Histórico';
-				const year = item.getAttribute('data-img-year') || '';
-
-				if (modalImg) {
-					modalImg.src = src;
-					modalImg.alt = title;
-				}
-				if (modalTitle) modalTitle.textContent = title;
-				if (modalDesc) modalDesc.textContent = desc;
-				if (modalBadge) modalBadge.textContent = badge;
-				if (modalYear) modalYear.textContent = year ? `Año: ${year}` : '';
-
-				if (modal) {
-					modal.classList.remove('hidden');
-					document.body.style.overflow = 'hidden';
-				}
-			});
+		searchInput?.addEventListener('input', (e) => {
+			searchQuery = (e.target as HTMLInputElement).value;
+			visibleLimit = pageSize;
+			applyFilters();
 		});
+
+		loadMoreBtn?.addEventListener('click', () => {
+			visibleLimit += pageSize;
+			applyFilters();
+		});
+
+		showAllBtn?.addEventListener('click', () => {
+			visibleLimit = allItems.length;
+			applyFilters();
+		});
+
+		// Lightbox con navegación Anterior/Siguiente
+		function openLightboxAt(index: number) {
+			if (index < 0 || index >= matchedItems.length) return;
+			currentLightboxIndex = index;
+			const item = matchedItems[index];
+			const id = item.getAttribute('data-id') || '';
+			const src = item.getAttribute('data-img-src') || '';
+			const title = item.getAttribute('data-img-title') || '';
+			const desc = item.getAttribute('data-img-desc') || '';
+			const badge = item.getAttribute('data-img-badge') || 'Archivo Histórico';
+			const year = item.getAttribute('data-img-year') || '';
+
+			if (modalImg) {
+				modalImg.src = src;
+				modalImg.alt = title;
+			}
+			if (modalTitle) modalTitle.textContent = title;
+			if (modalDesc) modalDesc.textContent = desc;
+			if (modalBadge) modalBadge.textContent = badge;
+			if (modalYear) modalYear.textContent = year ? `· ${year}` : '';
+			if (modalCounter) modalCounter.textContent = `Foto ${index + 1} de ${matchedItems.length}`;
+			if (downloadBtn) {
+				downloadBtn.href = src;
+				downloadBtn.setAttribute('download', `${id || 'archivo-romulo-gallegos'}.webp`);
+			}
+			if (shareLabel) shareLabel.textContent = 'Enlace';
+
+			if (id) {
+				history.replaceState(null, '', `#foto-${id}`);
+			}
+
+			if (modal) {
+				modal.classList.remove('hidden');
+				document.body.style.overflow = 'hidden';
+			}
+		}
+
+		function stepLightbox(delta: number) {
+			if (matchedItems.length === 0) return;
+			const nextIdx = (currentLightboxIndex + delta + matchedItems.length) % matchedItems.length;
+			openLightboxAt(nextIdx);
+		}
 
 		function closeModal() {
 			if (modal) {
 				modal.classList.add('hidden');
 				document.body.style.overflow = '';
 			}
+			if (window.location.hash.startsWith('#foto-')) {
+				history.replaceState(null, '', window.location.pathname + window.location.search);
+			}
 		}
 
+		allItems.forEach((item) => {
+			const open = () => {
+				const idx = matchedItems.indexOf(item);
+				if (idx !== -1) openLightboxAt(idx);
+			};
+			item.addEventListener('click', open);
+			item.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					open();
+				}
+			});
+		});
+
+		prevBtn?.addEventListener('click', () => stepLightbox(-1));
+		nextBtn?.addEventListener('click', () => stepLightbox(1));
 		closeBtn?.addEventListener('click', closeModal);
+
 		modal?.addEventListener('click', (e) => {
 			if (e.target === modal) closeModal();
 		});
 
-		window.addEventListener('keydown', (e) => {
-			if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-				closeModal();
+		shareBtn?.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText(window.location.href);
+				if (shareLabel) {
+					shareLabel.textContent = '¡Copiado!';
+					setTimeout(() => {
+						if (shareLabel) shareLabel.textContent = 'Enlace';
+					}, 2000);
+				}
+			} catch {
+				// Fallback silencioso
 			}
 		});
+
+		// Swipe táctil en móvil
+		let touchStartX = 0;
+		stage?.addEventListener('touchstart', (e) => {
+			touchStartX = e.changedTouches[0]?.screenX || 0;
+		}, { passive: true });
+		stage?.addEventListener('touchend', (e) => {
+			const touchEndX = e.changedTouches[0]?.screenX || 0;
+			const diff = touchEndX - touchStartX;
+			if (Math.abs(diff) > 45) {
+				stepLightbox(diff > 0 ? -1 : 1);
+			}
+		}, { passive: true });
+
+		window.addEventListener('keydown', (e) => {
+			if (!modal || modal.classList.contains('hidden')) return;
+			if (e.key === 'Escape') closeModal();
+			else if (e.key === 'ArrowLeft') stepLightbox(-1);
+			else if (e.key === 'ArrowRight') stepLightbox(1);
+		});
+
+		applyFilters();
+
+		// Abrir automáticamente si llega un enlace directo #foto-<id>
+		if (window.location.hash.startsWith('#foto-')) {
+			const targetId = window.location.hash.replace('#foto-', '');
+			const idx = matchedItems.findIndex((el) => el.getAttribute('data-id') === targetId);
+			if (idx !== -1) openLightboxAt(idx);
+		}
 	}
 
 	setupGalleryInteractivity();

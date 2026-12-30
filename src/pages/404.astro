@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Página no encontrada | Archivo Digital Rómulo Gallegos"
+	description="La página solicitada no existe en el Archivo Digital del Municipio Rómulo Gallegos (Las Vegas, Cojedes)."
+>
+	<div class="max-w-2xl mx-auto py-10 sm:py-16 text-center space-y-8">
+		<div class="w-16 h-16 mx-auto rounded-2xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-2.5 shadow-md">
+			<img src="/favicon.svg" alt="Silueta del Municipio Rómulo Gallegos" class="w-full h-full object-contain" />
+		</div>
+
+		<div class="space-y-3">
+			<span class="inline-block text-xs font-bold uppercase tracking-widest text-amber-800 bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+				Error 404 · Documento no encontrado
+			</span>
+			<h1 class="text-3xl sm:text-5xl font-extrabold text-neutral-950 tracking-tight">
+				Esta página no está en el archivo
+			</h1>
+			<p class="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-lg mx-auto">
+				Es posible que el enlace haya cambiado o contenga un error. Puedes volver al inicio o usar el buscador instantáneo para ubicar cualquier personaje, fecha o sector de Las Vegas.
+			</p>
+		</div>
+
+		<div class="flex flex-wrap items-center justify-center gap-3">
+			<a
+				href="/"
+				class="px-6 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white text-sm font-bold transition-colors shadow-sm"
+			>
+				Volver al Inicio
+			</a>
+			<button
+				type="button"
+				class="open-search-trigger px-6 py-3 rounded-xl bg-amber-800 hover:bg-amber-900 text-white text-sm font-bold transition-colors shadow-sm cursor-pointer"
+			>
+				Abrir Buscador (Ctrl K)
+			</button>
+		</div>
+
+		<div class="pt-6 border-t border-neutral-200 flex flex-wrap justify-center gap-4 text-xs sm:text-sm font-semibold text-neutral-600">
+			<a href="/historia" class="hover:text-amber-800">Historia</a>
+			<a href="/galeria" class="hover:text-amber-800">Galería</a>
+			<a href="/cultura" class="hover:text-amber-800">Biografías</a>
+			<a href="/lugares" class="hover:text-amber-800">Patrimonio</a>
+			<a href="/geografia" class="hover:text-amber-800">Geografía</a>
+			<a href="/simbolos" class="hover:text-amber-800">Símbolos</a>
+		</div>
+	</div>
+</Layout>

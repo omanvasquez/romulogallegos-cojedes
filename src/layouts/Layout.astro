@@ -4,12 +4,16 @@ import SearchModal from '../components/SearchModal.astro';
 interface Props {
 	title?: string;
 	description?: string;
+	image?: string;
 }
 
 const {
 	title = 'Archivo Digital Rómulo Gallegos | Las Vegas, Cojedes',
 	description = 'Portal documental y museo digital de consulta histórica, fotográfica, geográfica y cultural del Municipio Rómulo Gallegos (Las Vegas, Estado Cojedes, Venezuela).',
+	image = '/og-cover.jpg',
 } = Astro.props;
+
+const ogImageUrl = new URL(image, Astro.site || Astro.url).href;
 
 const currentPath = Astro.url.pathname;
 
@@ -50,6 +54,9 @@ const schemaOrgData = {
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/icon-192.png" />
+		<link rel="manifest" href="/manifest.webmanifest" />
+		<meta name="theme-color" content="#171717" />
 		<meta name="generator" content={Astro.generator} />
 
 		<!-- Google Fonts: Newsreader (Serif Editorial) + Plus Jakarta Sans (Sans Moderna) -->
@@ -71,6 +78,9 @@ const schemaOrgData = {
 		<meta property="og:url" content={Astro.url.href} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageUrl} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
 		<meta property="og:locale" content="es_VE" />
 		<meta property="og:site_name" content="Archivo Digital Rómulo Gallegos" />
 
@@ -78,13 +88,14 @@ const schemaOrgData = {
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImageUrl} />
 
 		<!-- Schema.org JSON-LD -->
 		<script type="application/ld+json" set:html={JSON.stringify(schemaOrgData)} />
 	</head>
 	<body class="min-h-full flex flex-col antialiased bg-[#fcfbf9] text-neutral-900 selection:bg-amber-100 selection:text-amber-950">
 		<!-- Barra Dorada de Progreso de Lectura -->
-		<div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 w-0 z-50 transition-all duration-75"></div>
+		<div id="reading-progress-bar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600 w-0 z-50 transition-all duration-75 print:hidden"></div>
 
 		<!-- Header / Navbar Principal -->
 		<header class="sticky top-0 z-40 bg-[#fcfbf9]/95 backdrop-blur-md border-b border-neutral-200/80 print:hidden transition-all duration-200">
@@ -92,7 +103,7 @@ const schemaOrgData = {
 				<div class="flex items-center justify-between h-16 sm:h-20">
 					<!-- Logo / Título del Archivo con Silueta Territorial -->
 					<a href="/" class="flex items-center gap-3 group">
-						<div class="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-1.5 shadow-xs group-hover:scale-105 group-hover:bg-neutral-900 transition-all duration-300">
+						<div class="w-10 h-10 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center p-1.5 shadow-sm group-hover:scale-105 group-hover:bg-neutral-900 transition-all duration-300">
 							<img src="/favicon.svg" alt="Silueta Territorial de Las Vegas y Municipio Rómulo Gallegos" class="w-full h-full object-contain" />
 						</div>
 						<div class="flex flex-col">
@@ -115,7 +126,7 @@ const schemaOrgData = {
 										href={link.href}
 										class={`px-3 py-2 rounded-lg text-sm font-semibold transition-all duration-150 ${
 											isActive
-												? 'bg-neutral-900 text-white shadow-xs'
+												? 'bg-neutral-900 text-white shadow-sm'
 												: 'text-neutral-600 hover:text-neutral-950 hover:bg-neutral-100'
 										}`}
 									>
@@ -128,14 +139,14 @@ const schemaOrgData = {
 						<!-- Botón de Búsqueda Global Trigger -->
 						<button
 							type="button"
-							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-2xs hover:border-neutral-300"
+							class="open-search-trigger flex items-center gap-2 px-3 py-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-600 hover:text-neutral-900 border border-neutral-200/80 text-xs font-semibold transition-all cursor-pointer shadow-sm hover:border-neutral-300"
 							aria-label="Abrir buscador rápido"
 						>
 							<svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
 								<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
 							</svg>
 							<span>Buscar</span>
-							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500 shadow-2xs">Ctrl K</kbd>
+							<kbd class="px-1.5 py-0.5 text-[10px] bg-white rounded border border-neutral-300 font-mono text-neutral-500 shadow-sm">Ctrl K</kbd>
 						</button>
 					</div>
 
@@ -179,7 +190,7 @@ const schemaOrgData = {
 							href={link.href}
 							class={`block px-4 py-2.5 rounded-xl text-base font-semibold transition-colors ${
 								isActive
-									? 'bg-neutral-900 text-white shadow-xs'
+									? 'bg-neutral-900 text-white shadow-sm'
 									: 'text-neutral-700 hover:text-neutral-950 hover:bg-neutral-100'
 							}`}
 						>
@@ -200,7 +211,7 @@ const schemaOrgData = {
 			id="scroll-to-top-btn"
 			type="button"
 			aria-label="Volver arriba"
-			class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-neutral-900/90 text-amber-400 border border-neutral-700 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:bg-neutral-950 transition-all duration-300 focus:outline-none"
+			class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-neutral-900/90 text-amber-400 border border-neutral-700 shadow-xl backdrop-blur-md opacity-0 pointer-events-none hover:scale-110 hover:bg-neutral-950 transition-all duration-300 focus:outline-none print:hidden"
 		>
 			<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
 				<path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
@@ -234,13 +245,13 @@ const schemaOrgData = {
 						href={whatsappUrl}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/60 shadow-2xs hover:scale-105 transition-all"
+						class="inline-flex items-center gap-1.5 text-emerald-700 hover:text-emerald-800 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200/60 shadow-sm hover:scale-105 transition-all"
 					>
 						<span>💬 WhatsApp:</span> <strong>{phone}</strong>
 					</a>
 					<a
 						href={emailUrl}
-						class="inline-flex items-center gap-1.5 text-neutral-800 hover:text-blue-700 bg-white px-3.5 py-1.5 rounded-full border border-neutral-200/80 shadow-2xs hover:scale-105 transition-all"
+						class="inline-flex items-center gap-1.5 text-neutral-800 hover:text-blue-700 bg-white px-3.5 py-1.5 rounded-full border border-neutral-200/80 shadow-sm hover:scale-105 transition-all"
 					>
 						<span>✉️ Correo:</span> <strong>{email}</strong>
 					</a>
@@ -305,6 +316,13 @@ const schemaOrgData = {
 				scrollTopBtn?.addEventListener('click', () => {
 					window.scrollTo({ top: 0, behavior: 'smooth' });
 				});
+
+				// 3. Registro del Service Worker (Modo Offline / PWA)
+				if ('serviceWorker' in navigator) {
+					window.addEventListener('load', () => {
+						navigator.serviceWorker.register('/sw.js').catch(() => {});
+					});
+				}
 			}
 
 			setupInteractivity();
@@ -322,6 +340,19 @@ const schemaOrgData = {
 			}
 
 			@media print {
+				html, body {
+					background: #ffffff !important;
+					color: #111111 !important;
+				}
+				main {
+					padding-top: 0 !important;
+					padding-bottom: 0 !important;
+					max-width: 100% !important;
+				}
+				section, article {
+					box-shadow: none !important;
+					break-inside: avoid-page;
+				}
 				details {
 					display: block !important;
 				}

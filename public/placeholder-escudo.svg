@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250" width="100%" height="100%">
-  <rect width="400" height="250" fill="#f1f5f9" rx="8"/>
-  <rect x="20" y="20" width="360" height="210" rx="6" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
-  <path d="M200 65 C220 65 235 80 235 110 C235 145 200 165 200 165 C200 165 165 145 165 110 C165 80 180 65 200 65 Z" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
-  <text x="200" y="195" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#64748b" text-anchor="middle">Imagen: Escudo de Armas</text>
-  <text x="200" y="215" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#94a3b8" text-anchor="middle">Placeholder temporal</text>
-</svg>

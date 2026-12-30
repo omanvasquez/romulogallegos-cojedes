@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import SymbolCard from '../components/SymbolCard.astro';
 import AnthemBlock from '../components/AnthemBlock.astro';
+import CitationBox from '../components/CitationBox.astro';
 ---
 
 <Layout
@@ -26,7 +27,7 @@ import AnthemBlock from '../components/AnthemBlock.astro';
 		</header>
 
 		<!-- Sección 1: Emblemas Visuales (Bandera y Escudo) -->
-		<section class="space-y-8">
+		<section id="emblemas" class="space-y-8 scroll-mt-24">
 			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch">
 				<!-- Tarjeta de la Bandera -->
 				<SymbolCard
@@ -43,7 +44,7 @@ import AnthemBlock from '../components/AnthemBlock.astro';
 				<!-- Tarjeta del Escudo de Armas -->
 				<SymbolCard
 					title="Escudo de Armas del Municipio"
-					imageSrc="/escudo.png"
+					imageSrc="/escudo.webp"
 					imageAlt="Escudo de armas oficial del Municipio Rómulo Gallegos"
 					description={`Diseñado por <strong>Rafael E. Carbonell Arreaza</strong>, con la asesoría de Armando González Segovia (Archivo Histórico de Cojedes) e Isaac Mujica (Cronista). Se divide en tres cuarteles centrales:
 <strong>Superior Diestro (Verde):</strong> Ramificaciones acuíferas representativas del desarrollo agrícola y la pujanza de la juventud.
@@ -55,7 +56,7 @@ Lo coronan una <strong>franja azul</strong> (espiritualidad y lealtad), un <stro
 		</section>
 
 		<!-- Sección 2: Crónica del 11 de Mayo de 2005 (Defensa de la Bandera) -->
-		<section class="bg-white p-8 sm:p-10 rounded-3xl border border-neutral-200 shadow-xs space-y-6">
+		<section class="bg-white p-8 sm:p-10 rounded-3xl border border-neutral-200 shadow-sm space-y-6">
 			<div class="space-y-1 border-b border-neutral-100 pb-3">
 				<span class="text-xs font-bold uppercase tracking-wider text-amber-800">
 					Crónica Cívica
@@ -85,7 +86,7 @@ Lo coronan una <strong>franja azul</strong> (espiritualidad y lealtad), un <stro
 		</section>
 
 		<!-- Sección 3: El Himno Municipal -->
-		<section class="space-y-4 pt-2">
+		<section id="himno" class="space-y-4 pt-2 scroll-mt-24">
 			<AnthemBlock
 				title='Himno del Municipio: "Estampas Veguenses"'
 				lyricsBy="José Ysaac Mujica Álvarez"
@@ -96,13 +97,6 @@ Lo coronan una <strong>franja azul</strong> (espiritualidad y lealtad), un <stro
 		</section>
 
 		<!-- Ficha Bibliográfica -->
-		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
-			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
-				Referencia Bibliográfica del Archivo:
-			</p>
-			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Símbolos Patrios, Bandera, Escudo e Himno de Las Vegas, Cojedes. Fuentes: Discurso Vexilológico del Lic. Juan Noguera (2005), Decreto Heráldico de Rafael Carbonell Arreaza y Concejo Municipal.
-			</p>
-		</section>
+		<CitationBox citation="Archivo Digital Rómulo Gallegos. (2026). Símbolos Patrios, Bandera, Escudo e Himno de Las Vegas, Cojedes. Fuentes: Discurso Vexilológico del Lic. Juan Noguera (2005), Decreto Heráldico de Rafael Carbonell Arreaza y Concejo Municipal." />
 	</div>
 </Layout>

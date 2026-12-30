@@ -2,22 +2,25 @@
 import Layout from '../layouts/Layout.astro';
 import InteractiveMap from '../components/InteractiveMap.astro';
 import CommunityContributions from '../components/CommunityContributions.astro';
+import EfemeridesBar from '../components/EfemeridesBar.astro';
+import { galleryItems } from '../data/galeriaData';
+import { totalSectorsCount } from '../data/sectoresData';
 
 const stats = [
-	{ label: 'Años de Memoria', value: '+100', desc: 'Desde los labriegos de 1916 en Caño Buen Pan' },
-	{ label: 'Fotos Rescatadas', value: '130+', desc: 'Registros visuales patrimoniales del municipio' },
+	{ label: 'Años de Memoria', value: '+110', desc: 'Desde los labriegos de 1916 en Caño Buen Pan' },
+	{ label: 'Fotos Rescatadas', value: String(galleryItems.length), desc: 'Registros visuales patrimoniales catalogados' },
 	{ label: 'Superficie Fértil', value: '92.700', unit: 'Has', desc: 'Llanos aluviales entre los ríos San Carlos y Tinaco' },
-	{ label: 'Sectores y Barrios', value: '55+', desc: 'Comunidades urbanas y rurales registradas' },
+	{ label: 'Sectores y Barrios', value: String(totalSectorsCount), desc: 'Comunidades urbanas y rurales registradas' },
 ];
 
 const featuredSections = [
 	{
 		title: 'Galería Fotográfica Patrimonial',
 		category: 'Acervo Visual',
-		description: 'Más de 130 fotografías históricas restauradas: templos, faenas del campo, cultores, fiestas patronales y eventos deportivos.',
+		description: `${galleryItems.length} fotografías históricas restauradas: templos, faenas del campo, cultores, fiestas patronales y eventos deportivos.`,
 		href: '/galeria',
 		imageSrc: '/galeria/_iglesia_católica_img_0.webp',
-		badge: '130+ Fotos',
+		badge: `${galleryItems.length} Fotos`,
 	},
 	{
 		title: 'Biografías & Cultores Veguenses',
@@ -54,10 +57,10 @@ const featuredSections = [
 	{
 		title: 'Geografía, Fauna y Comunidades',
 		category: 'Territorio & Ciencias',
-		description: 'Ríos San Carlos y Tinaco, catálogo zoológico de Eduardo Röhl, más de 55 sectores clasificados y la red de salud.',
+		description: `Ríos San Carlos y Tinaco, catálogo zoológico de Eduardo Röhl, ${totalSectorsCount} sectores clasificados y la red de salud.`,
 		href: '/geografia',
 		imageSrc: '/galeria/_municipio_img_1.webp',
-		badge: 'Geografía',
+		badge: `${totalSectorsCount} Sectores`,
 	},
 ];
 ---
@@ -111,7 +114,7 @@ const featuredSections = [
 		<!-- Métricas e Impacto Histórico -->
 		<section class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
 			{stats.map((st) => (
-				<article class="bg-white rounded-2xl border border-neutral-200/80 p-5 sm:p-6 shadow-xs flex flex-col justify-between text-center">
+				<article class="bg-white rounded-2xl border border-neutral-200/80 p-5 sm:p-6 shadow-sm flex flex-col justify-between text-center">
 					<span class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">
 						{st.label}
 					</span>
@@ -124,6 +127,9 @@ const featuredSections = [
 				</article>
 			))}
 		</section>
+
+		<!-- Calendario de Efemérides Locales -->
+		<EfemeridesBar />
 
 		<!-- Mosaico de Secciones Principales -->
 		<section class="space-y-8">
@@ -145,16 +151,16 @@ const featuredSections = [
 				{featuredSections.map((sec) => (
 					<a
 						href={sec.href}
-						class="group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-md hover:border-neutral-400 transition-all duration-300 flex flex-col justify-between"
+						class="group bg-white rounded-2xl border border-neutral-200/80 overflow-hidden shadow-sm hover:shadow-md hover:border-neutral-400 transition-all duration-300 flex flex-col justify-between"
 					>
-						<div class="relative aspect-16/10 w-full overflow-hidden bg-neutral-100">
+						<div class="relative aspect-[16/10] w-full overflow-hidden bg-neutral-100">
 							<img
 								src={sec.imageSrc}
 								alt={sec.title}
 								loading="lazy"
 								class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
 							/>
-							<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-neutral-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-xs border border-neutral-200/60">
+							<div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-neutral-800 text-xs font-bold px-2.5 py-1 rounded-full shadow-sm border border-neutral-200/60">
 								{sec.badge}
 							</div>
 						</div>
@@ -203,33 +209,33 @@ const featuredSections = [
 				</div>
 				<a
 					href="/galeria"
-					class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 text-white text-xs sm:text-sm font-bold hover:bg-amber-800 transition-colors shadow-xs"
+					class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-700 text-white text-xs sm:text-sm font-bold hover:bg-amber-800 transition-colors shadow-sm"
 				>
 					Ver todas las fotos &rarr;
 				</a>
 			</div>
 
 			<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
-					<img src="/galeria/_iglesia_católica_img_0.webp" alt="Iglesia" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+				<a href="/galeria#foto-iglesia-1" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-sm">
+					<img src="/galeria/_iglesia_católica_img_0.webp" alt="Iglesia" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
 					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
 						<span class="text-white text-[11px] font-semibold leading-tight">La Iglesia (1958)</span>
 					</div>
 				</a>
-				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
-					<img src="/galeria/_biografía_de_jose_peña_img_0.webp" alt="Cheo Peña" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+				<a href="/galeria#foto-cheo-1" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-sm">
+					<img src="/galeria/_biografía_de_jose_peña_img_0.webp" alt="Cheo Peña" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
 					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
 						<span class="text-white text-[11px] font-semibold leading-tight">Cheo Peña en su Taller</span>
 					</div>
 				</a>
-				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
-					<img src="/galeria/_biografía_de_isora_molina_img_0.webp" alt="Isora Molina" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+				<a href="/galeria#foto-isora-1" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-sm">
+					<img src="/galeria/_biografía_de_isora_molina_img_0.webp" alt="Isora Molina" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
 					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
 						<span class="text-white text-[11px] font-semibold leading-tight">Isora Molina</span>
 					</div>
 				</a>
-				<a href="/galeria" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-xs">
-					<img src="/galeria/_casa_de_la_cultura_img_0.webp" alt="Casa de la Cultura" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+				<a href="/galeria#foto-casa-cultura-1" class="group relative aspect-square rounded-xl overflow-hidden bg-neutral-200 border border-amber-200/60 shadow-sm">
+					<img src="/galeria/_casa_de_la_cultura_img_0.webp" alt="Casa de la Cultura" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
 					<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-2.5">
 						<span class="text-white text-[11px] font-semibold leading-tight">Casa de la Cultura (1994)</span>
 					</div>

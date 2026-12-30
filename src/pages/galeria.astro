@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
+import CitationBox from '../components/CitationBox.astro';
 ---
 
 <Layout
@@ -31,13 +32,9 @@ import GalleryGrid from '../components/GalleryGrid.astro';
 		</section>
 
 		<!-- Ficha Bibliográfica -->
-		<section class="bg-neutral-50 border border-neutral-200 rounded-xl p-5 text-xs text-neutral-600 space-y-2">
-			<p class="font-semibold text-neutral-800 uppercase tracking-wide">
-				Conservación Digital y Créditos:
-			</p>
-			<p class="font-mono select-all bg-white p-2.5 rounded border border-neutral-200/80 text-neutral-700">
-				Archivo Digital Rómulo Gallegos. (2026). Colección Fotográfica Patrimonial de Las Vegas, Cojedes. Fuentes: Archivos Municipales, Parroquia San Roberto Bellarmino y Casa de la Cultura Prof. Octavio Páez.
-			</p>
-		</section>
+		<CitationBox
+			label="Conservación Digital y Créditos"
+			citation="Archivo Digital Rómulo Gallegos. (2026). Colección Fotográfica Patrimonial de Las Vegas, Cojedes. Fuentes: Archivos Municipales, Parroquia San Roberto Bellarmino y Casa de la Cultura Prof. Octavio Páez."
+		/>
 	</div>
 </Layout>
